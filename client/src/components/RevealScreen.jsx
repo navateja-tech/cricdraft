@@ -1,0 +1,531 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Zap,
+  Trophy,
+  RotateCcw,
+  Share2,
+  Crown,
+  Shield,
+  Flame,
+  AlertTriangle,
+  Volume2,
+  VolumeX,
+  Flag,
+  LogOut
+} from 'lucide-react';
+import MomentumBoostBar from './MomentumBoostBar';
+import ResultCardModal from './ResultCardModal';
+import EmojiReactions from './EmojiReactions';
+import { COUNTRY_META, getInitials, getShortName, SPRING_CONFIG } from '../utils/constants';
+
+export default function RevealScreen({
+  roomState,
+  revealState,
+  socketId,
+  emojis,
+  onSpendMomentum,
+  onSendEmoji,
+  onRematch,
+  onRequestResign,
+  onLeaveRoom,
+  showToast,
+  muted,
+  onToggleMute,
+  sound
+}) {
+  const [showShareModal, setShowShareModal] = useState(false);
+  const lastSoundKeyRef = useRef('');
+
+  const players = roomState.players || [];
+  const myIndex = players.findIndex((p) => p.id === socketId);
+  const isFinished = roomState.status === 'RESULTS' || revealState?.phase === 'FINISHED';
+
+  const wins = revealState?.wins || [0, 0];
+  const totals = revealState?.totals || [0, 0];
+  const banks = revealState?.momentumBanks || [0, 0];
+  const winProbP0 = revealState?.winProbabilityP0 ?? 50;
+  const active = revealState?.activeMatchup || null;
+  const slotResults = revealState?.slotResults || [];
+  const phase = revealState?.phase || 'INTRO';
+  const isWorstXI = revealState?.isWorstXI || roomState.settings.gameMode === 'Worst XI';
+  const awards = revealState?.awards || {};
+  const overallWinnerIdx = revealState?.overallWinnerIndex ?? -1;
+
+  // Sound cues on slot transitions
+  useEffect(() => {
+    if (!revealState) return;
+    const key = `${phase}-${revealState.currentSlotIndex}-${active?.boosts?.join(',') || ''}`;
+    if (key === lastSoundKeyRef.current) return;
+    lastSoundKeyRef.current = key;
+
+    if (phase === 'BASE_REVEAL') sound.playTap();
+    else if (phase === 'CLUTCH' || phase === 'COUNTER') sound.playBoost();
+    else if (phase === 'SLOT_RESULT' && active) {
+      if (active.winnerIndex === myIndex) sound.playWin();
+      else if (active.winnerIndex !== -1) sound.playLose();
+    } else if (phase === 'FINISHED') {
+      if (overallWinnerIdx === myIndex) sound.playWin();
+      else sound.playLose();
+    }
+  }, [revealState, phase, active, myIndex, overallWinnerIdx, sound]);
+
+  const handleSpend = async (amount) => {
+    if (!active) return;
+    sound.playBoost();
+    const res = await onSpendMomentum(active.slotIndex, amount);
+    if (!res?.ok) showToast(res?.error || 'Could not apply boost', 'rose');
+  };
+
+  const handleSkip = async () => {
+    if (!active) return;
+    sound.playTap();
+    await onSpendMomentum(active.slotIndex, 0);
+  };
+
+  const handleRematch = async () => {
+    sound.playLock();
+    await onRematch();
+  };
+
+  // Compute deficit for Clutch Window helper
+  let deficit = 0;
+  if (active && (phase === 'CLUTCH' || phase === 'COUNTER')) {
+    const elig = active.eligibleBoosterIndex;
+    const opp = elig === 0 ? 1 : 0;
+    if (elig !== null) {
+      deficit = isWorstXI
+        ? Math.max(0, active.finalScore[elig] - active.finalScore[opp])
+        : Math.max(0, active.finalScore[opp] - active.finalScore[elig]);
+    }
+  }
+
+  return (
+    <div className="min-h-[100dvh] flex flex-col px-3.5 py-3 pb-4 gap-3">
+      {/* Header + Mute */}
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="font-display text-2xl font-extrabold amber-text leading-none uppercase">
+            {isFinished ? 'Final Verdict' : 'Live Showdown'}
+          </span>
+          <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+            {roomState.settings.format} • {roomState.settings.pitchCondition}
+            {isWorstXI ? ' • Worst XI' : ''}
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5">
+          {isFinished ? (
+            <button
+              onClick={onLeaveRoom}
+              aria-label="Leave Room"
+              title="Leave Room"
+              className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-rose-300 active:scale-95 transition"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              onClick={onRequestResign}
+              aria-label="Resign Match"
+              title="Resign Match"
+              className="h-9 px-2.5 rounded-full glass-panel flex items-center gap-1 text-[11px] font-bold text-rose-400 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
+            >
+              <Flag className="w-3.5 h-3.5" />
+              Resign
+            </button>
+          )}
+          <button
+            onClick={onToggleMute}
+            aria-label="Toggle Sound"
+            className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white"
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Live Win-Probability Tug-of-War Meter */}
+      <div className="glass-panel rounded-2xl p-3 space-y-2">
+        <div className="flex items-center justify-between text-xs font-bold">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-display text-lg font-extrabold text-white truncate">
+                {players[0]?.name}
+              </span>
+              <span className="text-amber-300 font-display text-xl font-extrabold">{wins[0]}</span>
+            </div>
+            <div className="text-[10px] text-amber-300/90 inline-flex items-center gap-1">
+              <Zap className="w-3 h-3 fill-amber-300" />
+              Bank: {banks[0]}
+            </div>
+          </div>
+
+          <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold text-center">
+            <div>{winProbP0}% — {100 - winProbP0}%</div>
+            <div className="text-[9px] text-slate-500">Win Prob</div>
+          </div>
+
+          <div className="min-w-0 text-right">
+            <div className="flex items-center justify-end gap-1.5">
+              <span className="text-emerald-300 font-display text-xl font-extrabold">{wins[1]}</span>
+              <span className="font-display text-lg font-extrabold text-white truncate">
+                {players[1]?.name}
+              </span>
+            </div>
+            <div className="text-[10px] text-emerald-300/90 inline-flex items-center justify-end gap-1">
+              <Zap className="w-3 h-3 fill-emerald-300" />
+              Bank: {banks[1]}
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex">
+          <motion.div
+            animate={{ width: `${winProbP0}%` }}
+            transition={SPRING_CONFIG}
+            className="h-full bg-gradient-to-r from-amber-500 to-yellow-300"
+          />
+          <motion.div
+            animate={{ width: `${100 - winProbP0}%` }}
+            transition={SPRING_CONFIG}
+            className="h-full bg-gradient-to-r from-emerald-400 to-emerald-500"
+          />
+        </div>
+      </div>
+
+      {/* Main Stage: Active Slot Battle OR Final Results */}
+      {isFinished ? (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={SPRING_CONFIG}
+          className="space-y-3"
+        >
+          {/* Champion Card */}
+          <div className="glass-panel-strong rounded-3xl p-5 text-center border-amber-400/50 shadow-amberGlow relative overflow-hidden">
+            <Trophy className="w-12 h-12 text-amber-400 mx-auto mb-2 drop-shadow-[0_0_18px_rgba(245,158,11,0.5)]" />
+            <div className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-amber-300">
+              {overallWinnerIdx === -1 ? 'Epic Deadlock' : 'Match Champion'}
+            </div>
+            <div className="font-display text-5xl font-extrabold text-white leading-none mt-1">
+              {overallWinnerIdx === -1 ? 'DRAW!' : players[overallWinnerIdx]?.name}
+            </div>
+            {revealState?.resignedByName && (
+              <div className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/18 text-rose-300 text-[10px] font-bold uppercase tracking-wider">
+                <Flag className="w-3 h-3" />
+                {revealState.resignedByName} Resigned
+              </div>
+            )}
+            <div className="mt-3 grid grid-cols-2 gap-2.5 text-center">
+              {players.map((p, idx) => (
+                <div
+                  key={p.id}
+                  className={`rounded-xl p-2.5 border ${
+                    overallWinnerIdx === idx
+                      ? 'bg-amber-500/15 border-amber-400/60'
+                      : 'bg-white/[0.04] border-white/10'
+                  }`}
+                >
+                  <div className="text-xs font-bold text-slate-200 truncate">{p.name}</div>
+                  <div className="font-display text-3xl font-extrabold text-white leading-none my-0.5">
+                    {wins[idx]}/11
+                  </div>
+                  <div className="text-[10px] text-slate-400">{totals[idx].toLocaleString()} pts</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Post-Match Awards */}
+          <div className="glass-panel rounded-2xl p-3.5 space-y-2">
+            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
+              Post-Match Honors
+            </div>
+            {awards.biggestSteal && (
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30">
+                <div className="text-xs">
+                  <div className="font-bold text-amber-300">⚡ Biggest Steal</div>
+                  <div className="text-[10px] text-slate-300">
+                    {awards.biggestSteal.ownerName} • {awards.biggestSteal.slotName}
+                  </div>
+                </div>
+                <div className="font-display text-lg font-extrabold text-white">
+                  +{awards.biggestSteal.boostUsed}
+                </div>
+              </div>
+            )}
+            {awards.heartbreaker && (
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-400/30">
+                <div className="text-xs">
+                  <div className="font-bold text-rose-300">💔 Heartbreaker</div>
+                  <div className="text-[10px] text-slate-300">
+                    {awards.heartbreaker.cardName} ({awards.heartbreaker.slotName})
+                  </div>
+                </div>
+                <div className="font-display text-lg font-extrabold text-rose-300">
+                  -{awards.heartbreaker.margin} pts
+                </div>
+              </div>
+            )}
+            {awards.worstPanicPick && (
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10">
+                <div className="text-xs">
+                  <div className="font-bold text-slate-200">😬 Worst Panic Pick</div>
+                  <div className="text-[10px] text-slate-400">
+                    {awards.worstPanicPick.cardName} at {awards.worstPanicPick.slotName} ({awards.worstPanicPick.ownerName})
+                  </div>
+                </div>
+                <div className="font-display text-lg font-extrabold text-rose-400">
+                  {awards.worstPanicPick.score}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Share & One-Tap Rematch */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playTap();
+                setShowShareModal(true);
+              }}
+              className="min-h-[52px] rounded-2xl glass-panel-strong border-white/20 font-display text-xl font-extrabold uppercase tracking-wider text-white flex items-center justify-center gap-2 hover:border-amber-400/60"
+            >
+              <Share2 className="w-4 h-4 text-amber-400" />
+              Share Card
+            </button>
+            <button
+              type="button"
+              onClick={handleRematch}
+              className="min-h-[52px] rounded-2xl amber-btn font-display text-xl font-extrabold uppercase tracking-wider flex items-center justify-center gap-2"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Rematch
+            </button>
+          </div>
+        </motion.div>
+      ) : active ? (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.slotIndex}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            transition={SPRING_CONFIG}
+            className={`glass-panel-strong rounded-3xl p-4 space-y-3 border relative overflow-hidden ${
+              active.isMarqueeClash ? 'border-amber-400 shadow-amberGlow' : 'border-white/15'
+            }`}
+          >
+            {/* Slot Header + Marquee Clash Badge */}
+            <div className="text-center">
+              <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
+                Duel {active.slotIndex + 1} / 11
+              </div>
+              <div className="font-display text-3xl font-extrabold text-white leading-tight uppercase">
+                {active.slotName}
+              </div>
+              {active.isMarqueeClash && (
+                <div className="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400 text-amber-300 text-[10px] font-extrabold uppercase tracking-[0.18em]">
+                  <Flame className="w-3 h-3" />
+                  Marquee Clash
+                </div>
+              )}
+            </div>
+
+            {/* Opposing Cards */}
+            <div className="grid grid-cols-2 gap-2.5 relative">
+              {[0, 1].map((idx) => {
+                const card = active.cards[idx];
+                const bd = active.breakdowns[idx];
+                const country = COUNTRY_META[card?.country] || COUNTRY_META.NZ;
+                const isWinner = phase === 'SLOT_RESULT' && active.winnerIndex === idx;
+                const isLoser = phase === 'SLOT_RESULT' && active.winnerIndex !== -1 && active.winnerIndex !== idx;
+                const boost = active.boosts[idx] || 0;
+                const earned = active.momentumEarned?.[idx] || 0;
+                const isC = active.isCaptain?.[idx];
+                const isVC = active.isViceCaptain?.[idx];
+
+                return (
+                  <div
+                    key={idx}
+                    className={`rounded-2xl p-3 text-center border transition relative ${
+                      isWinner
+                        ? 'bg-emerald-500/15 border-emerald-400 shadow-emeraldGlow'
+                        : isLoser
+                        ? 'bg-rose-500/8 border-rose-500/40 opacity-85'
+                        : 'bg-white/[0.04] border-white/12'
+                    }`}
+                  >
+                    {/* Secret Captain / VC reveal badge */}
+                    {isC && (
+                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-amber-400 text-obsidian text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow">
+                        <Crown className="w-2.5 h-2.5" /> C 2×
+                      </div>
+                    )}
+                    {isVC && (
+                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-400 text-obsidian text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow">
+                        <Shield className="w-2.5 h-2.5" /> VC 1.5×
+                      </div>
+                    )}
+
+                    <div className="text-[10px] font-bold text-slate-400 truncate mb-1">
+                      {players[idx]?.name}
+                    </div>
+
+                    <div
+                      className={`w-12 h-12 mx-auto rounded-full bg-gradient-to-br ${country.bg} border ${country.ring} flex items-center justify-center mb-1.5`}
+                    >
+                      <span className="font-display text-xl font-extrabold text-white">
+                        {getInitials(card?.name)}
+                      </span>
+                    </div>
+
+                    <div className="font-display text-lg font-bold text-white leading-tight line-clamp-2 min-h-[38px] flex items-center justify-center">
+                      {card?.name}
+                    </div>
+
+                    {/* Score */}
+                    <div className="mt-1">
+                      <div
+                        className={`font-display text-4xl font-extrabold leading-none ${
+                          isWinner ? 'text-emerald-300' : isLoser ? 'text-rose-300' : 'amber-text'
+                        }`}
+                      >
+                        {active.finalScore[idx]}
+                      </div>
+                      {boost > 0 && (
+                        <div className="text-[10px] font-extrabold text-amber-300 mt-0.5">
+                          {isWorstXI ? `-${boost} boost` : `+${boost} boost`}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Chemistry / Pitch tags */}
+                    <div className="flex flex-wrap justify-center gap-1 mt-2 text-[8px] font-bold">
+                      {bd?.pitchBonus > 0 && (
+                        <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">
+                          Pitch +{bd.pitchBonus}
+                        </span>
+                      )}
+                      {bd?.countryChemBonus > 0 && (
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                          Chem +20
+                        </span>
+                      )}
+                      {bd?.openerHandBonus > 0 && (
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                          L/R +20
+                        </span>
+                      )}
+                      {bd?.fitType === 'panic' && (
+                        <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">
+                          35% Fit
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Earned Momentum Bank badge */}
+                    {earned > 0 && phase === 'SLOT_RESULT' && (
+                      <div className="mt-2 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9px] font-extrabold">
+                        +{earned} Banked ⚡
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Center VS */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0B0E14] border border-white/20 flex items-center justify-center font-display text-xs font-extrabold text-amber-300">
+                VS
+              </div>
+            </div>
+
+            {/* Out-of-Position Quips */}
+            {(active.quips?.[0] || active.quips?.[1]) && (
+              <div className="rounded-xl bg-rose-500/10 border border-rose-400/30 px-3 py-2 text-[11px] text-rose-200 flex items-start gap-2">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                <span>{active.quips[0] || active.quips[1]}</span>
+              </div>
+            )}
+
+            {/* Stolen Banner */}
+            {phase === 'SLOT_RESULT' && active.stolenByIndex !== null && active.winnerIndex === active.stolenByIndex && (
+              <div className="text-center font-display text-xl font-extrabold uppercase tracking-wider text-amber-300">
+                ⚡ {players[active.stolenByIndex]?.name} Stole This Slot!
+              </div>
+            )}
+
+            {/* Clutch / Counter Boost Window */}
+            {(phase === 'CLUTCH' || phase === 'COUNTER') && active.eligibleBoosterIndex !== null && (
+              <MomentumBoostBar
+                phase={phase}
+                isEligible={active.eligibleBoosterIndex === myIndex}
+                eligibleName={players[active.eligibleBoosterIndex]?.name}
+                bankAvailable={banks[active.eligibleBoosterIndex] || 0}
+                alreadySpent={active.boosts[active.eligibleBoosterIndex] || 0}
+                deficit={deficit}
+                timerEndsAt={revealState?.timerEndsAt || 0}
+                isWorstXI={isWorstXI}
+                onSpend={handleSpend}
+                onSkip={handleSkip}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      ) : (
+        <div className="glass-panel rounded-3xl p-8 text-center">
+          <div className="font-display text-3xl font-extrabold amber-text uppercase animate-pulse">
+            Preparing Pitch...
+          </div>
+          <p className="text-xs text-slate-400 mt-2">Calculating ratings, chemistry &amp; secret captains</p>
+        </div>
+      )}
+
+      {/* Completed Slot Ledger */}
+      {slotResults.length > 0 && (
+        <div className="glass-panel rounded-2xl p-3 space-y-1.5 max-h-[260px] overflow-y-auto">
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 px-1">
+            Showdown Log ({slotResults.length}/11)
+          </div>
+          {slotResults.map((r) => (
+            <div
+              key={r.slotIndex}
+              className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 py-1.5 rounded-xl bg-white/[0.03] border border-white/8 text-[11px]"
+            >
+              <div className={`min-w-0 ${r.winnerIndex === 0 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
+                <span className="truncate block">{getShortName(r.cards[0]?.name)}</span>
+                <span className="font-display text-sm">{r.finalScore[0]}</span>
+              </div>
+              <div className="text-center px-1">
+                <div className="text-[8px] font-bold uppercase tracking-wider text-slate-500">
+                  {r.slotName}
+                </div>
+                {r.isMarqueeClash && (
+                  <span className="text-[8px] text-amber-300 font-extrabold">★</span>
+                )}
+              </div>
+              <div className={`min-w-0 text-right ${r.winnerIndex === 1 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
+                <span className="truncate block">{getShortName(r.cards[1]?.name)}</span>
+                <span className="font-display text-sm">{r.finalScore[1]}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Emoji Reactions */}
+      <div className="mt-auto">
+        <EmojiReactions emojis={emojis} onSend={onSendEmoji} />
+      </div>
+
+      {/* Shareable Result Card Modal */}
+      <ResultCardModal
+        open={showShareModal}
+        onClose={() => setShowShareModal(false)}
+        roomState={roomState}
+        revealState={revealState}
+      />
+    </div>
+  );
+}
