@@ -32,8 +32,8 @@ const CLUTCH_DURATION_MS = 6000;
 const COUNTER_DURATION_MS = 5000;
 const BASE_REVEAL_DELAY_MS = 1700;
 const POST_SLOT_PAUSE_MS = 1900;
-const MIN_BOOST_AMOUNT = 50;
-const ALLOWED_BOOST_AMOUNTS = [50, 100];
+const MIN_BOOST_AMOUNT = 30;
+const ALLOWED_BOOST_AMOUNTS = [30, 50, 100, 150];
 const MAX_BOOST_PER_SLOT = 150;
 
 export const rooms = new Map();
@@ -1182,7 +1182,7 @@ function evaluateClutchWindow(io, room) {
   const ranking = evaluateSlotRanking(scores, room.players, isWorstXI);
   const rankedActive = ranking.rankedActive || [];
 
-  // Open 6s Clutch Window for the closest trailing active player with >= 50 banked points
+  // Open 6s Clutch Window for the closest trailing active player with >= 30 clutch points
   const eligible = rankedActive.find((entry) => {
     if (ranking.winnerIndex !== -1 && entry.idx === ranking.winnerIndex) return false;
     const p = room.players[entry.idx];
@@ -1236,7 +1236,7 @@ export function spendMomentum(io, room, socketId, slotIndex, amount) {
     return { ok: true, skipped: true };
   }
   if (!ALLOWED_BOOST_AMOUNTS.includes(requested)) {
-    return { error: 'Boost must be exactly 50 or 100 points.' };
+    return { error: 'Boost must be exactly 30, 50, 100, or 150 points.' };
   }
 
   const remainingCap = MAX_BOOST_PER_SLOT - (m.boosts[playerIdx] || 0);
@@ -1245,7 +1245,7 @@ export function spendMomentum(io, room, socketId, slotIndex, amount) {
     player.momentumBank < requested ||
     requested > remainingCap
   ) {
-    return { error: `Need at least ${requested} Momentum Points to boost.` };
+    return { error: `Need at least ${requested} Clutch Points to boost.` };
   }
 
   const isWorstXI = room.settings.gameMode === 'Worst XI';

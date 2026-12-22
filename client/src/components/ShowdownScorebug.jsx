@@ -48,7 +48,7 @@ export default function ShowdownScorebug({
                 <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-[#090D14] border border-white/[0.06] px-2 py-1">
                   <span className="inline-flex items-center gap-0.5 text-[8.5px] font-bold uppercase tracking-wider text-slate-400">
                     <Zap className="w-2.5 h-2.5 text-amber-400 fill-amber-400" />
-                    Bank
+                    Clutch
                   </span>
                   <span
                     className={`font-display text-lg font-extrabold leading-none tabular-nums ${
@@ -125,7 +125,7 @@ export default function ShowdownScorebug({
         <div className="rounded-xl bg-[#0B1019] border border-white/[0.07] px-3 py-2 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400">
             <Zap className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" />
-            Bank Pts
+            Clutch Pts
           </span>
           <span className="font-display text-[26px] font-extrabold text-amber-300 leading-none tabular-nums">
             {leftBank}
@@ -137,7 +137,7 @@ export default function ShowdownScorebug({
             {rightBank}
           </span>
           <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400">
-            Bank Pts
+            Clutch Pts
             <Zap className="w-3 h-3 text-emerald-400 fill-emerald-400 shrink-0" />
           </span>
         </div>

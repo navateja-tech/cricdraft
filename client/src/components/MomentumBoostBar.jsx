@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Zap, ShieldAlert } from 'lucide-react';
 import { SPRING_CONFIG } from '../utils/constants';
 
+const BOOST_TIERS = [30, 50, 100, 150];
+
 export default function MomentumBoostBar({
   phase,
   isEligible,
@@ -16,8 +18,6 @@ export default function MomentumBoostBar({
   onSkip
 }) {
   const maxSpend = Math.max(0, Math.min(bankAvailable, 150 - alreadySpent));
-  const canUse50 = maxSpend >= 50;
-  const canUse100 = maxSpend >= 100;
   const [remainingMs, setRemainingMs] = useState(6000);
 
   const isCounter = phase === 'COUNTER';
@@ -75,12 +75,11 @@ export default function MomentumBoostBar({
           </span>
         </div>
 
-        {/* Meta Row */}
         {isEligible ? (
           <>
             <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
               <span className="text-slate-300">
-                Bank: <strong className="text-amber-300">{bankAvailable} pts</strong>
+                Clutch Pts: <strong className="text-amber-300">{bankAvailable} pts</strong>
               </span>
               {deficit > 0 && (
                 <span className="text-rose-400">
@@ -89,28 +88,28 @@ export default function MomentumBoostBar({
               )}
             </div>
 
-            {/* +50 / +100 Tier Buttons */}
-            <div className="grid grid-cols-2 gap-2">
-              {[50, 100].map((tier) => {
-                const allowed = tier === 50 ? canUse50 : canUse100;
+            {/* +30 / +50 / +100 / +150 Tier Buttons */}
+            <div className="grid grid-cols-4 gap-1.5">
+              {BOOST_TIERS.map((tier) => {
+                const allowed = maxSpend >= tier;
                 return (
                   <button
                     key={tier}
                     type="button"
                     disabled={!allowed}
                     onClick={() => onSpend?.(tier)}
-                    className={`min-h-[52px] rounded-xl font-display text-[24px] font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition active:scale-[0.98] ${
+                    className={`min-h-[50px] px-1 rounded-xl font-display text-[20px] font-extrabold uppercase tracking-wide flex flex-col items-center justify-center tabular-nums transition active:scale-[0.97] ${
                       allowed
                         ? isCounter
                           ? 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_6px_18px_rgba(244,63,94,0.28)]'
-                          : 'bg-[#F5C542] hover:bg-[#F7CF5B] text-[#141006] shadow-[0_6px_20px_rgba(245,197,66,0.25)]'
+                          : 'bg-[#F5C542] hover:bg-[#F7CF5B] text-[#141006] shadow-[0_6px_20px_rgba(245,197,66,0.24)]'
                         : 'bg-[#151C28] border border-white/[0.06] text-slate-500 cursor-not-allowed'
                     }`}
                   >
                     <span className="leading-none">{isWorstXI ? `-${tier}` : `+${tier}`}</span>
                     {!allowed && (
-                      <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-slate-500 mt-1 leading-none">
-                        Need {tier} pts
+                      <span className="font-sans text-[7.5px] font-bold uppercase tracking-wider text-slate-500 mt-1 leading-none whitespace-nowrap">
+                        Need {tier}
                       </span>
                     )}
                   </button>
@@ -118,22 +117,22 @@ export default function MomentumBoostBar({
               })}
             </div>
 
-            {/* Hold Bank */}
+            {/* Hold Clutch Points */}
             <button
               type="button"
               onClick={onSkip}
               className="w-full min-h-[38px] rounded-xl bg-[#1A2230] hover:bg-[#222C3D] border border-white/[0.07] text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-200 hover:text-white transition active:scale-[0.98]"
             >
-              Hold Bank
+              Hold Clutch Pts
             </button>
           </>
         ) : (
           <div className="rounded-lg bg-white/[0.03] border border-white/[0.05] px-3 py-2 text-[11px] text-slate-300 text-center leading-snug">
             <strong className="text-white">{eligibleName}</strong> is choosing between{' '}
             <span className="text-amber-300 font-semibold">
-              {isWorstXI ? '-50 / -100' : '+50 / +100'}
+              {isWorstXI ? '-30 / -50 / -100 / -150' : '+30 / +50 / +100 / +150'}
             </span>{' '}
-            Momentum ({bankAvailable} pts available)
+            Clutch Points ({bankAvailable} pts available)
           </div>
         )}
       </div>
