@@ -1,8 +1,73 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeftRight, Crown, Shield, CheckCircle2, Lock, Flag, Users } from 'lucide-react';
-import { SLOTS, SLOT_ACCENT, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
+import {
+  ArrowLeftRight,
+  CheckCircle2,
+  EyeOff,
+  Flag,
+  Timer
+} from 'lucide-react';
+import { SLOTS, getInitials, getShortName, SPRING_CONFIG } from '../utils/constants';
 import AudioControls from './AudioControls';
+
+const SLOT_CODES = ['OP1', 'OP2', 'TOP', 'MID', 'FIN', 'WK', 'AR1', 'AR2', 'FB1', 'FB2', 'SPN'];
+
+const GRID_SECTIONS = [
+  { title: 'TOP ORDER', indices: [0, 1, 2], cols: 3 },
+  { title: 'MIDDLE & KEEPER', indices: [3, 5, 4], cols: 3 },
+  { title: 'ALL-ROUNDERS', indices: [6, 7], cols: 2 },
+  { title: 'BOWLING ATTACK', indices: [8, 9, 10], cols: 3 }
+];
+
+function CircularPlayerAvatar({ player, isC, isVC }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [player?.imageUrl]);
+
+  const showImg = Boolean(player?.imageUrl && !failed);
+  const ringClass = isC
+    ? 'ring-2 ring-[#F5B942] shadow-[0_0_12px_rgba(245,185,66,0.3)]'
+    : isVC
+    ? 'ring-2 ring-[#10B981] shadow-[0_0_12px_rgba(16,185,129,0.28)]'
+    : 'ring-1 ring-white/[0.12]';
+
+  return (
+    <div className="relative mx-auto w-[54px] h-[54px]">
+      <div
+        className={`w-full h-full rounded-full overflow-hidden bg-[#1F2733] flex items-center justify-center ${ringClass}`}
+      >
+        {showImg ? (
+          <img
+            src={player.imageUrl}
+            alt={player.name}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className="w-full h-full object-cover object-top"
+          />
+        ) : (
+          <span className="font-display text-lg font-extrabold tracking-wide text-slate-300 leading-none">
+            {getInitials(player?.name || '?')}
+          </span>
+        )}
+      </div>
+
+      {isC && (
+        <span className="absolute -bottom-0.5 -right-0.5 px-1.5 py-[2px] rounded-full bg-[#F5B942] text-[#141006] text-[8px] font-extrabold uppercase leading-none shadow-md ring-2 ring-[#141A22]">
+          C
+        </span>
+      )}
+      {isVC && (
+        <span className="absolute -bottom-0.5 -right-0.5 px-1.5 py-[2px] rounded-full bg-[#10B981] text-[#051B14] text-[8px] font-extrabold uppercase leading-none shadow-md ring-2 ring-[#141A22]">
+          VC
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function TacticalPhaseScreen({
   roomState,
@@ -10,7 +75,6 @@ export default function TacticalPhaseScreen({
   onStageTactical,
   onSubmitTactical,
   onRequestResign,
-  onOpenTeams,
   onLeaveRoom,
   showToast,
   sound
@@ -21,8 +85,6 @@ export default function TacticalPhaseScreen({
   const waitingCount = roomState.players.filter((p) => !p.resigned && !p.tacticalDone).length;
   const activeCount = roomState.players.filter((p) => !p.resigned).length;
 
-  // Keep an immutable snapshot of the drafted roster from when Tactical Phase started
-  // so client preview and Undo never drift when the server emits live updates.
   const baseRosterRef = useRef(me?.roster ? [...me.roster] : []);
 
   const [mode, setMode] = useState(enableSwap ? 'swap' : 'captain'); // 'swap' | 'captain' | 'vice'
@@ -73,7 +135,6 @@ export default function TacticalPhaseScreen({
     });
   };
 
-  const timerPct = Math.max(0, Math.min(100, (remainingMs / 25000) * 100));
   const timerSec = Math.ceil(remainingMs / 1000);
   const timerDanger = timerSec <= 6;
 
@@ -88,7 +149,6 @@ export default function TacticalPhaseScreen({
     sound.playTap();
 
     if (mode === 'swap' && enableSwap) {
-      // If a swap is already staged, start a fresh swap selection cleanly
       if (swapA !== null && swapB !== null) {
         const nextC = swapFollowIdx(captainIdx, swapA, swapB);
         const nextVC = swapFollowIdx(viceIdx, swapA, swapB);
@@ -121,7 +181,6 @@ export default function TacticalPhaseScreen({
           `Swapped ${getShortName(baseRosterRef.current[a]?.name || '')} ↔ ${getShortName(baseRosterRef.current[b]?.name || '')}`,
           'emerald'
         );
-        // Auto-advance to Captain so the player's next tap doesn't accidentally undo their swap
         if (nextC === null) setMode('captain');
         else if (nextVC === null) setMode('vice');
       }
@@ -180,80 +239,140 @@ export default function TacticalPhaseScreen({
   };
 
   const hasSwap = enableSwap && swapA !== null && swapB !== null;
+  const actionsLeft =
+    (enableSwap && !hasSwap ? 1 : 0) +
+    (captainIdx === null ? 1 : 0) +
+    (viceIdx === null ? 1 : 0);
+
+  const renderCard = (idx) => {
+    const card = previewRoster[idx];
+    const isC = captainIdx === idx;
+    const isVC = viceIdx === idx;
+    const isSwapPending = swapSelected === idx;
+    const isSwappedSlot = hasSwap && (swapA === idx || swapB === idx);
+    const slotCode = SLOT_CODES[idx] || `S${idx + 1}`;
+    const numLabel = String(idx + 1).padStart(2, '0');
+
+    return (
+      <motion.button
+        key={SLOTS[idx]}
+        type="button"
+        disabled={submitted}
+        whileTap={submitted ? undefined : { scale: 0.96 }}
+        onClick={() => handleSlotTap(idx)}
+        className={`relative rounded-[12px] bg-[#141A22] px-2 pt-2 pb-2.5 flex flex-col items-center justify-between min-h-[124px] text-center transition ${
+          isC
+            ? 'border border-[#F5B942]/65 bg-[#191A1D] shadow-[0_0_16px_rgba(245,185,66,0.14)]'
+            : isVC
+            ? 'border border-[#10B981]/60 bg-[#121D1D] shadow-[0_0_16px_rgba(16,185,129,0.12)]'
+            : isSwapPending
+            ? 'border border-sky-400/80 bg-[#131D2A] shadow-[0_0_14px_rgba(56,189,248,0.2)]'
+            : isSwappedSlot
+            ? 'border border-white/[0.16] bg-[#161D28]'
+            : 'border border-white/[0.06] hover:border-white/[0.14]'
+        }`}
+      >
+        {/* Top Metadata Row: Slot Number + Multiplier / Swap Icon */}
+        <div className="w-full flex items-center justify-between min-h-[14px] mb-1">
+          <span className="text-[10px] font-bold text-slate-400 tabular-nums leading-none">
+            {numLabel}
+          </span>
+          {isC ? (
+            <span className="text-[10px] font-extrabold text-[#F5B942] tabular-nums leading-none">
+              1.15×
+            </span>
+          ) : isVC ? (
+            <span className="text-[10px] font-extrabold text-[#10B981] tabular-nums leading-none">
+              1.10×
+            </span>
+          ) : isSwappedSlot || isSwapPending ? (
+            <ArrowLeftRight
+              className={`w-3 h-3 leading-none ${isSwapPending ? 'text-sky-300' : 'text-slate-300'}`}
+            />
+          ) : null}
+        </div>
+
+        {/* Center Circular Player Photo Avatar */}
+        <div className="my-0.5">
+          <CircularPlayerAvatar player={card} isC={isC} isVC={isVC} />
+        </div>
+
+        {/* Bottom Player Name + Sub-Role */}
+        <div className="w-full mt-1.5 min-w-0">
+          <div className="font-display text-[13.5px] font-extrabold uppercase tracking-[0.02em] text-white leading-[1.05] truncate">
+            {card ? getShortName(card.name) : '—'}
+          </div>
+          <div className="text-[9px] font-semibold uppercase tracking-[0.06em] text-slate-400 mt-0.5 leading-none truncate">
+            {slotCode} • {card?.country || '—'}
+          </div>
+        </div>
+      </motion.button>
+    );
+  };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col relative">
-      {/* Subtle top stadium glow */}
-      <div className="absolute inset-x-0 top-0 h-44 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.12),transparent_65%)]" />
-
-      {/* Top 25s Timer Bar */}
-      <div className="w-full h-[4px] bg-white/[0.06] overflow-hidden shrink-0 relative z-10">
-        <div
-          className={`h-full transition-[width] duration-100 ease-linear ${
-            timerDanger
-              ? 'bg-gradient-to-r from-rose-500 to-rose-400 shadow-[0_0_10px_#F43F5E]'
-              : 'bg-gradient-to-r from-amber-500 to-amber-300 shadow-[0_0_10px_#F59E0B]'
-          }`}
-          style={{ width: `${timerPct}%` }}
-        />
-      </div>
-
-      <div className="flex-1 flex flex-col px-3.5 py-3 pb-4 gap-3 relative z-10">
-        {/* Header — 2 balanced rows so timer & title NEVER overlap on 375–430px screens */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={SPRING_CONFIG}
-          className="space-y-1.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 truncate">
+    <div className="min-h-[100dvh] flex flex-col bg-[#0B0E14] px-3.5 py-3 pb-5 gap-3">
+      {/* 1. Header & Status Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={SPRING_CONFIG}
+        className="space-y-1.5"
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 leading-none">
               Tactical Intermission
-            </span>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span
-                className={`h-8 px-2.5 rounded-full bg-[#111722] border border-white/[0.09] inline-flex items-center font-display text-base font-extrabold tabular-nums leading-none ${
-                  timerDanger ? 'text-rose-400 border-rose-400/40' : 'text-amber-300'
-                }`}
-              >
-                {timerSec}s
-              </span>
-              <button
-                type="button"
-                onClick={onOpenTeams}
-                aria-label="View Squads"
-                title="View Squads"
-                className="h-8 px-2.5 rounded-full bg-[#111722] border border-white/[0.09] flex items-center gap-1 text-[11px] font-bold text-white hover:border-amber-400/50 active:scale-95 transition"
-              >
-                <Users className="w-3.5 h-3.5 text-amber-400" />
-                <span className="tabular-nums">{roomState.players.length}</span>
-              </button>
-              <AudioControls audio={sound} variant="surface" />
-              <button
-                type="button"
-                onClick={isResigned ? onLeaveRoom : onRequestResign}
-                aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
-                title={isResigned ? 'Leave Match' : 'Resign Match'}
-                className="w-8 h-8 rounded-full bg-[#111722] border border-white/[0.09] flex items-center justify-center text-rose-400/90 hover:text-rose-300 hover:border-rose-500/45 active:scale-95 transition"
-              >
-                <Flag className="w-3.5 h-3.5" />
-              </button>
             </div>
-          </div>
-
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-[28px] font-extrabold uppercase gold-metallic-text leading-none">
+            <h2 className="font-display text-[30px] font-extrabold uppercase tracking-wide text-white leading-none mt-1">
               Final Adjustments
             </h2>
-            <span className="text-[10px] text-slate-400 font-medium whitespace-nowrap">
-              Ratings hidden
-            </span>
           </div>
-        </motion.div>
 
-        {/* Action Mode Segmented Bar (3 tabs if swap enabled, 2 tabs if disabled) */}
-        <div className={`grid ${enableSwap ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 rounded-2xl hero-panel`}>
+          <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+            {/* Compact Amber Timer Pill */}
+            <div
+              className={`h-9 px-3 rounded-full bg-[#11161F] border inline-flex items-center gap-1.5 tabular-nums ${
+                timerDanger
+                  ? 'border-rose-400/70 text-rose-300'
+                  : 'border-[#F5B942]/45 text-[#F5B942]'
+              }`}
+            >
+              <Timer className="w-3.5 h-3.5 shrink-0" />
+              <span className="font-display text-[17px] font-extrabold leading-none">
+                {timerSec}s
+              </span>
+            </div>
+
+            <AudioControls audio={sound} variant="surface" />
+
+            <button
+              type="button"
+              onClick={isResigned ? onLeaveRoom : onRequestResign}
+              aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
+              title={isResigned ? 'Leave Match' : 'Resign Match'}
+              className="w-9 h-9 rounded-full bg-[#141A22] border border-white/[0.08] flex items-center justify-center text-slate-300 hover:text-rose-300 hover:border-rose-400/45 active:scale-95 transition"
+            >
+              <Flag className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Sub-Header Status Row */}
+        <div className="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+          <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+            <EyeOff className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <span className="truncate">Ratings hidden until lock-in</span>
+          </span>
+          <span className="font-semibold text-slate-300 tabular-nums shrink-0 pl-2">
+            {actionsLeft === 0 ? 'All set' : `${actionsLeft} left`}
+          </span>
+        </div>
+      </motion.div>
+
+      {/* 2. Upper Unified 3-Column Swap & Roles Summary Card */}
+      <div className="space-y-2">
+        <div className={`rounded-xl bg-[#0F141D] border border-white/[0.08] p-1 grid ${enableSwap ? 'grid-cols-3' : 'grid-cols-2'} gap-0.5 overflow-hidden`}>
           {enableSwap && (
             <button
               type="button"
@@ -262,18 +381,15 @@ export default function TacticalPhaseScreen({
                 sound.playTap();
                 setMode('swap');
               }}
-              className={`min-h-[48px] rounded-xl px-2 py-1.5 flex flex-col items-center justify-center transition active:scale-[0.97] ${
+              className={`min-h-[52px] rounded-[9px] px-2 py-1.5 flex flex-col items-center justify-center transition ${
                 mode === 'swap'
-                  ? 'bg-sky-500/18 ring-1 ring-sky-400/70 text-white shadow-[0_0_16px_rgba(56,189,248,0.16)]'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#1B222E] ring-1 ring-inset ring-white/[0.14]'
+                  : 'hover:bg-white/[0.03]'
               }`}
             >
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold">
-                <ArrowLeftRight className="w-3.5 h-3.5 text-sky-400" />
-                1 Swap
-              </span>
-              <span className={`text-[9px] font-semibold ${hasSwap ? 'text-sky-300' : 'text-slate-300/80'}`}>
-                {hasSwap ? 'Swapped ✓' : swapSelected !== null ? 'Pick 2nd slot' : 'Tap 2 slots'}
+              <span className="text-[12px] font-bold text-white leading-tight">1 Swap</span>
+              <span className="text-[10.5px] font-medium text-slate-400 leading-tight mt-0.5 truncate max-w-full">
+                {hasSwap ? 'Swapped' : swapSelected !== null ? 'Pick 2nd' : 'Tap 2'}
               </span>
             </button>
           )}
@@ -285,18 +401,15 @@ export default function TacticalPhaseScreen({
               sound.playTap();
               setMode('captain');
             }}
-            className={`min-h-[48px] rounded-xl px-2 py-1.5 flex flex-col items-center justify-center transition active:scale-[0.97] ${
+            className={`min-h-[52px] rounded-[9px] px-2 py-1.5 flex flex-col items-center justify-center transition ${
               mode === 'captain'
-                ? 'bg-amber-500/20 ring-1 ring-amber-400/80 text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.2)]'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#1B222E] ring-1 ring-inset ring-white/[0.14]'
+                : 'hover:bg-white/[0.03]'
             }`}
           >
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold">
-              <Crown className="w-3.5 h-3.5 text-amber-400" />
-              Captain
-            </span>
-            <span className="text-[9px] text-amber-300/90 font-semibold truncate max-w-full">
-              {captainIdx !== null ? SLOTS[captainIdx] : '1.15× Secret'}
+            <span className="text-[12px] font-bold text-white leading-tight">Captain</span>
+            <span className="text-[10.5px] font-semibold text-[#F5B942] leading-tight mt-0.5 truncate max-w-full">
+              {captainIdx !== null ? SLOTS[captainIdx] : 'Pick C'}
             </span>
           </button>
 
@@ -307,158 +420,104 @@ export default function TacticalPhaseScreen({
               sound.playTap();
               setMode('vice');
             }}
-            className={`min-h-[48px] rounded-xl px-2 py-1.5 flex flex-col items-center justify-center transition active:scale-[0.97] ${
+            className={`min-h-[52px] rounded-[9px] px-2 py-1.5 flex flex-col items-center justify-center transition ${
               mode === 'vice'
-                ? 'bg-emerald-500/18 ring-1 ring-emerald-400/75 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#1B222E] ring-1 ring-inset ring-white/[0.14]'
+                : 'hover:bg-white/[0.03]'
             }`}
           >
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold">
-              <Shield className="w-3.5 h-3.5 text-emerald-400" />
-              Vice-Capt
-            </span>
-            <span className="text-[9px] text-emerald-300/90 font-semibold truncate max-w-full">
-              {viceIdx !== null ? SLOTS[viceIdx] : '1.10× Secret'}
+            <span className="text-[12px] font-bold text-white leading-tight">Vice-Capt</span>
+            <span className="text-[10.5px] font-semibold text-[#10B981] leading-tight mt-0.5 truncate max-w-full">
+              {viceIdx !== null ? SLOTS[viceIdx] : 'Pick VC'}
             </span>
           </button>
         </div>
 
-        {/* Helper / Swap Summary Strip */}
-        <div className="flex items-center justify-between text-[10.5px] px-1 gap-2">
-          {hasSwap ? (
-            <span className="text-sky-300 font-semibold inline-flex items-center gap-1.5 truncate">
-              <ArrowLeftRight className="w-3 h-3 shrink-0" />
+        {/* Swap Log Bar */}
+        {hasSwap ? (
+          <div className="rounded-xl bg-[#111722] border border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-[11.5px]">
+            <span className="inline-flex items-center gap-2 text-slate-200 font-semibold min-w-0 truncate">
+              <ArrowLeftRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="truncate">
-                {getShortName(previewRoster[swapA]?.name || '')} ↔ {getShortName(previewRoster[swapB]?.name || '')}
+                {getShortName(previewRoster[swapA]?.name || '')} ↔{' '}
+                {getShortName(previewRoster[swapB]?.name || '')}
               </span>
             </span>
-          ) : (
-            <span className="text-slate-400 inline-flex items-center gap-1.5 truncate">
-              <Lock className="w-3 h-3 text-amber-400 shrink-0" />
-              {enableSwap
-                ? 'C & VC stay hidden until Showdown'
-                : 'Swap disabled by host • Pick C & VC'}
-            </span>
-          )}
-          {hasSwap && !submitted && (
-            <button
-              type="button"
-              onClick={handleUndoSwap}
-              className="text-rose-300 font-bold hover:text-rose-200 underline shrink-0"
-            >
-              Undo swap
-            </button>
-          )}
-        </div>
-
-        {/* Official Lineup Sheet (matches Draft screen!) */}
-        <div className="hero-panel rounded-2xl overflow-hidden divide-y divide-white/[0.055] flex-1">
-          {SLOTS.map((slotName, idx) => {
-            const card = previewRoster[idx];
-            const isC = captainIdx === idx;
-            const isVC = viceIdx === idx;
-            const isSwapPending = swapSelected === idx;
-            const isSwappedSlot = hasSwap && (swapA === idx || swapB === idx);
-            const roleHint = card ? getRoleHint(card.primaryRole) : null;
-
-            return (
-              <motion.button
-                key={slotName}
+            {!submitted && (
+              <button
                 type="button"
-                disabled={submitted}
-                whileTap={submitted ? undefined : { scale: 0.99 }}
-                onClick={() => handleSlotTap(idx)}
-                className={`w-full min-h-[44px] px-3 py-1.5 text-left transition flex items-center justify-between gap-2 ${
-                  isC
-                    ? 'bg-amber-500/18 ring-1 ring-inset ring-amber-400/80'
-                    : isVC
-                    ? 'bg-emerald-500/16 ring-1 ring-inset ring-emerald-400/75'
-                    : isSwapPending || isSwappedSlot
-                    ? 'bg-sky-500/16 ring-1 ring-inset ring-sky-400/75'
-                    : 'bg-transparent hover:bg-white/[0.04]'
-                }`}
+                onClick={handleUndoSwap}
+                className="text-slate-400 hover:text-rose-300 font-semibold shrink-0 transition"
               >
-                {/* Left: Position Number + Role Accent Dot + Unclipped Slot Name */}
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="font-display text-[12px] font-bold text-slate-500 tabular-nums w-4 text-right shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${card ? SLOT_ACCENT[idx] : 'bg-white/15'}`} />
-                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.05em] text-slate-300 whitespace-nowrap">
-                    {slotName}
-                  </span>
-                </div>
+                Undo swap
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-xl bg-[#111722] border border-white/[0.05] px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <ArrowLeftRight className="w-3 h-3 text-slate-500 shrink-0" />
+              {enableSwap
+                ? mode === 'swap'
+                  ? 'Tap any 2 player cards to swap their slots'
+                  : mode === 'captain'
+                  ? 'Tap a card to assign Captain (1.15×)'
+                  : 'Tap a card to assign Vice-Captain (1.10×)'
+                : mode === 'captain'
+                ? 'Swap disabled • Tap a card for Captain (1.15×)'
+                : 'Swap disabled • Tap a card for Vice-Captain (1.10×)'}
+            </span>
+          </div>
+        )}
+      </div>
 
-                {/* Right: Non-overlapping Badges + Assigned Player + Role hint */}
-                <div className="flex items-center gap-1.5 min-w-0 flex-1 justify-end">
-                  <div className="min-w-0 text-right">
-                    <div className="flex items-center justify-end gap-1 min-w-0">
-                      {isSwappedSlot && (
-                        <span className="px-1 py-[2px] rounded bg-sky-400/20 text-sky-200 inline-flex items-center shrink-0">
-                          <ArrowLeftRight className="w-2.5 h-2.5" />
-                        </span>
-                      )}
-                      {isC && (
-                        <span className="px-1.5 py-[1px] rounded bg-amber-400 text-[#0B0E14] text-[7.5px] font-extrabold uppercase shrink-0 leading-none tabular-nums">
-                          C 1.15×
-                        </span>
-                      )}
-                      {isVC && (
-                        <span className="px-1.5 py-[1px] rounded bg-emerald-400 text-[#0B0E14] text-[7.5px] font-extrabold uppercase shrink-0 leading-none tabular-nums">
-                          VC 1.10×
-                        </span>
-                      )}
-                      <span className="font-display text-[15px] font-extrabold uppercase tracking-wide text-white truncate leading-none">
-                        {card ? getShortName(card.name) : '—'}
-                      </span>
-                    </div>
-                    {roleHint && (
-                      <div className="text-[8.5px] text-slate-400 truncate leading-none mt-0.5">
-                        {roleHint.label}
-                      </div>
-                    )}
-                  </div>
-                  {card?.countryImageUrl ? (
-                    <img
-                      src={card.countryImageUrl}
-                      alt={card.country}
-                      referrerPolicy="no-referrer"
-                      className="w-3.5 h-2.5 rounded-[1px] object-cover shrink-0 opacity-90"
-                    />
-                  ) : card ? (
-                    <span className="font-display text-[10px] font-bold text-amber-300/85 shrink-0 w-5 text-center">
-                      {card.country}
-                    </span>
-                  ) : null}
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
+      {/* 3. Categorized Card-Grid Squad Layout */}
+      <div className="space-y-3.5 flex-1">
+        {GRID_SECTIONS.map((section) => (
+          <div key={section.title} className="space-y-2">
+            {/* Section Header + Thin Dividing Rule */}
+            <div className="flex items-center gap-2.5">
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400 whitespace-nowrap">
+                {section.title}
+              </span>
+              <div className="h-[1px] flex-1 bg-white/[0.08]" />
+            </div>
 
-        {/* Bottom CTA */}
-        <div className="pt-1 mt-auto shrink-0">
-          {isResigned ? (
-            <div className="w-full min-h-[54px] rounded-2xl hero-panel ring-1 ring-rose-400/35 flex items-center justify-center gap-2 text-rose-300 font-bold text-sm">
-              You resigned — waiting for {waitingCount} manager{waitingCount === 1 ? '' : 's'}...
-            </div>
-          ) : submitted ? (
-            <div className="w-full min-h-[54px] rounded-2xl hero-panel ring-1 ring-emerald-400/40 flex items-center justify-center gap-2 text-emerald-300 font-bold text-sm">
-              <CheckCircle2 className="w-4 h-4" />
-              {activeCount <= 2
-                ? 'Locked in! Waiting for opponent...'
-                : `Locked in! Waiting for ${waitingCount} manager${waitingCount === 1 ? '' : 's'}...`}
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={handleLockIn}
-              className="w-full min-h-[56px] rounded-2xl gold-metallic-btn font-display text-2xl font-extrabold tracking-wider uppercase"
-            >
-              Lock In XI &amp; Reveal
-            </button>
-          )}
-        </div>
+            {section.cols === 2 ? (
+              <div className="grid grid-cols-2 gap-2.5 max-w-[68%] mx-auto">
+                {section.indices.map(renderCard)}
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 gap-2.5">
+                {section.indices.map(renderCard)}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 4. Bottom Primary CTA */}
+      <div className="pt-1.5 mt-auto shrink-0">
+        {isResigned ? (
+          <div className="w-full min-h-[54px] rounded-2xl bg-[#141A22] border border-rose-400/35 flex items-center justify-center gap-2 text-rose-300 font-bold text-sm">
+            You resigned — waiting for {waitingCount} manager{waitingCount === 1 ? '' : 's'}...
+          </div>
+        ) : submitted ? (
+          <div className="w-full min-h-[54px] rounded-2xl bg-[#141A22] border border-emerald-400/40 flex items-center justify-center gap-2 text-emerald-300 font-bold text-sm">
+            <CheckCircle2 className="w-4 h-4" />
+            {activeCount <= 2
+              ? 'Locked in! Waiting for opponent...'
+              : `Locked in! Waiting for ${waitingCount} manager${waitingCount === 1 ? '' : 's'}...`}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleLockIn}
+            className="w-full min-h-[56px] rounded-2xl bg-gradient-to-b from-[#F5B942] to-[#F0B53B] hover:brightness-105 active:scale-[0.985] text-[#141006] font-display text-[22px] font-extrabold tracking-[0.06em] uppercase shadow-[0_10px_28px_rgba(245,185,66,0.28)] transition"
+          >
+            Lock In XI &amp; Reveal
+          </button>
+        )}
       </div>
     </div>
   );
