@@ -9,8 +9,6 @@ import {
   Shield,
   Flame,
   AlertTriangle,
-  Volume2,
-  VolumeX,
   Flag,
   LogOut,
   Users,
@@ -22,6 +20,7 @@ import ResultCardModal from './ResultCardModal';
 import EmojiReactions from './EmojiReactions';
 import AnimatedScore from './AnimatedScore';
 import PlayerAvatar from './PlayerAvatar';
+import AudioControls from './AudioControls';
 import { COUNTRY_META, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
 
 const BAR_COLORS = [
@@ -144,21 +143,32 @@ export default function RevealScreen({
   const awards = revealState?.awards || {};
   const overallWinnerIdx = revealState?.overallWinnerIndex ?? -1;
 
-  // Sound cues on slot transitions
+  // Sound cues on slot transitions & key battle moments
   useEffect(() => {
     if (!revealState) return;
     const key = `${phase}-${revealState.currentSlotIndex}-${active?.boosts?.join(',') || ''}`;
     if (key === lastSoundKeyRef.current) return;
     lastSoundKeyRef.current = key;
 
-    if (phase === 'BASE_REVEAL') sound.playTap();
-    else if (phase === 'CLUTCH' || phase === 'COUNTER') sound.playBoost();
-    else if (phase === 'SLOT_RESULT' && active) {
-      if (active.winnerIndex === myIndex) sound.playWin();
-      else if (active.winnerIndex !== -1) sound.playLose();
+    if (phase === 'BASE_REVEAL') {
+      if (active?.isMarqueeClash || active?.cards?.some((c) => c?.isDummy)) {
+        sound.playBattleImpact();
+      } else {
+        sound.playTap();
+      }
+    } else if (phase === 'CLUTCH' || phase === 'COUNTER') {
+      sound.playBoost();
+    } else if (phase === 'SLOT_RESULT' && active) {
+      const bigImpact =
+        active.stolenByIndex !== null ||
+        active.margin >= 150 ||
+        active.cards?.some((c) => c?.isDummy);
+      if (bigImpact) sound.playBattleImpact();
+      else if (active.winnerIndex === myIndex) sound.playChooseStandard();
+      else if (active.winnerIndex !== -1) sound.playDummyReveal();
     } else if (phase === 'FINISHED') {
-      if (overallWinnerIdx === myIndex) sound.playWin();
-      else sound.playLose();
+      if (overallWinnerIdx === myIndex) sound.playVictory();
+      else sound.playDefeat();
     }
   }, [revealState, phase, active, myIndex, overallWinnerIdx, sound]);
 
@@ -265,14 +275,7 @@ export default function RevealScreen({
           >
             {isFinished || isResigned ? <LogOut className="w-3.5 h-3.5" /> : <Flag className="w-3.5 h-3.5" />}
           </button>
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-label="Toggle Sound"
-            className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition"
-          >
-            {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-          </button>
+          <AudioControls audio={sound} variant="surface" />
         </div>
       </div>
 

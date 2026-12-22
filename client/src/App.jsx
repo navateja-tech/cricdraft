@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertTriangle, Info } from 'lucide-react';
 import { useSocket } from './hooks/useSocket';
-import { useSound } from './hooks/useSound';
+import { useAudio } from './hooks/useAudio';
 import LobbyScreen from './components/LobbyScreen';
 import DraftCardScreen from './components/DraftCardScreen';
 import TacticalPhaseScreen from './components/TacticalPhaseScreen';
@@ -19,13 +19,31 @@ const PAGE_TRANSITION = {
 
 export default function App() {
   const socket = useSocket();
-  const sound = useSound();
+  const sound = useAudio();
   const { roomState, revealState, toast } = socket;
   const [resignOpen, setResignOpen] = useState(false);
   const [resigning, setResigning] = useState(false);
   const [teamsOpen, setTeamsOpen] = useState(false);
+  const prevStatusRef = useRef(null);
 
   const status = roomState?.status || 'LOBBY';
+
+  // Automatic BGM transitions & battle-start SFX across app phases
+  useEffect(() => {
+    const prevStatus = prevStatusRef.current;
+    prevStatusRef.current = status;
+
+    if (status === 'DRAFTING' || status === 'TACTICAL') {
+      sound.playBgm('draft', { fadeMs: 900 });
+    } else if (status === 'REVEAL' || status === 'RESULTS') {
+      if (status === 'REVEAL' && prevStatus !== 'REVEAL' && prevStatus !== 'RESULTS') {
+        sound.playBattleStart();
+      }
+      sound.playBgm('battle', { fadeMs: 1100 });
+    } else if (status === 'LOBBY') {
+      sound.stopBgm(500);
+    }
+  }, [status, sound.playBgm, sound.playBattleStart]);
 
   const handleConfirmResign = async () => {
     setResigning(true);

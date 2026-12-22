@@ -4,8 +4,6 @@ import {
   Users,
   RefreshCw,
   RotateCcw,
-  Volume2,
-  VolumeX,
   ShieldAlert,
   Sparkles,
   AlertTriangle,
@@ -15,6 +13,7 @@ import PlayerMiniCard from './PlayerMiniCard';
 import SlotGrid from './SlotGrid';
 import EmojiReactions from './EmojiReactions';
 import PlayerAvatar from './PlayerAvatar';
+import AudioControls from './AudioControls';
 import { COUNTRY_META, getRoleHint, SPRING_CONFIG } from '../utils/constants';
 
 export default function DraftCardScreen({
@@ -148,7 +147,7 @@ export default function DraftCardScreen({
     if (reveal && reveal.seq !== lastDummySeqRef.current) {
       lastDummySeqRef.current = reveal.seq;
       setDummyModal(reveal);
-      sound.playVeto();
+      sound.playDummyReveal();
       const t = setTimeout(() => setDummyModal(null), 2800);
       return () => clearTimeout(t);
     }
@@ -166,7 +165,13 @@ export default function DraftCardScreen({
 
   const handleSlotPick = async (slotIndex) => {
     if (!selectedCard) return;
-    sound.playLock();
+    if (selectedCard.isDummy) {
+      sound.playDummyReveal();
+    } else if (selectedCard.cardType === 'rare' || selectedCard.isRare) {
+      sound.playChooseRare();
+    } else {
+      sound.playChooseStandard();
+    }
     setRecentPickSlot(slotIndex);
     setTimeout(() => setRecentPickSlot(null), 700);
     const res = await onPickCardSlot(selectedCard.id, slotIndex);
@@ -197,7 +202,7 @@ export default function DraftCardScreen({
   };
 
   const handleTriplePass = async () => {
-    sound.playPass();
+    sound.playReroll();
     setSelectedCardId(null);
     // Gather cards into center tilted deck before spreading out the new deal
     setIsShuffling(true);
@@ -276,13 +281,7 @@ export default function DraftCardScreen({
             >
               <Flag className="w-3.5 h-3.5" />
             </button>
-            <button
-              onClick={onToggleMute}
-              aria-label="Toggle Sound"
-              className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition"
-            >
-              {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
+            <AudioControls audio={sound} variant="surface" />
             <button
               onClick={onOpenTeams}
               aria-label="View Squads"

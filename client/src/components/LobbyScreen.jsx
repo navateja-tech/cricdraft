@@ -8,8 +8,6 @@ import {
   Sparkles,
   Shield,
   ShieldAlert,
-  Volume2,
-  VolumeX,
   LogOut,
   Trophy,
   Flame,
@@ -23,6 +21,7 @@ import {
   ArrowLeftRight
 } from 'lucide-react';
 import { FORMATS, GAME_MODES, SPRING_CONFIG } from '../utils/constants';
+import AudioControls from './AudioControls';
 
 function CricketBatIcon({ className = 'w-4 h-4' }) {
   return (
@@ -251,13 +250,7 @@ export default function LobbyScreen({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              onClick={onToggleMute}
-              aria-label="Toggle Sound"
-              className="w-9 h-9 rounded-full field-recess flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition"
-            >
-              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+            <AudioControls audio={sound} variant="recess" />
             <button
               onClick={onLeaveRoom}
               aria-label="Leave Room"
@@ -559,13 +552,7 @@ export default function LobbyScreen({
           </span>
         </div>
 
-        <button
-          onClick={onToggleMute}
-          aria-label="Toggle Sound"
-          className="w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 hover:text-white active:scale-95 transition"
-        >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-        </button>
+        <AudioControls audio={sound} variant="hero" />
       </div>
 
       {/* Hero Title Block */}

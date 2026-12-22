@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeftRight, Crown, Shield, CheckCircle2, Lock, Flag, Users } from 'lucide-react';
 import { SLOTS, SLOT_ACCENT, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
+import AudioControls from './AudioControls';
 
 export default function TacticalPhaseScreen({
   roomState,
@@ -226,6 +227,7 @@ export default function TacticalPhaseScreen({
                 Ratings hidden
               </div>
             </div>
+            <AudioControls audio={sound} variant="surface" />
             <button
               type="button"
               onClick={onOpenTeams}
