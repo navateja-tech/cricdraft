@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Copy,
@@ -18,6 +18,8 @@ import {
   User,
   Pencil,
   Star,
+  Crown,
+  AlertTriangle,
   ArrowLeftRight
 } from 'lucide-react';
 import { FORMATS, GAME_MODES, SPRING_CONFIG } from '../utils/constants';
@@ -53,41 +55,138 @@ function SectionDivider({ title }) {
   );
 }
 
-function RichDropdown({ label, value, options, disabled = false, icon, onChange }) {
+function getModeIcon(modeId, className = 'w-4 h-4') {
+  switch (modeId) {
+    case 'Classic':
+      return <Trophy className={className} />;
+    case 'Rising Stars':
+      return <Star className={className} />;
+    case 'Legends':
+      return <Crown className={className} />;
+    case 'Worst XI':
+      return <AlertTriangle className={className} />;
+    case 'IPL':
+      return <CricketBatIcon className={className} />;
+    default:
+      return <Trophy className={className} />;
+  }
+}
+
+function RichDropdown({ label, subtitle, value, options, disabled = false, onChange }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
   const current = options.find((opt) => opt.id === value) || options[0];
 
-  return (
-    <div className="min-w-0">
-      <label className="block text-[10px] uppercase tracking-[0.14em] text-slate-400 font-semibold mb-1.5">
-        {label}
-      </label>
-      <div className="relative field-recess rounded-xl min-h-[54px] px-3.5 py-2 flex items-center gap-3 transition focus-within:border-amber-400/60 focus-within:ring-1 focus-within:ring-amber-400/35">
-        <div className="text-amber-300/90 shrink-0">{icon}</div>
-        <div className="min-w-0 flex-1 pr-6">
-          <div className="text-[13.5px] font-semibold text-white leading-tight truncate">
-            {current?.id}
-          </div>
-          <div className="text-[10.5px] text-slate-400 leading-tight truncate mt-0.5">
-            {current?.hint}
-          </div>
-        </div>
-        <ChevronDown className="w-4 h-4 text-slate-300 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+  useEffect(() => {
+    if (!open) return;
+    const onOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
-        {/* Native select overlay for crisp, bug-free mobile & desktop dropdown */}
-        <select
-          value={value}
-          disabled={disabled}
-          onChange={(e) => onChange(e.target.value)}
-          aria-label={label}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-default"
-        >
-          {options.map((opt) => (
-            <option key={opt.id} value={opt.id} className="bg-[#141923] text-white">
-              {opt.id} — {opt.hint}
-            </option>
-          ))}
-        </select>
+  return (
+    <div ref={wrapperRef} className={`min-w-0 relative ${open ? 'z-50' : 'z-10'}`}>
+      <div className="mb-1.5">
+        <label className="block text-[10px] uppercase tracking-[0.14em] text-slate-300 font-bold leading-tight">
+          {label}
+        </label>
+        {subtitle && (
+          <div className="text-[10.5px] text-slate-400 leading-tight mt-0.5">
+            {subtitle}
+          </div>
+        )}
       </div>
+
+      <button
+        type="button"
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => !disabled && setOpen((prev) => !prev)}
+        className={`w-full rounded-xl min-h-[48px] px-3.5 py-2 flex items-center justify-between gap-2.5 text-left transition ${
+          open
+            ? 'bg-[#1A2130] ring-1 ring-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.18)]'
+            : 'field-recess hover:border-white/20'
+        } ${disabled ? 'cursor-default opacity-80' : 'cursor-pointer active:scale-[0.995]'}`}
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="text-amber-300 shrink-0">{getModeIcon(current?.id, 'w-4 h-4')}</span>
+          <span className="text-[13.5px] font-semibold text-white truncate leading-tight">
+            {current?.display || current?.id}
+          </span>
+        </div>
+        <ChevronDown
+          className={`w-4 h-4 text-slate-300 shrink-0 transition-transform duration-200 ${
+            open ? 'rotate-180 text-amber-300' : ''
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+            transition={{ duration: 0.14 }}
+            className="absolute left-0 right-0 mt-1.5 rounded-xl overflow-hidden divide-y divide-white/[0.08] z-50"
+            style={{
+              backgroundColor: '#1E2736',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              boxShadow: '0 20px 44px rgba(0, 0, 0, 0.78)'
+            }}
+          >
+            {options.map((opt) => {
+              const selected = opt.id === value;
+              return (
+                <li key={opt.id} role="option" aria-selected={selected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(opt.id);
+                      setOpen(false);
+                    }}
+                    className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left transition ${
+                      selected
+                        ? 'bg-amber-500/[0.16] text-amber-200'
+                        : 'text-slate-100 hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className={selected ? 'text-amber-300 shrink-0' : 'text-slate-300 shrink-0'}>
+                        {getModeIcon(opt.id, 'w-4 h-4')}
+                      </span>
+                      <div className="min-w-0">
+                        <div className={`text-[13px] font-semibold truncate leading-tight ${selected ? 'text-amber-200' : 'text-white'}`}>
+                          {opt.display || opt.id}
+                        </div>
+                        {opt.hint && (
+                          <div className="text-[9.5px] text-slate-400 truncate leading-tight mt-0.5">
+                            {opt.hint}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    {selected && <Check className="w-4 h-4 text-amber-300 shrink-0" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -242,8 +341,9 @@ export default function LobbyScreen({
         {/* Header */}
         <div className="flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
-            <span className="font-display text-2xl font-extrabold tracking-wide gold-metallic-text leading-none">
-              XI DRAFT
+            <span className="font-display text-2xl font-extrabold tracking-wide leading-none">
+              <span className="text-white">CRICKET</span>
+              <span className="gold-metallic-text">XI</span>
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-white/[0.06] text-slate-300 border border-white/10">
               Lobby
@@ -411,10 +511,10 @@ export default function LobbyScreen({
           <div className="space-y-2.5">
             <RichDropdown
               label="Game Mode"
+              subtitle="Different players in every mode"
               value={settings.gameMode}
               options={GAME_MODES}
               disabled={!isHost}
-              icon={<Trophy className="w-5 h-5" />}
               onChange={(val) => handleSettingChange({ gameMode: val })}
             />
           </div>
@@ -450,41 +550,42 @@ export default function LobbyScreen({
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+          <div className="grid grid-cols-[1fr_1.45fr_1fr] gap-2 pt-0.5">
             <button
               disabled={!isHost}
               onClick={() => handleSettingChange({ enableVeto: !settings.enableVeto })}
-              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
+              className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap transition active:scale-[0.97] ${
                 settings.enableVeto
-                  ? 'bg-gradient-to-b from-rose-900/75 to-rose-950/90 text-rose-100 ring-1 ring-inset ring-rose-400/55 shadow-[0_0_16px_rgba(244,63,94,0.2)]'
-                  : 'bg-white/[0.04] text-slate-500'
+                  ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                  : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
               }`}
             >
-              <Shield className="w-3 h-3 shrink-0" />
+              <Shield className={`w-3 h-3 shrink-0 ${settings.enableVeto ? 'text-amber-300' : 'text-slate-500'}`} />
               Hold {settings.enableVeto ? 'ON' : 'OFF'}
             </button>
             <button
               disabled={!isHost}
               onClick={() => handleSettingChange({ enableMysteryRound: !settings.enableMysteryRound })}
-              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
+              title="Mystery Card"
+              className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-wide whitespace-nowrap transition active:scale-[0.97] ${
                 settings.enableMysteryRound
-                  ? 'bg-gradient-to-b from-amber-800/55 to-amber-950/85 text-amber-100 ring-1 ring-inset ring-amber-400/60 shadow-[0_0_16px_rgba(245,158,11,0.2)]'
-                  : 'bg-white/[0.04] text-slate-500'
+                  ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                  : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
               }`}
             >
-              <Sparkles className="w-3 h-3 shrink-0" />
-              R6 {settings.enableMysteryRound ? 'ON' : 'OFF'}
+              <Sparkles className={`w-3 h-3 shrink-0 ${settings.enableMysteryRound ? 'text-amber-300' : 'text-slate-500'}`} />
+              Mystery Card {settings.enableMysteryRound ? 'ON' : 'OFF'}
             </button>
             <button
               disabled={!isHost}
               onClick={() => handleSettingChange({ enableSwap: settings.enableSwap === false })}
-              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
+              className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap transition active:scale-[0.97] ${
                 settings.enableSwap !== false
-                  ? 'bg-gradient-to-b from-sky-900/70 to-sky-950/90 text-sky-100 ring-1 ring-inset ring-sky-400/55 shadow-[0_0_16px_rgba(56,189,248,0.18)]'
-                  : 'bg-white/[0.04] text-slate-500'
+                  ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                  : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
               }`}
             >
-              <ArrowLeftRight className="w-3 h-3 shrink-0" />
+              <ArrowLeftRight className={`w-3 h-3 shrink-0 ${settings.enableSwap !== false ? 'text-amber-300' : 'text-slate-500'}`} />
               Swap {settings.enableSwap !== false ? 'ON' : 'OFF'}
             </button>
           </div>
@@ -568,23 +669,14 @@ export default function LobbyScreen({
         </div>
 
         <div className="flex items-center justify-center gap-3">
-          <Star className="w-4 h-4 text-amber-300 fill-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.65)]" />
-          <h1 className="font-display text-[54px] font-extrabold tracking-[0.03em] leading-[0.94] uppercase gold-metallic-text">
-            XI DRAFT
+          <h1 className="font-display text-[56px] font-extrabold tracking-[0.04em] leading-[0.94] uppercase drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+            <span className="text-white">CRICKET</span>
+            <span className="gold-metallic-text">XI</span>
           </h1>
-          <Star className="w-4 h-4 text-amber-300 fill-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.65)]" />
         </div>
 
-        <div className="flex items-center justify-center gap-2.5 mt-1">
-          <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-amber-300/60" />
-          <span className="font-display text-[11px] font-bold uppercase tracking-[0.26em] text-amber-200/90">
-            Cricket Edition
-          </span>
-          <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-amber-300/60" />
-        </div>
-
-        <p className="text-[11px] text-slate-200/90 mt-1.5 max-w-[295px] mx-auto leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-          Draft 11 stars blind from 3-card deals. Outsmart with Holds, Captains &amp; Momentum boosts.
+        <p className="text-[11.5px] text-slate-200/90 mt-1.5 max-w-[295px] mx-auto leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+          Blind 3-card cricket drafts. Outsmart with Holds, Captains &amp; Momentum.
         </p>
       </motion.div>
 
@@ -687,9 +779,9 @@ export default function LobbyScreen({
               {/* Game Mode Dropdown */}
               <RichDropdown
                 label="Game Mode"
+                subtitle="Different players in every mode"
                 value={draftSettings.gameMode}
                 options={GAME_MODES}
-                icon={<Trophy className="w-5 h-5" />}
                 onChange={(val) => handleSettingChange({ gameMode: val })}
               />
 
@@ -722,41 +814,42 @@ export default function LobbyScreen({
                 />
               </div>
 
-              {/* Chamfered Hold, R6 Mystery & Swap Toggles */}
-              <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+              {/* Rounded Gold Hold, Mystery Card & Swap Toggles */}
+              <div className="grid grid-cols-[1fr_1.45fr_1fr] gap-2 pt-0.5">
                 <button
                   onClick={() => handleSettingChange({ enableVeto: !draftSettings.enableVeto })}
-                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                  className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap transition active:scale-[0.97] ${
                     draftSettings.enableVeto
-                      ? 'bg-gradient-to-b from-rose-900/75 to-[#3A141C] text-rose-100 ring-1 ring-inset ring-rose-400/55 shadow-[0_0_16px_rgba(244,63,94,0.22)]'
-                      : 'bg-white/[0.04] text-slate-500'
+                      ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                      : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
                   }`}
                 >
-                  <ShieldAlert className={`w-3 h-3 shrink-0 ${draftSettings.enableVeto ? 'text-rose-300' : 'text-slate-500'}`} />
+                  <ShieldAlert className={`w-3 h-3 shrink-0 ${draftSettings.enableVeto ? 'text-amber-300' : 'text-slate-500'}`} />
                   Hold {draftSettings.enableVeto ? 'ON' : 'OFF'}
                 </button>
                 <button
                   onClick={() =>
                     handleSettingChange({ enableMysteryRound: !draftSettings.enableMysteryRound })
                   }
-                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                  title="Mystery Card"
+                  className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-wide whitespace-nowrap transition active:scale-[0.97] ${
                     draftSettings.enableMysteryRound
-                      ? 'bg-gradient-to-b from-[#4B3914] to-[#2A200C] text-amber-100 ring-1 ring-inset ring-amber-400/60 shadow-[0_0_16px_rgba(245,158,11,0.22)]'
-                      : 'bg-white/[0.04] text-slate-500'
+                      ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                      : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
                   }`}
                 >
                   <Sparkles className={`w-3 h-3 shrink-0 ${draftSettings.enableMysteryRound ? 'text-amber-300' : 'text-slate-500'}`} />
-                  R6 {draftSettings.enableMysteryRound ? 'ON' : 'OFF'}
+                  Mystery Card {draftSettings.enableMysteryRound ? 'ON' : 'OFF'}
                 </button>
                 <button
                   onClick={() => handleSettingChange({ enableSwap: !draftSettings.enableSwap })}
-                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                  className={`min-h-[42px] px-2 rounded-xl inline-flex items-center justify-center gap-1 text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap transition active:scale-[0.97] ${
                     draftSettings.enableSwap
-                      ? 'bg-gradient-to-b from-sky-900/70 to-[#0C2030] text-sky-100 ring-1 ring-inset ring-sky-400/55 shadow-[0_0_16px_rgba(56,189,248,0.18)]'
-                      : 'bg-white/[0.04] text-slate-500'
+                      ? 'bg-gradient-to-b from-amber-500/28 to-amber-700/22 text-amber-200 ring-1 ring-inset ring-amber-400/75 shadow-[0_0_16px_rgba(245,158,11,0.18)]'
+                      : 'bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] text-slate-500'
                   }`}
                 >
-                  <ArrowLeftRight className={`w-3 h-3 shrink-0 ${draftSettings.enableSwap ? 'text-sky-300' : 'text-slate-500'}`} />
+                  <ArrowLeftRight className={`w-3 h-3 shrink-0 ${draftSettings.enableSwap ? 'text-amber-300' : 'text-slate-500'}`} />
                   Swap {draftSettings.enableSwap ? 'ON' : 'OFF'}
                 </button>
               </div>

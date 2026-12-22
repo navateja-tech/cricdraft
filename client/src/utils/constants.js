@@ -149,11 +149,11 @@ export function getRoleHint(primaryRole) {
 export const FORMATS = ['T20', 'ODI', 'Test'];
 
 export const GAME_MODES = [
-  { id: 'Classic', hint: '76 stars • 6 Rare • Trap bluffs' },
-  { id: 'Rising Stars', hint: '64 next-gen talents' },
-  { id: 'Legends', hint: '64 icons • 9 Rare • Trap bluffs' },
-  { id: 'IPL', hint: '64 franchise heroes • 3 Rare' },
-  { id: 'Worst XI', hint: '60 cult flops • Lowest wins' }
+  { id: 'Classic', display: 'Classic (2000s–Present)', hint: '76 stars • 6 Rare • Trap bluffs' },
+  { id: 'Rising Stars', display: 'Rising Stars', hint: '64 next-gen talents' },
+  { id: 'Legends', display: 'Legends', hint: '64 icons • 9 Rare • Trap bluffs' },
+  { id: 'Worst XI', display: 'Worst XI', hint: '60 cult flops • Lowest wins' },
+  { id: 'IPL', display: 'IPL', hint: '64 franchise heroes • 3 Rare' }
 ];
 
 export const EMOJIS = ['🔥', '💀', '😂', '👏'];

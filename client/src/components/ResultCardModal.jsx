@@ -48,8 +48,8 @@ export default function ResultCardModal({
           if (navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: 'XI Draft Match Result',
-              text: winner ? `${winner.name} won our XI Draft battle!` : 'Epic draw in XI Draft!'
+              title: 'CRICKETXI Match Result',
+              text: winner ? `${winner.name} won our CRICKETXI battle!` : 'Epic draw in CRICKETXI!'
             });
             setDone(true);
             setTimeout(() => setDone(false), 2000);
@@ -116,8 +116,9 @@ export default function ResultCardModal({
             >
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <div className="font-display text-2xl font-extrabold amber-text leading-none">
-                    XI DRAFT
+                  <div className="font-display text-2xl font-extrabold leading-none">
+                    <span className="text-white">CRICKET</span>
+                    <span className="amber-text">XI</span>
                   </div>
                   <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-0.5">
                     {roomState.settings.format} • {roomState.settings.gameMode}

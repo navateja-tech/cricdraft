@@ -207,6 +207,46 @@
   scrollbar-width: none;
 }
 
+/* Custom tactile range sliders inside Audio Mixer */
+.audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+.audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #F59E0B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.audio-slider::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+.audio-slider-sky::-webkit-slider-thumb {
+  border-color: #38BDF8;
+}
+.audio-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #F59E0B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+.audio-slider-sky::-moz-range-thumb {
+  border-color: #38BDF8;
+}
+
 /* Custom subtle scrollbars inside sheets/modals */
 ::-webkit-scrollbar {
   width: 4px;
