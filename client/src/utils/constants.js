@@ -164,9 +164,9 @@ export const PITCH_CONDITIONS = [
 ];
 
 export const GAME_MODES = [
-  { id: 'Classic H2H', hint: 'All 48 stars' },
-  { id: 'Modern Stars', hint: 'Current era' },
-  { id: 'Legends', hint: 'All-time icons' },
+  { id: 'Classic H2H', hint: 'All 265 stars' },
+  { id: 'Modern Stars', hint: '241 ICC ranked' },
+  { id: 'Legends', hint: '24 all-time icons' },
   { id: 'Worst XI', hint: 'Lowest wins' }
 ];
 
@@ -182,7 +182,18 @@ export const COUNTRY_META = {
   SL: { label: 'SL', stripe: '#3B82F6', stripe2: '#F59E0B', bg: 'from-blue-500/35 to-amber-500/25', ring: 'border-blue-400/35', text: 'text-blue-200' },
   WI: { label: 'WI', stripe: '#9F1239', stripe2: '#FBBF24', bg: 'from-rose-700/40 to-amber-500/20', ring: 'border-rose-400/35', text: 'text-rose-200' },
   BAN: { label: 'BAN', stripe: '#10B981', stripe2: '#F43F5E', bg: 'from-emerald-600/35 to-rose-500/25', ring: 'border-emerald-400/35', text: 'text-emerald-200' },
-  AFG: { label: 'AFG', stripe: '#3B82F6', stripe2: '#F43F5E', bg: 'from-blue-600/35 to-rose-500/25', ring: 'border-blue-400/35', text: 'text-blue-200' }
+  AFG: { label: 'AFG', stripe: '#3B82F6', stripe2: '#F43F5E', bg: 'from-blue-600/35 to-rose-500/25', ring: 'border-blue-400/35', text: 'text-blue-200' },
+  ZIM: { label: 'ZIM', stripe: '#EF4444', stripe2: '#FACC15', bg: 'from-rose-600/35 to-amber-500/25', ring: 'border-amber-400/35', text: 'text-amber-200' },
+  IRE: { label: 'IRE', stripe: '#10B981', stripe2: '#F97316', bg: 'from-emerald-500/35 to-orange-400/20', ring: 'border-emerald-400/35', text: 'text-emerald-200' },
+  SCO: { label: 'SCO', stripe: '#3B82F6', stripe2: '#E2E8F0', bg: 'from-blue-600/35 to-slate-400/25', ring: 'border-blue-400/35', text: 'text-blue-200' },
+  NED: { label: 'NED', stripe: '#F97316', stripe2: '#3B82F6', bg: 'from-orange-500/35 to-blue-500/25', ring: 'border-orange-400/35', text: 'text-orange-200' },
+  NEP: { label: 'NEP', stripe: '#EF4444', stripe2: '#2563EB', bg: 'from-rose-600/35 to-blue-600/25', ring: 'border-rose-400/35', text: 'text-rose-200' },
+  NAM: { label: 'NAM', stripe: '#2563EB', stripe2: '#EF4444', bg: 'from-blue-600/35 to-rose-500/20', ring: 'border-blue-400/35', text: 'text-blue-200' },
+  USA: { label: 'USA', stripe: '#2563EB', stripe2: '#EF4444', bg: 'from-blue-600/35 to-rose-500/25', ring: 'border-blue-400/35', text: 'text-blue-200' },
+  UAE: { label: 'UAE', stripe: '#10B981', stripe2: '#EF4444', bg: 'from-emerald-600/35 to-rose-500/20', ring: 'border-emerald-400/35', text: 'text-emerald-200' },
+  OMA: { label: 'OMA', stripe: '#EF4444', stripe2: '#10B981', bg: 'from-rose-600/35 to-emerald-500/20', ring: 'border-rose-400/35', text: 'text-rose-200' },
+  CAN: { label: 'CAN', stripe: '#EF4444', stripe2: '#FFFFFF', bg: 'from-rose-600/35 to-slate-300/20', ring: 'border-rose-400/35', text: 'text-rose-200' },
+  ITA: { label: 'ITA', stripe: '#10B981', stripe2: '#3B82F6', bg: 'from-emerald-500/35 to-blue-500/20', ring: 'border-sky-400/35', text: 'text-sky-200' }
 };
 
 export function getInitials(name = '') {

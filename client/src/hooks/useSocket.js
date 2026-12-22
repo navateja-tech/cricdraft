@@ -93,9 +93,11 @@ export function useSocket() {
       showToast(`${vetoedBy} used VETO!`, 'rose');
     });
 
-    socket.on('resign_toast', ({ resignedBy, winnerName }) => {
+    socket.on('resign_toast', ({ resignedBy, winnerName, matchEnded }) => {
       showToast(
-        winnerName ? `${resignedBy} resigned — ${winnerName} wins!` : `${resignedBy} resigned.`,
+        matchEnded && winnerName
+          ? `${resignedBy} resigned — ${winnerName} wins!`
+          : `${resignedBy} resigned from the match.`,
         'rose'
       );
     });

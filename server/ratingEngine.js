@@ -127,11 +127,11 @@ export function calculateSlotBreakdown({
 
   let leadershipMultiplier = 1;
   if (isCaptain) {
-    leadershipMultiplier = 2.0;
-    score *= 2.0;
+    leadershipMultiplier = 1.15;
+    score *= 1.15;
   } else if (isViceCaptain) {
-    leadershipMultiplier = 1.5;
-    score *= 1.5;
+    leadershipMultiplier = 1.10;
+    score *= 1.10;
   }
 
   const finalScore = Math.round(Math.min(score, 2000));

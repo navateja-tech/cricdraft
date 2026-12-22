@@ -19,6 +19,15 @@ import ResultCardModal from './ResultCardModal';
 import EmojiReactions from './EmojiReactions';
 import { COUNTRY_META, getInitials, getShortName, SPRING_CONFIG } from '../utils/constants';
 
+const BAR_COLORS = [
+  'from-amber-500 to-yellow-300',
+  'from-emerald-400 to-emerald-500',
+  'from-sky-400 to-cyan-400',
+  'from-rose-400 to-orange-400',
+  'from-lime-400 to-emerald-400',
+  'from-yellow-300 to-amber-400'
+];
+
 export default function RevealScreen({
   roomState,
   revealState,
@@ -38,13 +47,27 @@ export default function RevealScreen({
   const lastSoundKeyRef = useRef('');
 
   const players = roomState.players || [];
+  const isMulti = players.length > 2;
   const myIndex = players.findIndex((p) => p.id === socketId);
+  const isResigned = Boolean(players[myIndex]?.resigned);
   const isFinished = roomState.status === 'RESULTS' || revealState?.phase === 'FINISHED';
 
-  const wins = revealState?.wins || [0, 0];
-  const totals = revealState?.totals || [0, 0];
-  const banks = revealState?.momentumBanks || [0, 0];
+  const wins = revealState?.wins || players.map(() => 0);
+  const totals = revealState?.totals || players.map(() => 0);
+  const banks = revealState?.momentumBanks || players.map(() => 0);
   const winProbP0 = revealState?.winProbabilityP0 ?? 50;
+  const winProbabilities = revealState?.winProbabilities || [];
+  const standings =
+    revealState?.standings ||
+    players.map((p, idx) => ({
+      playerIndex: idx,
+      name: p.name,
+      wins: wins[idx] || 0,
+      total: totals[idx] || 0,
+      momentumBank: banks[idx] || 0,
+      resigned: Boolean(p.resigned)
+    }));
+
   const active = revealState?.activeMatchup || null;
   const slotResults = revealState?.slotResults || [];
   const phase = revealState?.phase || 'INTRO';
@@ -88,25 +111,33 @@ export default function RevealScreen({
     await onRematch();
   };
 
-  // Compute deficit for Clutch Window helper
+  // Compute deficit against current leader for Clutch Window helper
   let deficit = 0;
   if (active && (phase === 'CLUTCH' || phase === 'COUNTER')) {
     const elig = active.eligibleBoosterIndex;
-    const opp = elig === 0 ? 1 : 0;
     if (elig !== null) {
-      deficit = isWorstXI
-        ? Math.max(0, active.finalScore[elig] - active.finalScore[opp])
-        : Math.max(0, active.finalScore[opp] - active.finalScore[elig]);
+      const activeScores = players
+        .map((p, idx) => ({ idx, score: active.finalScore[idx] ?? 0, resigned: Boolean(p.resigned) }))
+        .filter((e) => !e.resigned && e.idx !== elig)
+        .map((e) => e.score);
+      if (activeScores.length > 0) {
+        const target = isWorstXI ? Math.min(...activeScores) : Math.max(...activeScores);
+        deficit = isWorstXI
+          ? Math.max(0, (active.finalScore[elig] ?? 0) - target)
+          : Math.max(0, target - (active.finalScore[elig] ?? 0));
+      }
     }
   }
 
+  const activeQuips = active?.quips?.filter(Boolean) || [];
+
   return (
     <div className="min-h-[100dvh] flex flex-col px-3.5 py-3 pb-4 gap-3">
-      {/* Header + Mute */}
+      {/* Header + Resign/Leave + Mute */}
       <div className="flex items-center justify-between">
         <div>
           <span className="font-display text-2xl font-extrabold amber-text leading-none uppercase">
-            {isFinished ? 'Final Verdict' : 'Live Showdown'}
+            {isFinished ? 'Final Verdict' : isMulti ? `${players.length}P Showdown` : 'Live Showdown'}
           </span>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
             {roomState.settings.format} • {roomState.settings.pitchCondition}
@@ -114,12 +145,12 @@ export default function RevealScreen({
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          {isFinished ? (
+          {isFinished || isResigned ? (
             <button
               onClick={onLeaveRoom}
               aria-label="Leave Room"
               title="Leave Room"
-              className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-rose-300 active:scale-95 transition"
+              className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-slate-300 hover:text-rose-300 active:scale-95 transition"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -128,7 +159,7 @@ export default function RevealScreen({
               onClick={onRequestResign}
               aria-label="Resign Match"
               title="Resign Match"
-              className="h-9 px-2.5 rounded-full glass-panel flex items-center gap-1 text-[11px] font-bold text-rose-400 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
+              className="h-9 px-2.5 rounded-full surface-card flex items-center gap-1 text-[11px] font-bold text-rose-400 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
             >
               <Flag className="w-3.5 h-3.5" />
               Resign
@@ -137,61 +168,112 @@ export default function RevealScreen({
           <button
             onClick={onToggleMute}
             aria-label="Toggle Sound"
-            className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white"
+            className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-slate-300 hover:text-white"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Live Win-Probability Tug-of-War Meter */}
-      <div className="glass-panel rounded-2xl p-3 space-y-2">
-        <div className="flex items-center justify-between text-xs font-bold">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display text-lg font-extrabold text-white truncate">
-                {players[0]?.name}
-              </span>
-              <span className="text-amber-300 font-display text-xl font-extrabold">{wins[0]}</span>
-            </div>
-            <div className="text-[10px] text-amber-300/90 inline-flex items-center gap-1">
-              <Zap className="w-3 h-3 fill-amber-300" />
-              Bank: {banks[0]}
-            </div>
+      {/* Live Win-Probability Meter (2P tug-of-war OR 3–6P ranked leaderboard) */}
+      {isMulti ? (
+        <div className="surface-card rounded-2xl p-3 space-y-2">
+          {/* Proportional multi-player bar */}
+          <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+            {players.map((p, idx) => (
+              <motion.div
+                key={p.id}
+                animate={{ width: `${winProbabilities[idx] || 0}%` }}
+                transition={SPRING_CONFIG}
+                className={`h-full bg-gradient-to-r ${BAR_COLORS[idx % BAR_COLORS.length]}`}
+              />
+            ))}
           </div>
 
-          <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold text-center">
-            <div>{winProbP0}% — {100 - winProbP0}%</div>
-            <div className="text-[9px] text-slate-500">Win Prob</div>
-          </div>
-
-          <div className="min-w-0 text-right">
-            <div className="flex items-center justify-end gap-1.5">
-              <span className="text-emerald-300 font-display text-xl font-extrabold">{wins[1]}</span>
-              <span className="font-display text-lg font-extrabold text-white truncate">
-                {players[1]?.name}
-              </span>
-            </div>
-            <div className="text-[10px] text-emerald-300/90 inline-flex items-center justify-end gap-1">
-              <Zap className="w-3 h-3 fill-emerald-300" />
-              Bank: {banks[1]}
-            </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {standings.map((s, rank) => (
+              <div
+                key={s.playerIndex}
+                className={`rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1.5 ${
+                  rank === 0 && !s.resigned
+                    ? 'bg-amber-500/14 ring-1 ring-amber-400/45'
+                    : 'surface-inner'
+                } ${s.resigned ? 'opacity-50' : ''}`}
+              >
+                <div className="min-w-0 flex items-center gap-1.5">
+                  <span className="font-display text-sm font-extrabold text-slate-400 w-4 shrink-0">
+                    #{rank + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-display text-sm font-bold text-white truncate uppercase leading-tight">
+                      {s.name}
+                    </div>
+                    <div className="text-[9px] text-amber-300/90 inline-flex items-center gap-0.5 leading-none">
+                      <Zap className="w-2.5 h-2.5 fill-amber-300" />
+                      {s.momentumBank}
+                      {s.resigned && <span className="text-rose-400 ml-1">OUT</span>}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="font-display text-lg font-extrabold text-amber-300 leading-none">
+                    {s.wins}
+                  </div>
+                  <div className="text-[8px] text-slate-500 font-bold">WINS</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
+      ) : (
+        <div className="surface-card rounded-2xl p-3 space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="font-display text-lg font-extrabold text-white truncate">
+                  {players[0]?.name}
+                </span>
+                <span className="text-amber-300 font-display text-xl font-extrabold">{wins[0]}</span>
+              </div>
+              <div className="text-[10px] text-amber-300/90 inline-flex items-center gap-1">
+                <Zap className="w-3 h-3 fill-amber-300" />
+                Bank: {banks[0]}
+              </div>
+            </div>
 
-        <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex">
-          <motion.div
-            animate={{ width: `${winProbP0}%` }}
-            transition={SPRING_CONFIG}
-            className="h-full bg-gradient-to-r from-amber-500 to-yellow-300"
-          />
-          <motion.div
-            animate={{ width: `${100 - winProbP0}%` }}
-            transition={SPRING_CONFIG}
-            className="h-full bg-gradient-to-r from-emerald-400 to-emerald-500"
-          />
+            <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold text-center">
+              <div>{winProbP0}% — {100 - winProbP0}%</div>
+              <div className="text-[9px] text-slate-500">Win Prob</div>
+            </div>
+
+            <div className="min-w-0 text-right">
+              <div className="flex items-center justify-end gap-1.5">
+                <span className="text-emerald-300 font-display text-xl font-extrabold">{wins[1]}</span>
+                <span className="font-display text-lg font-extrabold text-white truncate">
+                  {players[1]?.name}
+                </span>
+              </div>
+              <div className="text-[10px] text-emerald-300/90 inline-flex items-center justify-end gap-1">
+                <Zap className="w-3 h-3 fill-emerald-300" />
+                Bank: {banks[1]}
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex">
+            <motion.div
+              animate={{ width: `${winProbP0}%` }}
+              transition={SPRING_CONFIG}
+              className="h-full bg-gradient-to-r from-amber-500 to-yellow-300"
+            />
+            <motion.div
+              animate={{ width: `${100 - winProbP0}%` }}
+              transition={SPRING_CONFIG}
+              className="h-full bg-gradient-to-r from-emerald-400 to-emerald-500"
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Stage: Active Slot Battle OR Final Results */}
       {isFinished ? (
@@ -202,7 +284,7 @@ export default function RevealScreen({
           className="space-y-3"
         >
           {/* Champion Card */}
-          <div className="glass-panel-strong rounded-3xl p-5 text-center border-amber-400/50 shadow-amberGlow relative overflow-hidden">
+          <div className="surface-card rounded-3xl p-5 text-center ring-1 ring-amber-400/50 shadow-amberGlow relative overflow-hidden">
             <Trophy className="w-12 h-12 text-amber-400 mx-auto mb-2 drop-shadow-[0_0_18px_rgba(245,158,11,0.5)]" />
             <div className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-amber-300">
               {overallWinnerIdx === -1 ? 'Epic Deadlock' : 'Match Champion'}
@@ -216,28 +298,66 @@ export default function RevealScreen({
                 {revealState.resignedByName} Resigned
               </div>
             )}
-            <div className="mt-3 grid grid-cols-2 gap-2.5 text-center">
-              {players.map((p, idx) => (
-                <div
-                  key={p.id}
-                  className={`rounded-xl p-2.5 border ${
-                    overallWinnerIdx === idx
-                      ? 'bg-amber-500/15 border-amber-400/60'
-                      : 'bg-white/[0.04] border-white/10'
-                  }`}
-                >
-                  <div className="text-xs font-bold text-slate-200 truncate">{p.name}</div>
-                  <div className="font-display text-3xl font-extrabold text-white leading-none my-0.5">
-                    {wins[idx]}/11
+
+            {/* Standings Table for 3–6P OR 2-col for 2P */}
+            {isMulti ? (
+              <div className="mt-4 space-y-1.5 text-left">
+                {standings.map((s, rank) => (
+                  <div
+                    key={s.playerIndex}
+                    className={`rounded-xl px-3 py-2 flex items-center justify-between ${
+                      rank === 0 && !s.resigned
+                        ? 'bg-amber-500/18 ring-1 ring-amber-400/65'
+                        : 'surface-inner'
+                    } ${s.resigned ? 'opacity-55' : ''}`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`font-display text-xl font-extrabold w-6 shrink-0 ${
+                          rank === 0 ? 'amber-text' : 'text-slate-400'
+                        }`}
+                      >
+                        #{rank + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-display text-lg font-bold text-white uppercase truncate leading-none">
+                          {s.name}
+                        </div>
+                        <div className="text-[10px] text-slate-400 mt-0.5">
+                          {s.total.toLocaleString()} pts {s.resigned ? '• Resigned' : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="font-display text-2xl font-extrabold text-amber-300 leading-none shrink-0">
+                      {s.wins}/11
+                    </div>
                   </div>
-                  <div className="text-[10px] text-slate-400">{totals[idx].toLocaleString()} pts</div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-3 grid grid-cols-2 gap-2.5 text-center">
+                {players.map((p, idx) => (
+                  <div
+                    key={p.id}
+                    className={`rounded-xl p-2.5 border ${
+                      overallWinnerIdx === idx
+                        ? 'bg-amber-500/15 border-amber-400/60'
+                        : 'bg-white/[0.04] border-white/10'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-slate-200 truncate">{p.name}</div>
+                    <div className="font-display text-3xl font-extrabold text-white leading-none my-0.5">
+                      {wins[idx]}/11
+                    </div>
+                    <div className="text-[10px] text-slate-400">{totals[idx].toLocaleString()} pts</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Post-Match Awards */}
-          <div className="glass-panel rounded-2xl p-3.5 space-y-2">
+          <div className="surface-card rounded-2xl p-3.5 space-y-2">
             <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
               Post-Match Honors
             </div>
@@ -268,7 +388,7 @@ export default function RevealScreen({
               </div>
             )}
             {awards.worstPanicPick && (
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl surface-inner">
                 <div className="text-xs">
                   <div className="font-bold text-slate-200">😬 Worst Panic Pick</div>
                   <div className="text-[10px] text-slate-400">
@@ -290,7 +410,7 @@ export default function RevealScreen({
                 sound.playTap();
                 setShowShareModal(true);
               }}
-              className="min-h-[52px] rounded-2xl glass-panel-strong border-white/20 font-display text-xl font-extrabold uppercase tracking-wider text-white flex items-center justify-center gap-2 hover:border-amber-400/60"
+              className="min-h-[52px] rounded-2xl surface-card ring-1 ring-white/15 font-display text-xl font-extrabold uppercase tracking-wider text-white flex items-center justify-center gap-2 hover:ring-amber-400/60"
             >
               <Share2 className="w-4 h-4 text-amber-400" />
               Share Card
@@ -298,7 +418,7 @@ export default function RevealScreen({
             <button
               type="button"
               onClick={handleRematch}
-              className="min-h-[52px] rounded-2xl amber-btn font-display text-xl font-extrabold uppercase tracking-wider flex items-center justify-center gap-2"
+              className="min-h-[52px] rounded-2xl gold-metallic-btn font-display text-xl font-extrabold uppercase tracking-wider flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               Rematch
@@ -313,14 +433,14 @@ export default function RevealScreen({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
             transition={SPRING_CONFIG}
-            className={`glass-panel-strong rounded-3xl p-4 space-y-3 border relative overflow-hidden ${
-              active.isMarqueeClash ? 'border-amber-400 shadow-amberGlow' : 'border-white/15'
+            className={`surface-card rounded-3xl p-4 space-y-3 relative overflow-hidden ${
+              active.isMarqueeClash ? 'ring-1 ring-amber-400 shadow-amberGlow' : 'ring-1 ring-white/10'
             }`}
           >
             {/* Slot Header + Marquee Clash Badge */}
             <div className="text-center">
               <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
-                Duel {active.slotIndex + 1} / 11
+                Round {active.slotIndex + 1} / 11
               </div>
               <div className="font-display text-3xl font-extrabold text-white leading-tight uppercase">
                 {active.slotName}
@@ -333,14 +453,21 @@ export default function RevealScreen({
               )}
             </div>
 
-            {/* Opposing Cards */}
+            {/* Opposing Cards (clean 2-col grid handles 2, 3, 4, 5, 6 players neatly on mobile) */}
             <div className="grid grid-cols-2 gap-2.5 relative">
-              {[0, 1].map((idx) => {
+              {players.map((p, idx) => {
                 const card = active.cards[idx];
                 const bd = active.breakdowns[idx];
                 const country = COUNTRY_META[card?.country] || COUNTRY_META.NZ;
-                const isWinner = phase === 'SLOT_RESULT' && active.winnerIndex === idx;
-                const isLoser = phase === 'SLOT_RESULT' && active.winnerIndex !== -1 && active.winnerIndex !== idx;
+                const playerResigned = Boolean(active.resigned?.[idx] || p.resigned);
+                const isWinner =
+                  phase === 'SLOT_RESULT' &&
+                  (active.winnerIndex === idx || (active.tiedWinnerIndices || []).includes(idx));
+                const isLoser =
+                  phase === 'SLOT_RESULT' &&
+                  !isWinner &&
+                  active.winnerIndex !== -1 &&
+                  !playerResigned;
                 const boost = active.boosts[idx] || 0;
                 const earned = active.momentumEarned?.[idx] || 0;
                 const isC = active.isCaptain?.[idx];
@@ -348,86 +475,106 @@ export default function RevealScreen({
 
                 return (
                   <div
-                    key={idx}
-                    className={`rounded-2xl p-3 text-center border transition relative ${
-                      isWinner
+                    key={p.id}
+                    className={`rounded-2xl p-2.5 text-center border transition relative ${
+                      playerResigned
+                        ? 'bg-white/[0.02] border-white/5 opacity-45 grayscale'
+                        : isWinner
                         ? 'bg-emerald-500/15 border-emerald-400 shadow-emeraldGlow'
                         : isLoser
                         ? 'bg-rose-500/8 border-rose-500/40 opacity-85'
-                        : 'bg-white/[0.04] border-white/12'
+                        : 'bg-white/[0.04] border-white/10'
                     }`}
                   >
-                    {/* Secret Captain / VC reveal badge */}
-                    {isC && (
-                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-amber-400 text-obsidian text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow">
-                        <Crown className="w-2.5 h-2.5" /> C 2×
+                    {isC && !playerResigned && (
+                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-amber-400 text-[#0B0E14] text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow whitespace-nowrap">
+                        <Crown className="w-2.5 h-2.5" /> C 1.15×
                       </div>
                     )}
-                    {isVC && (
-                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-400 text-obsidian text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow">
-                        <Shield className="w-2.5 h-2.5" /> VC 1.5×
+                    {isVC && !playerResigned && (
+                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-400 text-[#0B0E14] text-[9px] font-extrabold uppercase inline-flex items-center gap-0.5 shadow whitespace-nowrap">
+                        <Shield className="w-2.5 h-2.5" /> VC 1.10×
                       </div>
                     )}
 
                     <div className="text-[10px] font-bold text-slate-400 truncate mb-1">
-                      {players[idx]?.name}
+                      {p.name}
                     </div>
 
                     <div
-                      className={`w-12 h-12 mx-auto rounded-full bg-gradient-to-br ${country.bg} border ${country.ring} flex items-center justify-center mb-1.5`}
+                      className={`${isMulti ? 'w-10 h-10' : 'w-12 h-12'} mx-auto rounded-full bg-gradient-to-br ${country.bg} border ${country.ring} flex items-center justify-center mb-1`}
                     >
-                      <span className="font-display text-xl font-extrabold text-white">
-                        {getInitials(card?.name)}
+                      <span className={`font-display ${isMulti ? 'text-base' : 'text-xl'} font-extrabold text-white`}>
+                        {playerResigned ? 'OUT' : getInitials(card?.name)}
                       </span>
                     </div>
 
-                    <div className="font-display text-lg font-bold text-white leading-tight line-clamp-2 min-h-[38px] flex items-center justify-center">
-                      {card?.name}
+                    <div className={`font-display ${isMulti ? 'text-base min-h-[30px]' : 'text-lg min-h-[38px]'} font-bold text-white leading-tight line-clamp-2 flex items-center justify-center`}>
+                      {playerResigned ? 'Resigned' : card?.name || '—'}
                     </div>
 
-                    {/* Score */}
                     <div className="mt-1">
                       <div
-                        className={`font-display text-4xl font-extrabold leading-none ${
-                          isWinner ? 'text-emerald-300' : isLoser ? 'text-rose-300' : 'amber-text'
+                        className={`font-display ${isMulti ? 'text-3xl' : 'text-4xl'} font-extrabold leading-none ${
+                          playerResigned
+                            ? 'text-slate-600'
+                            : isWinner
+                            ? 'text-emerald-300'
+                            : isLoser
+                            ? 'text-rose-300'
+                            : 'amber-text'
                         }`}
                       >
-                        {active.finalScore[idx]}
+                        {playerResigned ? '—' : active.finalScore[idx]}
                       </div>
-                      {boost > 0 && (
+                      {boost > 0 && !playerResigned && (
                         <div className="text-[10px] font-extrabold text-amber-300 mt-0.5">
                           {isWorstXI ? `-${boost} boost` : `+${boost} boost`}
                         </div>
                       )}
                     </div>
 
-                    {/* Chemistry / Pitch tags */}
-                    <div className="flex flex-wrap justify-center gap-1 mt-2 text-[8px] font-bold">
-                      {bd?.pitchBonus > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">
-                          Pitch +{bd.pitchBonus}
-                        </span>
-                      )}
-                      {bd?.countryChemBonus > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
-                          Chem +20
-                        </span>
-                      )}
-                      {bd?.openerHandBonus > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">
-                          L/R +20
-                        </span>
-                      )}
-                      {bd?.fitType === 'panic' && (
-                        <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">
-                          35% Fit
-                        </span>
-                      )}
-                    </div>
+                    {!playerResigned && (
+                      <div className="flex flex-wrap justify-center gap-1 mt-1.5 text-[8px] font-bold">
+                        {(() => {
+                          const fmt = roomState.settings.format;
+                          const icc = card?.iccRatings;
+                          const bestIcc =
+                            icc?.batting?.[fmt]?.points ||
+                            icc?.bowling?.[fmt]?.points ||
+                            icc?.allrounder?.[fmt]?.points ||
+                            null;
+                          return bestIcc ? (
+                            <span className="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">
+                              ICC {bestIcc}
+                            </span>
+                          ) : null;
+                        })()}
+                        {bd?.pitchBonus > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">
+                            Pitch +{bd.pitchBonus}
+                          </span>
+                        )}
+                        {bd?.countryChemBonus > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                            Chem +20
+                          </span>
+                        )}
+                        {bd?.openerHandBonus > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                            L/R +20
+                          </span>
+                        )}
+                        {bd?.fitType === 'panic' && (
+                          <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">
+                            35% Fit
+                          </span>
+                        )}
+                      </div>
+                    )}
 
-                    {/* Earned Momentum Bank badge */}
                     {earned > 0 && phase === 'SLOT_RESULT' && (
-                      <div className="mt-2 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9px] font-extrabold">
+                      <div className="mt-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9px] font-extrabold inline-block">
                         +{earned} Banked ⚡
                       </div>
                     )}
@@ -435,32 +582,36 @@ export default function RevealScreen({
                 );
               })}
 
-              {/* Center VS */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0B0E14] border border-white/20 flex items-center justify-center font-display text-xs font-extrabold text-amber-300">
-                VS
-              </div>
+              {/* Center VS strictly for 1v1 */}
+              {!isMulti && (
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0B0E14] border border-white/20 flex items-center justify-center font-display text-xs font-extrabold text-amber-300">
+                  VS
+                </div>
+              )}
             </div>
 
-            {/* Out-of-Position Quips */}
-            {(active.quips?.[0] || active.quips?.[1]) && (
+            {/* Out-of-Position Quip */}
+            {activeQuips.length > 0 && (
               <div className="rounded-xl bg-rose-500/10 border border-rose-400/30 px-3 py-2 text-[11px] text-rose-200 flex items-start gap-2">
                 <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
-                <span>{active.quips[0] || active.quips[1]}</span>
+                <span>{activeQuips[0]}</span>
               </div>
             )}
 
             {/* Stolen Banner */}
-            {phase === 'SLOT_RESULT' && active.stolenByIndex !== null && active.winnerIndex === active.stolenByIndex && (
-              <div className="text-center font-display text-xl font-extrabold uppercase tracking-wider text-amber-300">
-                ⚡ {players[active.stolenByIndex]?.name} Stole This Slot!
-              </div>
-            )}
+            {phase === 'SLOT_RESULT' &&
+              active.stolenByIndex !== null &&
+              active.winnerIndex === active.stolenByIndex && (
+                <div className="text-center font-display text-xl font-extrabold uppercase tracking-wider text-amber-300">
+                  ⚡ {players[active.stolenByIndex]?.name} Stole This Slot!
+                </div>
+              )}
 
             {/* Clutch / Counter Boost Window */}
             {(phase === 'CLUTCH' || phase === 'COUNTER') && active.eligibleBoosterIndex !== null && (
               <MomentumBoostBar
                 phase={phase}
-                isEligible={active.eligibleBoosterIndex === myIndex}
+                isEligible={active.eligibleBoosterIndex === myIndex && !isResigned}
                 eligibleName={players[active.eligibleBoosterIndex]?.name}
                 bankAvailable={banks[active.eligibleBoosterIndex] || 0}
                 alreadySpent={active.boosts[active.eligibleBoosterIndex] || 0}
@@ -474,43 +625,76 @@ export default function RevealScreen({
           </motion.div>
         </AnimatePresence>
       ) : (
-        <div className="glass-panel rounded-3xl p-8 text-center">
+        <div className="surface-card rounded-3xl p-8 text-center">
           <div className="font-display text-3xl font-extrabold amber-text uppercase animate-pulse">
             Preparing Pitch...
           </div>
-          <p className="text-xs text-slate-400 mt-2">Calculating ratings, chemistry &amp; secret captains</p>
+          <p className="text-xs text-slate-400 mt-2">
+            Calculating ratings, chemistry &amp; secret captains
+          </p>
         </div>
       )}
 
       {/* Completed Slot Ledger */}
       {slotResults.length > 0 && (
-        <div className="glass-panel rounded-2xl p-3 space-y-1.5 max-h-[260px] overflow-y-auto">
+        <div className="surface-card rounded-2xl p-3 space-y-1.5 max-h-[240px] overflow-y-auto">
           <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 px-1">
             Showdown Log ({slotResults.length}/11)
           </div>
-          {slotResults.map((r) => (
-            <div
-              key={r.slotIndex}
-              className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 py-1.5 rounded-xl bg-white/[0.03] border border-white/8 text-[11px]"
-            >
-              <div className={`min-w-0 ${r.winnerIndex === 0 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
-                <span className="truncate block">{getShortName(r.cards[0]?.name)}</span>
-                <span className="font-display text-sm">{r.finalScore[0]}</span>
-              </div>
-              <div className="text-center px-1">
-                <div className="text-[8px] font-bold uppercase tracking-wider text-slate-500">
-                  {r.slotName}
+          {isMulti
+            ? slotResults.map((r) => {
+                const winnerName =
+                  r.winnerIndex !== -1 ? players[r.winnerIndex]?.name : 'Tie';
+                const winnerScore =
+                  r.winnerIndex !== -1 ? r.finalScore[r.winnerIndex] : null;
+                const winnerCard =
+                  r.winnerIndex !== -1 ? getShortName(r.cards[r.winnerIndex]?.name || '') : '';
+                return (
+                  <div
+                    key={r.slotIndex}
+                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl surface-inner text-[11px]"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                        {r.slotName}
+                      </span>
+                      {r.isMarqueeClash && (
+                        <span className="text-[9px] text-amber-300 font-extrabold ml-1">★</span>
+                      )}
+                      <div className="font-display text-sm font-bold text-emerald-300 truncate leading-tight">
+                        {winnerName}
+                        {winnerCard ? ` • ${winnerCard}` : ''}
+                      </div>
+                    </div>
+                    <div className="font-display text-base font-extrabold text-amber-300 shrink-0">
+                      {winnerScore !== null ? winnerScore : '—'}
+                    </div>
+                  </div>
+                );
+              })
+            : slotResults.map((r) => (
+                <div
+                  key={r.slotIndex}
+                  className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 py-1.5 rounded-xl surface-inner text-[11px]"
+                >
+                  <div className={`min-w-0 ${r.winnerIndex === 0 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
+                    <span className="truncate block">{getShortName(r.cards[0]?.name)}</span>
+                    <span className="font-display text-sm">{r.finalScore[0]}</span>
+                  </div>
+                  <div className="text-center px-1">
+                    <div className="text-[8px] font-bold uppercase tracking-wider text-slate-500">
+                      {r.slotName}
+                    </div>
+                    {r.isMarqueeClash && (
+                      <span className="text-[8px] text-amber-300 font-extrabold">★</span>
+                    )}
+                  </div>
+                  <div className={`min-w-0 text-right ${r.winnerIndex === 1 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
+                    <span className="truncate block">{getShortName(r.cards[1]?.name)}</span>
+                    <span className="font-display text-sm">{r.finalScore[1]}</span>
+                  </div>
                 </div>
-                {r.isMarqueeClash && (
-                  <span className="text-[8px] text-amber-300 font-extrabold">★</span>
-                )}
-              </div>
-              <div className={`min-w-0 text-right ${r.winnerIndex === 1 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`}>
-                <span className="truncate block">{getShortName(r.cards[1]?.name)}</span>
-                <span className="font-display text-sm">{r.finalScore[1]}</span>
-              </div>
-            </div>
-          ))}
+              ))}
         </div>
       )}
 

@@ -25,6 +25,7 @@ export default function DraftCardScreen({
   onVetoCard,
   onSendEmoji,
   onRequestResign,
+  onLeaveRoom,
   showToast,
   muted,
   onToggleMute,
@@ -40,7 +41,8 @@ export default function DraftCardScreen({
   const players = roomState.players || [];
   const activePlayer = players[roomState.activePlayerIndex];
   const me = players.find((p) => p.id === socketId) || players[0];
-  const isMyTurn = activePlayer?.id === socketId;
+  const isResigned = Boolean(me?.resigned);
+  const isMyTurn = !isResigned && activePlayer?.id === socketId;
   const offeredCards = roomState.currentOfferedCards || [];
   const vetoedIds = roomState.vetoedCardIds || [];
   const format = roomState.settings.format;
@@ -127,6 +129,7 @@ export default function DraftCardScreen({
 
   const canVetoNow =
     !isMyTurn &&
+    !isResigned &&
     roomState.settings.enableVeto &&
     Boolean(me?.vetoAvailable) &&
     vetoedIds.length === 0;
@@ -178,9 +181,9 @@ export default function DraftCardScreen({
 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
-              onClick={onRequestResign}
-              aria-label="Resign Match"
-              title="Resign Match"
+              onClick={isResigned ? onLeaveRoom : onRequestResign}
+              aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
+              title={isResigned ? 'Leave Match' : 'Resign Match'}
               className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-rose-400/85 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
             >
               <Flag className="w-3.5 h-3.5" />
@@ -277,7 +280,9 @@ export default function DraftCardScreen({
               }`}
             >
               <ShieldAlert className={`w-3.5 h-3.5 ${canVetoNow ? 'text-rose-400' : 'text-slate-500'}`} />
-              {canVetoNow
+              {isResigned
+                ? 'You resigned — spectating remaining managers'
+                : canVetoNow
                 ? 'Tap VETO on any card to block it'
                 : vetoedIds.length > 0
                 ? 'Card vetoed — opponent has 2 choices'

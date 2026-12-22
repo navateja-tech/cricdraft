@@ -8,11 +8,14 @@ export default function TacticalPhaseScreen({
   socketId,
   onSubmitTactical,
   onRequestResign,
+  onLeaveRoom,
   showToast,
   sound
 }) {
   const me = roomState.players.find((p) => p.id === socketId) || roomState.players[0];
-  const opponent = roomState.players.find((p) => p.id !== me?.id);
+  const isResigned = Boolean(me?.resigned);
+  const waitingCount = roomState.players.filter((p) => !p.resigned && !p.tacticalDone).length;
+  const activeCount = roomState.players.filter((p) => !p.resigned).length;
 
   const [mode, setMode] = useState('swap'); // 'swap' | 'captain' | 'vice'
   const [swapA, setSwapA] = useState(null);
@@ -24,8 +27,8 @@ export default function TacticalPhaseScreen({
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    if (me?.tacticalDone) setSubmitted(true);
-  }, [me?.tacticalDone]);
+    if (me?.tacticalDone || me?.resigned) setSubmitted(true);
+  }, [me?.tacticalDone, me?.resigned]);
 
   useEffect(() => {
     const update = () => {
@@ -157,9 +160,9 @@ export default function TacticalPhaseScreen({
             </div>
             <button
               type="button"
-              onClick={onRequestResign}
-              aria-label="Resign Match"
-              title="Resign Match"
+              onClick={isResigned ? onLeaveRoom : onRequestResign}
+              aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
+              title={isResigned ? 'Leave Match' : 'Resign Match'}
               className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-rose-400/85 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
             >
               <Flag className="w-3.5 h-3.5" />
@@ -209,7 +212,7 @@ export default function TacticalPhaseScreen({
               Captain
             </span>
             <span className="text-[9px] text-amber-300/90 font-semibold">
-              {captainIdx !== null ? SLOTS[captainIdx] : '2.0× Secret'}
+              {captainIdx !== null ? SLOTS[captainIdx] : '1.15× Secret'}
             </span>
           </button>
 
@@ -231,7 +234,7 @@ export default function TacticalPhaseScreen({
               Vice-Capt
             </span>
             <span className="text-[9px] text-emerald-300/90 font-semibold">
-              {viceIdx !== null ? SLOTS[viceIdx] : '1.5× Secret'}
+              {viceIdx !== null ? SLOTS[viceIdx] : '1.10× Secret'}
             </span>
           </button>
         </div>
@@ -281,12 +284,12 @@ export default function TacticalPhaseScreen({
                     </span>
                     {isC && (
                       <span className="px-1 py-[1px] rounded bg-amber-400 text-obsidian text-[8px] font-extrabold">
-                        C 2×
+                        C 1.15×
                       </span>
                     )}
                     {isVC && (
                       <span className="px-1 py-[1px] rounded bg-emerald-400 text-obsidian text-[8px] font-extrabold">
-                        VC 1.5×
+                        VC 1.10×
                       </span>
                     )}
                   </div>
@@ -317,10 +320,16 @@ export default function TacticalPhaseScreen({
 
         {/* Bottom CTA */}
         <div className="pt-1 pb-2 shrink-0">
-          {submitted ? (
+          {isResigned ? (
+            <div className="w-full min-h-[52px] rounded-2xl glass-panel border-rose-400/35 flex items-center justify-center gap-2 text-rose-300 font-bold text-sm">
+              You resigned — waiting for {waitingCount} manager{waitingCount === 1 ? '' : 's'}...
+            </div>
+          ) : submitted ? (
             <div className="w-full min-h-[52px] rounded-2xl glass-panel border-emerald-400/40 flex items-center justify-center gap-2 text-emerald-300 font-bold text-sm">
               <CheckCircle2 className="w-4 h-4" />
-              Locked in! Waiting for {opponent?.name || 'opponent'}...
+              {activeCount <= 2
+                ? 'Locked in! Waiting for opponent...'
+                : `Locked in! Waiting for ${waitingCount} manager${waitingCount === 1 ? '' : 's'}...`}
             </div>
           ) : (
             <button

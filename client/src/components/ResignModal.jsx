@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Flag } from 'lucide-react';
 import { SPRING_CONFIG } from '../utils/constants';
 
-export default function ResignModal({ open, onCancel, onConfirm, loading = false }) {
+export default function ResignModal({ open, onCancel, onConfirm, loading = false, playerCount = 2 }) {
+  const isMulti = playerCount > 2;
   return (
     <AnimatePresence>
       {open && (
@@ -30,7 +31,9 @@ export default function ResignModal({ open, onCancel, onConfirm, loading = false
               Resign Match?
             </h3>
             <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-              Your opponent will immediately win this match by forfeit. You can rematch right after.
+              {isMulti
+                ? 'You will forfeit your seat and spectate while the remaining managers continue.'
+                : 'Your opponent will immediately win this match by forfeit. You can rematch right after.'}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 mt-5">

@@ -15,10 +15,19 @@ export default function ResultCardModal({
   const [done, setDone] = useState(false);
 
   const players = roomState?.players || [];
+  const isMulti = players.length > 2;
   const winnerIdx = revealState?.overallWinnerIndex ?? -1;
   const winner = winnerIdx !== -1 ? players[winnerIdx] : null;
-  const wins = revealState?.wins || [0, 0];
-  const totals = revealState?.totals || [0, 0];
+  const wins = revealState?.wins || players.map(() => 0);
+  const totals = revealState?.totals || players.map(() => 0);
+  const standings =
+    revealState?.standings ||
+    players.map((p, idx) => ({
+      playerIndex: idx,
+      name: p.name,
+      wins: wins[idx] || 0,
+      total: totals[idx] || 0
+    }));
   const awards = revealState?.awards || {};
 
   const handleDownload = async () => {
@@ -134,28 +143,60 @@ export default function ResultCardModal({
               </div>
 
               {/* Scoreboard */}
-              <div className="grid grid-cols-2 gap-2.5 mb-3">
-                {players.map((p, idx) => (
-                  <div
-                    key={p.id}
-                    className={`rounded-xl p-3 text-center border ${
-                      winnerIdx === idx
-                        ? 'bg-amber-500/15 border-amber-400/70'
-                        : 'bg-white/[0.04] border-white/10'
-                    }`}
-                  >
-                    <div className="font-display text-lg font-bold text-white truncate">
-                      {p.name}
+              {isMulti ? (
+                <div className="space-y-1.5 mb-3">
+                  {standings.map((s, rank) => (
+                    <div
+                      key={s.playerIndex}
+                      className={`rounded-xl px-3 py-2 flex items-center justify-between border ${
+                        rank === 0 && !s.resigned
+                          ? 'bg-amber-500/15 border-amber-400/70'
+                          : 'bg-white/[0.04] border-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-display text-lg font-extrabold text-amber-300 w-5 shrink-0">
+                          #{rank + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-display text-base font-bold text-white truncate uppercase leading-none">
+                            {s.name}
+                          </div>
+                          <div className="text-[9px] text-slate-400 font-semibold">
+                            {s.total.toLocaleString()} total pts
+                          </div>
+                        </div>
+                      </div>
+                      <span className="font-display text-xl font-extrabold amber-text shrink-0">
+                        {s.wins}
+                      </span>
                     </div>
-                    <div className="font-display text-4xl font-extrabold amber-text leading-none my-1">
-                      {wins[idx]}
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2.5 mb-3">
+                  {players.map((p, idx) => (
+                    <div
+                      key={p.id}
+                      className={`rounded-xl p-3 text-center border ${
+                        winnerIdx === idx
+                          ? 'bg-amber-500/15 border-amber-400/70'
+                          : 'bg-white/[0.04] border-white/10'
+                      }`}
+                    >
+                      <div className="font-display text-lg font-bold text-white truncate">
+                        {p.name}
+                      </div>
+                      <div className="font-display text-4xl font-extrabold amber-text leading-none my-1">
+                        {wins[idx]}
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-semibold">
+                        {totals[idx].toLocaleString()} total pts
+                      </div>
                     </div>
-                    <div className="text-[10px] text-slate-400 font-semibold">
-                      {totals[idx].toLocaleString()} total pts
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
 
               {/* Highlights */}
               {(awards.biggestSteal || awards.heartbreaker || awards.worstPanicPick) && (

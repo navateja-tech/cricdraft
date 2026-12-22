@@ -197,10 +197,11 @@ io.on('connection', (socket) => {
     const { room } = getPlayerBySocket(socket.id);
     if (!room) return typeof ack === 'function' && ack({ ok: false, error: 'Room not found.' });
     const result = resignMatch(io, room, socket.id);
-    if (result.ok && !result.leftLobby) {
+    if (result.ok && !result.leftLobby && !result.alreadyResigned) {
       io.to(room.roomCode).emit('resign_toast', {
         resignedBy: result.resignedBy,
-        winnerName: result.winnerName
+        winnerName: result.winnerName,
+        matchEnded: result.matchEnded
       });
     }
     if (typeof ack === 'function') ack(result.error ? { ok: false, error: result.error } : { ok: true, ...result });

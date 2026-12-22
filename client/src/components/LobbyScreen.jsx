@@ -235,11 +235,15 @@ export default function LobbyScreen({
     if (!res?.ok) showToast(res?.error || 'Need 2 players to start', 'rose');
   };
 
-  // ── WAITING LOBBY (VIP Ticket aesthetic) ────────────────────────────────
+  // ── WAITING LOBBY (VIP Ticket aesthetic, 2–6 Players) ────────────────────
   if (roomState) {
     const isHost = roomState.hostId === socketId;
     const settings = roomState.settings;
-    const readyToStart = roomState.players.length >= 2;
+    const maxPlayers = roomState.maxPlayers || 6;
+    const minPlayers = roomState.minPlayers || 2;
+    const count = roomState.players.length;
+    const readyToStart = count >= minPlayers;
+    const seatSlots = count < maxPlayers ? count + 1 : maxPlayers;
 
     return (
       <div className="min-h-[100dvh] flex flex-col px-4 py-4 pb-6 gap-3.5 relative">
@@ -337,26 +341,28 @@ export default function LobbyScreen({
             <div className="flex items-center justify-between mb-2.5 px-1">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
                 <Users className="w-3.5 h-3.5 text-amber-400" />
-                Managers ({roomState.players.length}/2)
+                Managers ({count}/{maxPlayers})
               </span>
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                  readyToStart
+                  count >= maxPlayers
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : readyToStart
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'bg-amber-500/15 text-amber-300'
                 }`}
               >
-                {readyToStart ? 'Ready' : 'Waiting P2'}
+                {count >= maxPlayers ? 'Lobby Full' : readyToStart ? `Ready (${count}/${maxPlayers})` : 'Need 2+'}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              {[0, 1].map((idx) => {
+            <div className="grid grid-cols-2 gap-2">
+              {Array.from({ length: seatSlots }).map((_, idx) => {
                 const p = roomState.players[idx];
                 return (
                   <div
-                    key={idx}
-                    className={`rounded-2xl p-3 min-h-[66px] flex flex-col justify-center transition ${
+                    key={p ? p.id : `open-${idx}`}
+                    className={`rounded-2xl p-2.5 min-h-[58px] flex flex-col justify-center transition ${
                       p
                         ? 'field-recess'
                         : 'bg-white/[0.015] items-center text-slate-500 border border-dashed border-white/10'
@@ -365,7 +371,7 @@ export default function LobbyScreen({
                     {p ? (
                       <>
                         <div className="flex items-center justify-between gap-1.5">
-                          <span className="font-display text-xl font-bold tracking-wide text-white uppercase truncate leading-none">
+                          <span className="font-display text-lg font-bold tracking-wide text-white uppercase truncate leading-none">
                             {p.name}
                           </span>
                           <span
@@ -376,12 +382,14 @@ export default function LobbyScreen({
                             }`}
                           />
                         </div>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-400/90 mt-1">
-                          {p.id === roomState.hostId ? 'Host • P1' : 'Challenger • P2'}
+                        <span className="text-[9.5px] font-semibold uppercase tracking-wider text-amber-400/90 mt-1">
+                          {p.id === roomState.hostId ? `Host • P${idx + 1}` : `Player ${idx + 1}`}
                         </span>
                       </>
                     ) : (
-                      <span className="text-[11px] font-semibold uppercase tracking-wider">Open Seat</span>
+                      <span className="text-[10.5px] font-semibold uppercase tracking-wider">
+                        + Open Seat
+                      </span>
                     )}
                   </div>
                 );
@@ -505,7 +513,7 @@ export default function LobbyScreen({
             >
               <span className="font-display text-2xl font-extrabold tracking-wider uppercase flex items-center gap-2 leading-none">
                 <Play className="w-5 h-5 fill-current" />
-                {readyToStart ? 'Start Draft' : 'Waiting for Opponent...'}
+                {readyToStart ? `Start Draft (${count} Players)` : 'Need 2+ Players...'}
               </span>
             </button>
           ) : (
@@ -549,7 +557,7 @@ export default function LobbyScreen({
           </span>
           <span className="w-[1px] h-3 bg-white/20" />
           <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-slate-300">
-            2P Duel
+            2–6P Match
           </span>
         </div>
 
@@ -768,7 +776,7 @@ export default function LobbyScreen({
                   {loading ? 'Creating...' : 'Create Private Room'}
                 </span>
                 <span className="text-[10.5px] font-medium text-[#2A1F0A]/80 mt-0.5 leading-none">
-                  Host game and get unique room code
+                  Up to 6 managers • share room code
                 </span>
               </button>
             </motion.div>
@@ -805,7 +813,7 @@ export default function LobbyScreen({
                   {loading ? 'Joining...' : 'Enter Match'}
                 </span>
                 <span className="text-[10.5px] font-medium text-[#2A1F0A]/80 mt-0.5 leading-none">
-                  Join your opponent’s private duel
+                  Join a 2–6 player private room
                 </span>
               </button>
             </motion.div>
@@ -822,7 +830,7 @@ export default function LobbyScreen({
           </div>
         </div>
         <div className="hero-panel rounded-xl py-2.5 px-1.5">
-          <div className="font-display text-[21px] font-extrabold text-amber-200 leading-none">2× / 1.5×</div>
+          <div className="font-display text-[21px] font-extrabold text-amber-200 leading-none">1.15× / 1.1×</div>
           <div className="text-[9px] uppercase tracking-[0.12em] text-slate-400 mt-1 font-semibold">
             Secret C / VC
           </div>

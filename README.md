@@ -9,11 +9,12 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
 ## Key Features
 
 ### Match Setup & Private Rooms
+- **2–6 Players per Room:** Host a classic 1v1 Head-to-Head duel or invite up to **6 managers** into a single private room.
 - **5-Character Private Room Codes** (e.g., `CRK82`) displayed as a shareable VIP Match Pass ticket with one-tap copy confirmation.
 - **Customizable Match Conditions** (editable live by the host in the Waiting Lobby):
   - **Format:** `T20` | `ODI` | `Test`
   - **Pitch Condition:** `Batting Highway` (`+30` Openers & Top Order), `Green Seamer` (`+35` Fast Bowlers), `Turning Track` (`+35` Spinner), `Bouncy Track` (`+20` Wicket Keeper & Fast Bowler 1)
-  - **Game Mode:** `Classic H2H` (all 48 stars), `Modern Stars`, `Legends`, `Worst XI` (lowest rating wins)
+  - **Game Mode:** `Classic H2H` (all 265 stars), `Modern Stars` (241 live `iccrankings.in` ranked players), `Legends` (24 all-time icons), `Worst XI` (lowest rating wins)
 - **Custom Token Controls:** Clean `−` / `+` steppers for **Single Passes** (`0–5`, default `2`) and **Triple Passes** (`0–3`, default `1`), plus toggles for **Veto Token** and **Round 6 Wildcard Mystery Card**.
 
 ### 3-Card Tactical Blind Draft
@@ -25,11 +26,11 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
   - **Triple Pass:** Rerolls all 3 dealt cards.
   - **Veto Token:** Opponent-only ban that locks out 1 of the active player's 3 options with a frosted red `VETOED` stamp.
 - **Balanced 3-Section Mini Pitch Grid:** All 11 slots organized cleanly into **Top Order** (`3`), **Middle & All-Rounders** (`4`), and **Keeper & Bowling** (`4`).
-- **Live Interactions:** `Teams` comparison bottom sheet, floating emoji reactions (`🔥`, `💀`, `😂`, `👏`), Web Audio SFX with mute toggle, mobile haptic vibration, and a **Resign** button with confirmation modal on every screen.
+- **Live Interactions:** `Teams` comparison bottom sheet (2-column for 1v1, horizontally scrollable table for 3–6 players), floating emoji reactions (`🔥`, `💀`, `😂`, `👏`), Web Audio SFX with mute toggle, mobile haptic vibration, and a **Resign** button with confirmation modal on every screen (in 3–6 player games, resigning forfeits only your seat while remaining managers keep playing).
 
 ### Tactical Intermission (15s)
 - **1 Free Slot Swap** inside your drafted XI (with undo before locking in).
-- **Secret Captain (`2.0×`) & Vice-Captain (`1.5×`)** hidden from your opponent until their slots collide in the Showdown.
+- **Secret Captain (`1.15×`) & Vice-Captain (`1.10×`)** hidden from your opponent until their slots collide in the Showdown.
 
 ### Head-to-Head Showdown & Momentum Bank
 - Sequential slot-by-slot reveal from **Opener 1** to **Fast Bowler 2**.
@@ -53,7 +54,7 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
 
 - **Role Fit Multipliers:** Primary `1.0×` • Secondary `0.92×` • Emergency `0.65×` • Mismatch `0.35×`
 - **Chemistry Bonuses:** `3+` players from the same country (`+20` pts) • LHB/RHB opening pair (`+20` pts)
-- **Leadership Multipliers:** Captain `2.0×` • Vice-Captain `1.5×`
+- **Leadership Multipliers:** Captain `1.15×` • Vice-Captain `1.10×`
 
 ---
 

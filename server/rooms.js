@@ -7,6 +7,9 @@ import {
   getOutOfPositionQuip
 } from './ratingEngine.js';
 
+export const MIN_PLAYERS = 2;
+export const MAX_PLAYERS = 6;
+
 const TURN_DURATION_MS = 25000;
 const TACTICAL_DURATION_MS = 15000;
 const PASS_TIME_BONUS_MS = 5000;
@@ -59,18 +62,33 @@ function shuffle(arr) {
   return copy;
 }
 
-function buildDeck(gameMode) {
+// Builds a deck large enough for 2-6 players (11 slots each + reroll buffer).
+// Keeps 100% unique cricketers whenever the pool fits; clones extra waves with unique IDs only when needed.
+function buildDeck(gameMode, playerCount = 2) {
   let pool = PLAYERS;
   if (gameMode === 'Modern Stars') {
     pool = PLAYERS.filter((p) => p.era === 'modern');
   } else if (gameMode === 'Legends') {
     pool = PLAYERS.filter((p) => p.era === 'legend');
   }
-  // Ensure deck always has at least 24 cards
-  if (pool.length < 24) {
+  if (pool.length === 0) {
     pool = PLAYERS;
   }
-  return shuffle(pool);
+
+  const needed = Math.max(24, playerCount * 11 + 8);
+  const deck = shuffle(pool);
+  let wave = 2;
+
+  while (deck.length < needed) {
+    const extraWave = shuffle(pool).map((p) => ({
+      ...p,
+      id: `${p.id}#w${wave}`
+    }));
+    deck.push(...extraWave);
+    wave += 1;
+  }
+
+  return deck;
 }
 
 function sanitizeSettings(raw = {}) {
@@ -110,41 +128,59 @@ function createPlayerState(socketId, name, sessionToken, settings) {
     swapUsed: false,
     captainIndex: null,
     viceCaptainIndex: null,
+    resigned: false,
     connected: true
   };
 }
 
-// Deal 3 distinct cards balanced across different primary roles whenever possible
-function dealThreeCards(room, excludeIds = []) {
-  const excluded = new Set(excludeIds);
+// Deal 3 distinct cricketers (unique names) balanced across different primary roles whenever possible
+function dealThreeCards(room, excludeIds = [], excludeNames = []) {
+  const excludedIds = new Set(excludeIds);
+  const excludedNames = new Set(excludeNames);
   const picked = [];
   const usedRoles = new Set();
+  const usedNames = new Set();
 
-  // Pass 1: try to pick distinct primary roles excluding excludeIds
+  // Pass 1: distinct primary roles + unique names excluding excludeIds/excludeNames
   for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
     const candidate = room.deck[i];
-    if (excluded.has(candidate.id)) continue;
+    if (excludedIds.has(candidate.id) || excludedNames.has(candidate.name) || usedNames.has(candidate.name)) {
+      continue;
+    }
     if (!usedRoles.has(candidate.primaryRole)) {
       picked.push(candidate);
       usedRoles.add(candidate.primaryRole);
+      usedNames.add(candidate.name);
       room.deck.splice(i, 1);
     }
   }
 
-  // Pass 2: fill remaining excluding excludeIds
+  // Pass 2: fill remaining with unique names excluding excludeIds/excludeNames
   for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
     const candidate = room.deck[i];
-    if (excluded.has(candidate.id)) continue;
+    if (excludedIds.has(candidate.id) || excludedNames.has(candidate.name) || usedNames.has(candidate.name)) {
+      continue;
+    }
     picked.push(candidate);
+    usedNames.add(candidate.name);
     room.deck.splice(i, 1);
   }
 
-  // Pass 3: absolute fallback if deck was nearly empty
+  // Pass 3: relax excludedNames if deck is tight
+  for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
+    const candidate = room.deck[i];
+    if (excludedIds.has(candidate.id) || usedNames.has(candidate.name)) continue;
+    picked.push(candidate);
+    usedNames.add(candidate.name);
+    room.deck.splice(i, 1);
+  }
+
+  // Pass 4: absolute fallback if deck nearly empty
   while (picked.length < 3 && room.deck.length > 0) {
     picked.push(room.deck.pop());
   }
 
-  // Apply Round 6 Mystery Mask server-side
+  // Apply Round 6 Mystery Mask server-side (zero leaks)
   const isMysteryTurn = room.settings.enableMysteryRound && room.round === 6;
   room.mysteryCardReal = null;
   room.mysteryCardPublicId = null;
@@ -154,7 +190,6 @@ function dealThreeCards(room, excludeIds = []) {
     const secretPlayer = picked[maskIdx];
     room.mysteryCardReal = secretPlayer;
     room.mysteryCardPublicId = `mystery-r6-p${room.activePlayerIndex}`;
-    // Pure blind Mystery Card: send zero role, tier, country, or rating hints
     picked[maskIdx] = {
       id: room.mysteryCardPublicId,
       isMystery: true
@@ -164,6 +199,7 @@ function dealThreeCards(room, excludeIds = []) {
   room.currentOfferedCards = picked;
   room.vetoedCardIds = [];
   room.turnExcludedIds = [];
+  room.turnExcludedNames = [];
 }
 
 function getRealCard(room, cardId) {
@@ -187,7 +223,7 @@ function returnCardToDeck(room, cardOrPublic) {
 
 function stripRatingFields(card) {
   if (!card || card.isMystery) return card;
-  const { baseRating, formatModifiers, ...publicCard } = card;
+  const { baseRating, formatModifiers, iccRatings, source, ...publicCard } = card;
   return publicCard;
 }
 
@@ -198,6 +234,8 @@ export function getSanitizedRoom(room, viewerSessionToken = null) {
     roomCode: room.roomCode,
     status: room.status,
     hostId: room.hostId,
+    minPlayers: MIN_PLAYERS,
+    maxPlayers: MAX_PLAYERS,
     settings: room.settings,
     round: room.round,
     activePlayerIndex: room.activePlayerIndex,
@@ -228,7 +266,8 @@ export function getSanitizedRoom(room, viewerSessionToken = null) {
         momentumBank: p.momentumBank,
         tacticalDone: p.tacticalDone,
         swapUsed: p.swapUsed,
-        // Keep C/VC secret from opponent until Reveal/Results
+        resigned: Boolean(p.resigned),
+        // Keep C/VC secret from opponents until Reveal/Results
         captainIndex: isSelf || isRevealOrResults ? p.captainIndex : null,
         viceCaptainIndex: isSelf || isRevealOrResults ? p.viceCaptainIndex : null,
         connected: p.connected
@@ -261,6 +300,7 @@ export function createRoom({ hostId, playerName, sessionToken, settings }) {
     currentOfferedCards: [],
     vetoedCardIds: [],
     turnExcludedIds: [],
+    turnExcludedNames: [],
     mysteryCardReal: null,
     mysteryCardPublicId: null,
     lastMysteryReveal: null,
@@ -296,8 +336,8 @@ export function joinRoom({ socketId, roomCode, playerName, sessionToken }) {
   if (room.status !== 'LOBBY') {
     return { error: 'Match already in progress.' };
   }
-  if (room.players.length >= 2) {
-    return { error: 'Room is full (2/2 players).' };
+  if (room.players.length >= MAX_PLAYERS) {
+    return { error: `Room is full (${MAX_PLAYERS}/${MAX_PLAYERS} players).` };
   }
 
   const newPlayer = createPlayerState(socketId, playerName, sessionToken, room.settings);
@@ -318,7 +358,9 @@ export function updateSettings(room, socketId, settings) {
 
 export function startGame(io, room, socketId) {
   if (room.hostId !== socketId) return { error: 'Only host can start the draft.' };
-  if (room.players.length < 2) return { error: 'Need 2 players to start.' };
+  if (room.players.length < MIN_PLAYERS) {
+    return { error: `Need at least ${MIN_PLAYERS} players to start.` };
+  }
   if (room.status !== 'LOBBY') return { error: 'Game already started.' };
 
   room.status = 'DRAFTING';
@@ -326,7 +368,7 @@ export function startGame(io, room, socketId) {
   room.activePlayerIndex = 0;
   room.lastMysteryReveal = null;
   room.lastPickEvent = null;
-  room.deck = buildDeck(room.settings.gameMode);
+  room.deck = buildDeck(room.settings.gameMode, room.players.length);
   room.revealState = null;
 
   for (const p of room.players) {
@@ -339,6 +381,7 @@ export function startGame(io, room, socketId) {
     p.swapUsed = false;
     p.captainIndex = null;
     p.viceCaptainIndex = null;
+    p.resigned = false;
   }
 
   beginDraftTurn(io, room);
@@ -355,12 +398,46 @@ function beginDraftTurn(io, room) {
   });
 }
 
+function advanceDraftTurn(io, room) {
+  const activePlayers = room.players.filter((p) => !p.resigned);
+  const allFilled = activePlayers.every((p) => p.roster.filter(Boolean).length >= 11);
+  if (allFilled || activePlayers.length === 0) {
+    clearRoomTimer(room.roomCode);
+    beginTacticalPhase(io, room);
+    return;
+  }
+
+  const count = room.players.length;
+  const startIdx = room.activePlayerIndex;
+  let nextIdx = startIdx;
+  let wrapped = false;
+
+  for (let step = 1; step <= count; step++) {
+    const candidate = (startIdx + step) % count;
+    if (candidate <= startIdx) wrapped = true;
+    const p = room.players[candidate];
+    if (!p.resigned && p.roster.filter(Boolean).length < 11) {
+      nextIdx = candidate;
+      break;
+    }
+  }
+
+  room.activePlayerIndex = nextIdx;
+  if (wrapped) {
+    room.round = Math.min(11, room.round + 1);
+  }
+
+  beginDraftTurn(io, room);
+}
+
 function handleTurnTimeout(io, room) {
   if (room.status !== 'DRAFTING') return;
   const active = room.players[room.activePlayerIndex];
-  if (!active) return;
+  if (!active || active.resigned) {
+    advanceDraftTurn(io, room);
+    return;
+  }
 
-  // Choose non-vetoed card with highest rating into open slot
   const availableCards = room.currentOfferedCards.filter(
     (c) => !room.vetoedCardIds.includes(c.id)
   );
@@ -368,7 +445,10 @@ function handleTurnTimeout(io, room) {
     .map((p, idx) => (p === null ? idx : -1))
     .filter((idx) => idx !== -1);
 
-  if (availableCards.length === 0 || openSlots.length === 0) return;
+  if (availableCards.length === 0 || openSlots.length === 0) {
+    advanceDraftTurn(io, room);
+    return;
+  }
 
   let bestCard = availableCards[0];
   let bestSlot = openSlots[0];
@@ -400,6 +480,7 @@ export function pickCardSlot(io, room, socketId, cardId, slotIndex, isAuto = fal
   if (room.status !== 'DRAFTING') return { error: 'Not in drafting phase.' };
   const active = room.players[room.activePlayerIndex];
   if (!active || active.id !== socketId) return { error: 'Not your turn.' };
+  if (active.resigned) return { error: 'You have resigned from this match.' };
   if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex > 10) {
     return { error: 'Invalid slot.' };
   }
@@ -418,7 +499,6 @@ export function pickCardSlot(io, room, socketId, cardId, slotIndex, isAuto = fal
 
   const wasMystery = Boolean(offeredEntry.isMystery);
 
-  // Assign card
   active.roster[slotIndex] = realPlayer;
 
   // Return 2 unpicked cards to deck
@@ -453,24 +533,7 @@ export function pickCardSlot(io, room, socketId, cardId, slotIndex, isAuto = fal
     };
   }
 
-  // Advance turn or move to tactical phase
-  const totalPicked = room.players.reduce(
-    (sum, p) => sum + p.roster.filter(Boolean).length,
-    0
-  );
-  if (totalPicked >= room.players.length * 11) {
-    clearRoomTimer(room.roomCode);
-    beginTacticalPhase(io, room);
-    return { ok: true };
-  }
-
-  // Flip active player; increment round when wrapping back to player 0
-  room.activePlayerIndex = (room.activePlayerIndex + 1) % room.players.length;
-  if (room.activePlayerIndex === 0) {
-    room.round += 1;
-  }
-
-  beginDraftTurn(io, room);
+  advanceDraftTurn(io, room);
   return { ok: true };
 }
 
@@ -478,6 +541,7 @@ export function singlePass(io, room, socketId, cardId) {
   if (room.status !== 'DRAFTING') return { error: 'Not in drafting phase.' };
   const active = room.players[room.activePlayerIndex];
   if (!active || active.id !== socketId) return { error: 'Not your turn.' };
+  if (active.resigned) return { error: 'You have resigned.' };
   if (active.singlePassesLeft <= 0) return { error: 'No Single Passes remaining.' };
   if (room.vetoedCardIds.includes(cardId)) return { error: 'Cannot swap a vetoed card.' };
 
@@ -486,16 +550,29 @@ export function singlePass(io, room, socketId, cardId) {
 
   const oldEntry = room.currentOfferedCards[idx];
   const oldReal = getRealCard(room, cardId);
-  const currentRealIds = room.currentOfferedCards
-    .map((c) => (c.isMystery ? room.mysteryCardReal?.id : c.id))
+  const currentRealCards = room.currentOfferedCards
+    .map((c) => (c.isMystery ? room.mysteryCardReal : c))
     .filter(Boolean);
 
   if (oldReal) {
     room.turnExcludedIds.push(oldReal.id);
+    room.turnExcludedNames.push(oldReal.name);
   }
-  const excludedSet = new Set([...room.turnExcludedIds, ...currentRealIds]);
+  const excludedIds = new Set([
+    ...room.turnExcludedIds,
+    ...currentRealCards.map((c) => c.id)
+  ]);
+  const excludedNames = new Set([
+    ...room.turnExcludedNames,
+    ...currentRealCards.map((c) => c.name)
+  ]);
 
-  const replacementIdx = room.deck.findIndex((p) => !excludedSet.has(p.id));
+  let replacementIdx = room.deck.findIndex(
+    (p) => !excludedIds.has(p.id) && !excludedNames.has(p.name)
+  );
+  if (replacementIdx === -1) {
+    replacementIdx = room.deck.findIndex((p) => !excludedIds.has(p.id));
+  }
   if (replacementIdx === -1) {
     return { error: 'No fresh players left in the deck to swap.' };
   }
@@ -505,7 +582,6 @@ export function singlePass(io, room, socketId, cardId) {
   room.currentOfferedCards[idx] = newCard;
   active.singlePassesLeft -= 1;
 
-  // Add +5s capped at 25s
   const remaining = Math.max(0, room.timerEndsAt - Date.now());
   const nextRemaining = Math.min(TURN_DURATION_MS, remaining + PASS_TIME_BONUS_MS);
   room.timerEndsAt = Date.now() + nextRemaining;
@@ -519,15 +595,17 @@ export function triplePass(io, room, socketId) {
   if (room.status !== 'DRAFTING') return { error: 'Not in drafting phase.' };
   const active = room.players[room.activePlayerIndex];
   if (!active || active.id !== socketId) return { error: 'Not your turn.' };
+  if (active.resigned) return { error: 'You have resigned.' };
   if (active.triplePassesLeft <= 0) return { error: 'No Triple Passes remaining.' };
   if (room.deck.length < 3) return { error: 'Not enough players left in deck for Triple Pass.' };
 
   const oldCards = [...room.currentOfferedCards];
-  const oldRealIds = oldCards
-    .map((c) => (c.isMystery ? room.mysteryCardReal?.id : c.id))
+  const oldReals = oldCards
+    .map((c) => (c.isMystery ? room.mysteryCardReal : c))
     .filter(Boolean);
+  const oldRealIds = oldReals.map((c) => c.id);
+  const oldRealNames = oldReals.map((c) => c.name);
 
-  // Return old cards to deck first, then deal excluding oldRealIds
   for (const c of oldCards) {
     returnCardToDeck(room, c);
   }
@@ -536,7 +614,7 @@ export function triplePass(io, room, socketId) {
   // Temporarily avoid Mystery mask on Triple Pass reroll
   const savedRound = room.round;
   room.round = -1;
-  dealThreeCards(room, oldRealIds);
+  dealThreeCards(room, oldRealIds, oldRealNames);
   room.round = savedRound;
 
   active.triplePassesLeft -= 1;
@@ -556,10 +634,11 @@ export function vetoCard(io, room, socketId, cardId) {
 
   const active = room.players[room.activePlayerIndex];
   if (!active) return { error: 'No active turn.' };
-  if (active.id === socketId) return { error: 'You can only veto on your opponent’s turn.' };
+  if (active.id === socketId) return { error: 'You can only veto on an opponent’s turn.' };
 
   const opponent = room.players.find((p) => p.id === socketId);
   if (!opponent) return { error: 'Player not found.' };
+  if (opponent.resigned) return { error: 'Resigned players cannot veto.' };
   if (!opponent.vetoAvailable) return { error: 'You already used your Veto Token.' };
   if (room.vetoedCardIds.length >= 1) return { error: 'A card is already vetoed this turn.' };
 
@@ -589,7 +668,7 @@ export function submitTactical(io, room, socketId, payload = {}) {
   if (room.status !== 'TACTICAL') return { error: 'Not in tactical phase.' };
   const player = room.players.find((p) => p.id === socketId);
   if (!player) return { error: 'Player not found.' };
-  if (player.tacticalDone) return { ok: true };
+  if (player.tacticalDone || player.resigned) return { ok: true };
 
   const { swapA, swapB, captainIndex, viceCaptainIndex } = payload;
 
@@ -624,7 +703,7 @@ export function submitTactical(io, room, socketId, payload = {}) {
   player.tacticalDone = true;
   emitRoomState(io, room);
 
-  if (room.players.every((p) => p.tacticalDone)) {
+  if (room.players.every((p) => p.tacticalDone || p.resigned)) {
     finalizeTacticalPhase(io, room);
   }
   return { ok: true };
@@ -634,24 +713,25 @@ function finalizeTacticalPhase(io, room) {
   if (room.status !== 'TACTICAL') return;
   clearRoomTimer(room.roomCode);
 
-  // Auto-assign C and VC if player didn't pick them
   for (const p of room.players) {
-    const scores = p.roster.map((card, idx) => ({
-      idx,
-      score: calculateSlotBreakdown({
-        player: card,
-        targetSlot: SLOTS[idx],
-        format: room.settings.format,
-        pitchCondition: room.settings.pitchCondition,
-        roster: p.roster
-      }).adjustedBeforeCaptain
-    }));
-    scores.sort((a, b) =>
-      room.settings.gameMode === 'Worst XI' ? a.score - b.score : b.score - a.score
-    );
-    if (p.captainIndex === null) p.captainIndex = scores[0]?.idx ?? 0;
-    if (p.viceCaptainIndex === null || p.viceCaptainIndex === p.captainIndex) {
-      p.viceCaptainIndex = scores.find((s) => s.idx !== p.captainIndex)?.idx ?? 1;
+    if (!p.resigned) {
+      const scores = p.roster.map((card, idx) => ({
+        idx,
+        score: calculateSlotBreakdown({
+          player: card,
+          targetSlot: SLOTS[idx],
+          format: room.settings.format,
+          pitchCondition: room.settings.pitchCondition,
+          roster: p.roster
+        }).adjustedBeforeCaptain
+      }));
+      scores.sort((a, b) =>
+        room.settings.gameMode === 'Worst XI' ? a.score - b.score : b.score - a.score
+      );
+      if (p.captainIndex === null) p.captainIndex = scores[0]?.idx ?? 0;
+      if (p.viceCaptainIndex === null || p.viceCaptainIndex === p.captainIndex) {
+        p.viceCaptainIndex = scores.find((s) => s.idx !== p.captainIndex)?.idx ?? 1;
+      }
     }
     p.tacticalDone = true;
     p.momentumBank = 0;
@@ -662,8 +742,8 @@ function finalizeTacticalPhase(io, room) {
     currentSlotIndex: -1,
     slotResults: [],
     activeMatchup: null,
-    wins: [0, 0],
-    totals: [0, 0],
+    wins: room.players.map(() => 0),
+    totals: room.players.map(() => 0),
     phase: 'INTRO'
   };
   emitRoomState(io, room);
@@ -673,42 +753,108 @@ function finalizeTacticalPhase(io, room) {
   });
 }
 
-function computeWinProbability(revealState, isWorstXI) {
+function buildEffectiveScores(m, isWorstXI) {
+  return m.baseScore.map((base, idx) => {
+    const boost = m.boosts[idx] || 0;
+    const score = isWorstXI ? Math.max(0, base - boost) : base + boost;
+    return Math.round(score);
+  });
+}
+
+function evaluateSlotRanking(scores, players, isWorstXI) {
+  const activeEntries = players
+    .map((p, idx) => ({ idx, score: scores[idx], resigned: Boolean(p.resigned) }))
+    .filter((e) => !e.resigned);
+
+  if (activeEntries.length === 0) {
+    return {
+      winnerIndex: -1,
+      tiedWinnerIndices: [],
+      winningScore: 0,
+      runnerUpScore: 0,
+      margin: 0
+    };
+  }
+
+  activeEntries.sort((a, b) => (isWorstXI ? a.score - b.score : b.score - a.score));
+  const bestScore = activeEntries[0].score;
+  const tied = activeEntries.filter((e) => e.score === bestScore).map((e) => e.idx);
+  const nextEntry = activeEntries.find((e) => e.score !== bestScore);
+  const runnerUpScore = nextEntry ? nextEntry.score : bestScore;
+  const margin = Math.abs(bestScore - runnerUpScore);
+
+  return {
+    winnerIndex: tied.length === 1 ? tied[0] : -1,
+    tiedWinnerIndices: tied,
+    winningScore: bestScore,
+    runnerUpScore,
+    margin,
+    rankedActive: activeEntries
+  };
+}
+
+function computeStandings(players, wins, totals, isWorstXI) {
+  const entries = players.map((p, idx) => ({
+    playerIndex: idx,
+    name: p.name,
+    wins: wins[idx] || 0,
+    total: totals[idx] || 0,
+    momentumBank: p.momentumBank || 0,
+    resigned: Boolean(p.resigned)
+  }));
+
+  entries.sort((a, b) => {
+    if (a.resigned !== b.resigned) return a.resigned ? 1 : -1;
+    if (b.wins !== a.wins) return b.wins - a.wins;
+    if (a.total !== b.total) {
+      return isWorstXI ? a.total - b.total : b.total - a.total;
+    }
+    return a.playerIndex - b.playerIndex;
+  });
+
+  return entries;
+}
+
+function computeWinProbabilities(revealState, players, isWorstXI) {
+  const n = players.length;
+  if (n === 0) return [];
   const slotsDone = revealState.slotResults.length;
   const remaining = 11 - slotsDone;
-  const winDiff = revealState.wins[0] - revealState.wins[1];
-  const rawTotalDiff = isWorstXI
-    ? revealState.totals[1] - revealState.totals[0]
-    : revealState.totals[0] - revealState.totals[1];
+  const scale = Math.max(0.85, Math.sqrt(remaining + 1) * 0.7);
 
-  const scoreLead = winDiff * 1.1 + rawTotalDiff / 450;
-  const scale = Math.max(0.9, Math.sqrt(remaining + 1) * 0.65);
-  const prob0 = 1 / (1 + Math.exp(-scoreLead / scale));
-  return Math.round(Math.max(4, Math.min(96, prob0 * 100)));
+  const weights = players.map((p, idx) => {
+    if (p.resigned) return 0;
+    const w = revealState.wins[idx] || 0;
+    const t = revealState.totals[idx] || 0;
+    const normTotal = isWorstXI ? -t / 500 : t / 500;
+    return w * 1.15 + normTotal;
+  });
+
+  const activeWeights = weights.filter((_, i) => !players[i].resigned);
+  if (activeWeights.length === 0) return players.map(() => 0);
+
+  const maxW = Math.max(...activeWeights);
+  const exps = weights.map((val, i) => (players[i].resigned ? 0 : Math.exp((val - maxW) / scale)));
+  const sum = exps.reduce((a, b) => a + b, 0) || 1;
+
+  return exps.map((e, i) => {
+    if (players[i].resigned) return 0;
+    return Math.round((e / sum) * 100);
+  });
 }
 
-function getSlotWinner(score0, score1, isWorstXI) {
-  if (score0 === score1) return -1;
-  if (isWorstXI) return score0 < score1 ? 0 : 1;
-  return score0 > score1 ? 0 : 1;
-}
-
-function buildEffectiveScores(m, isWorstXI) {
-  // In normal modes, boost adds to your score; in Worst XI, boost subtracts from your score!
-  const s0 = isWorstXI
-    ? Math.max(0, m.baseScore[0] - m.boosts[0])
-    : m.baseScore[0] + m.boosts[0];
-  const s1 = isWorstXI
-    ? Math.max(0, m.baseScore[1] - m.boosts[1])
-    : m.baseScore[1] + m.boosts[1];
-  return [Math.round(s0), Math.round(s1)];
+function computeWinProbabilityP0(probs) {
+  if (!probs || probs.length === 0) return 50;
+  return Math.max(4, Math.min(96, probs[0] ?? 50));
 }
 
 export function getSanitizedRevealPayload(room) {
   if (!room.revealState) return null;
   const isWorstXI = room.settings.gameMode === 'Worst XI';
+  const winProbabilities = computeWinProbabilities(room.revealState, room.players, isWorstXI);
   return {
     phase: room.revealState.phase,
+    playerCount: room.players.length,
     currentSlotIndex: room.revealState.currentSlotIndex,
     slotName: SLOTS[room.revealState.currentSlotIndex] || null,
     activeMatchup: room.revealState.activeMatchup,
@@ -716,7 +862,9 @@ export function getSanitizedRevealPayload(room) {
     wins: room.revealState.wins,
     totals: room.revealState.totals,
     momentumBanks: room.players.map((p) => p.momentumBank),
-    winProbabilityP0: computeWinProbability(room.revealState, isWorstXI),
+    standings: computeStandings(room.players, room.revealState.wins, room.revealState.totals, isWorstXI),
+    winProbabilities,
+    winProbabilityP0: computeWinProbabilityP0(winProbabilities),
     timerEndsAt: room.revealState.timerEndsAt || 0,
     isWorstXI,
     awards: room.revealState.awards || null,
@@ -740,35 +888,29 @@ function revealNextSlot(io, room, slotIndex) {
     return;
   }
 
-  const p0 = room.players[0];
-  const p1 = room.players[1];
   const slotName = SLOTS[slotIndex];
+  const cards = room.players.map((p) => p.roster[slotIndex]);
+  const breakdowns = room.players.map((p) =>
+    calculateSlotBreakdown({
+      player: p.roster[slotIndex],
+      targetSlot: slotName,
+      format: room.settings.format,
+      pitchCondition: room.settings.pitchCondition,
+      isCaptain: p.captainIndex === slotIndex,
+      isViceCaptain: p.viceCaptainIndex === slotIndex,
+      roster: p.roster
+    })
+  );
 
-  const b0 = calculateSlotBreakdown({
-    player: p0.roster[slotIndex],
-    targetSlot: slotName,
-    format: room.settings.format,
-    pitchCondition: room.settings.pitchCondition,
-    isCaptain: p0.captainIndex === slotIndex,
-    isViceCaptain: p0.viceCaptainIndex === slotIndex,
-    roster: p0.roster
-  });
+  const marqueeCount = room.players.filter(
+    (p, idx) => !p.resigned && breakdowns[idx].adjustedBeforeCaptain >= 900
+  ).length;
+  const isMarqueeClash = marqueeCount >= 2;
 
-  const b1 = calculateSlotBreakdown({
-    player: p1.roster[slotIndex],
-    targetSlot: slotName,
-    format: room.settings.format,
-    pitchCondition: room.settings.pitchCondition,
-    isCaptain: p1.captainIndex === slotIndex,
-    isViceCaptain: p1.viceCaptainIndex === slotIndex,
-    roster: p1.roster
-  });
-
-  const isMarqueeClash = b0.adjustedBeforeCaptain >= 900 && b1.adjustedBeforeCaptain >= 900;
-  const quips = [
-    getOutOfPositionQuip(p0.roster[slotIndex], slotName, b0.fitType),
-    getOutOfPositionQuip(p1.roster[slotIndex], slotName, b1.fitType)
-  ];
+  const quips = room.players.map((p, idx) =>
+    p.resigned ? null : getOutOfPositionQuip(cards[idx], slotName, breakdowns[idx].fitType)
+  );
+  const baseScore = breakdowns.map((b, idx) => (room.players[idx].resigned ? 0 : b.finalScore));
 
   room.revealState.currentSlotIndex = slotIndex;
   room.revealState.phase = 'BASE_REVEAL';
@@ -776,19 +918,22 @@ function revealNextSlot(io, room, slotIndex) {
   room.revealState.activeMatchup = {
     slotIndex,
     slotName,
-    cards: [p0.roster[slotIndex], p1.roster[slotIndex]],
-    breakdowns: [b0, b1],
-    isCaptain: [p0.captainIndex === slotIndex, p1.captainIndex === slotIndex],
-    isViceCaptain: [p0.viceCaptainIndex === slotIndex, p1.viceCaptainIndex === slotIndex],
-    baseScore: [b0.finalScore, b1.finalScore],
-    boosts: [0, 0],
-    finalScore: [b0.finalScore, b1.finalScore],
+    cards,
+    breakdowns,
+    isCaptain: room.players.map((p) => p.captainIndex === slotIndex),
+    isViceCaptain: room.players.map((p) => p.viceCaptainIndex === slotIndex),
+    resigned: room.players.map((p) => Boolean(p.resigned)),
+    baseScore,
+    boosts: room.players.map(() => 0),
+    finalScore: [...baseScore],
     isMarqueeClash,
     quips,
     eligibleBoosterIndex: null,
+    previousLeaderIndex: null,
     counterUsed: false,
     stolenByIndex: null,
-    momentumEarned: [0, 0]
+    momentumEarned: room.players.map(() => 0),
+    tiedWinnerIndices: []
   };
 
   emitRevealUpdate(io, room);
@@ -802,20 +947,27 @@ function evaluateClutchWindow(io, room) {
   if (room.status !== 'REVEAL' || !room.revealState.activeMatchup) return;
   const m = room.revealState.activeMatchup;
   const isWorstXI = room.settings.gameMode === 'Worst XI';
-  const [s0, s1] = buildEffectiveScores(m, isWorstXI);
-  m.finalScore = [s0, s1];
+  const scores = buildEffectiveScores(m, isWorstXI);
+  m.finalScore = scores;
 
-  const winner = getSlotWinner(s0, s1, isWorstXI);
-  const trailingIdx = winner === 0 ? 1 : winner === 1 ? 0 : -1;
+  const ranking = evaluateSlotRanking(scores, room.players, isWorstXI);
+  const rankedActive = ranking.rankedActive || [];
 
-  // Open 6s Clutch Window only if trailing player has at least 50 banked points
-  if (
-    trailingIdx !== -1 &&
-    room.players[trailingIdx].momentumBank >= MIN_BOOST_AMOUNT &&
-    m.boosts[trailingIdx] + MIN_BOOST_AMOUNT <= MAX_BOOST_PER_SLOT
-  ) {
+  // Open 6s Clutch Window for the closest trailing active player with >= 50 banked points
+  const eligible = rankedActive.find((entry) => {
+    if (ranking.winnerIndex !== -1 && entry.idx === ranking.winnerIndex) return false;
+    const p = room.players[entry.idx];
+    return (
+      !p.resigned &&
+      p.momentumBank >= MIN_BOOST_AMOUNT &&
+      (m.boosts[entry.idx] || 0) + MIN_BOOST_AMOUNT <= MAX_BOOST_PER_SLOT
+    );
+  });
+
+  if (eligible) {
     room.revealState.phase = 'CLUTCH';
-    m.eligibleBoosterIndex = trailingIdx;
+    m.eligibleBoosterIndex = eligible.idx;
+    m.previousLeaderIndex = ranking.winnerIndex;
     room.revealState.timerEndsAt = Date.now() + CLUTCH_DURATION_MS;
     emitRevealUpdate(io, room);
 
@@ -858,39 +1010,45 @@ export function spendMomentum(io, room, socketId, slotIndex, amount) {
     return { error: 'Boost must be exactly 50 or 100 points.' };
   }
 
-  const remainingCap = MAX_BOOST_PER_SLOT - m.boosts[playerIdx];
-  if (player.momentumBank < MIN_BOOST_AMOUNT || player.momentumBank < requested || requested > remainingCap) {
+  const remainingCap = MAX_BOOST_PER_SLOT - (m.boosts[playerIdx] || 0);
+  if (
+    player.momentumBank < MIN_BOOST_AMOUNT ||
+    player.momentumBank < requested ||
+    requested > remainingCap
+  ) {
     return { error: `Need at least ${requested} Momentum Points to boost.` };
   }
-  const spend = requested;
 
   const isWorstXI = room.settings.gameMode === 'Worst XI';
   const prevScores = buildEffectiveScores(m, isWorstXI);
-  const prevWinner = getSlotWinner(prevScores[0], prevScores[1], isWorstXI);
+  const prevRank = evaluateSlotRanking(prevScores, room.players, isWorstXI);
 
-  player.momentumBank -= spend;
-  m.boosts[playerIdx] += spend;
+  player.momentumBank -= requested;
+  m.boosts[playerIdx] = (m.boosts[playerIdx] || 0) + requested;
 
   const newScores = buildEffectiveScores(m, isWorstXI);
   m.finalScore = newScores;
-  const newWinner = getSlotWinner(newScores[0], newScores[1], isWorstXI);
+  const newRank = evaluateSlotRanking(newScores, room.players, isWorstXI);
 
-  const flippedLead = newWinner === playerIdx && prevWinner !== playerIdx;
+  const flippedLead = newRank.winnerIndex === playerIdx && prevRank.winnerIndex !== playerIdx;
   if (flippedLead) {
     m.stolenByIndex = playerIdx;
   }
 
-  // If trailing player flipped into lead and opponent has bank + counter not yet used, open 5s counter window
-  const opponentIdx = playerIdx === 0 ? 1 : 0;
+  // Give the displaced previous leader 1 quick 5s counter-boost chance if eligible
+  const prevLeaderIdx = prevRank.winnerIndex;
   if (
     phase === 'CLUTCH' &&
     flippedLead &&
     !m.counterUsed &&
-    room.players[opponentIdx].momentumBank >= MIN_BOOST_AMOUNT &&
-    m.boosts[opponentIdx] + MIN_BOOST_AMOUNT <= MAX_BOOST_PER_SLOT
+    prevLeaderIdx !== -1 &&
+    prevLeaderIdx !== playerIdx &&
+    !room.players[prevLeaderIdx].resigned &&
+    room.players[prevLeaderIdx].momentumBank >= MIN_BOOST_AMOUNT &&
+    (m.boosts[prevLeaderIdx] || 0) + MIN_BOOST_AMOUNT <= MAX_BOOST_PER_SLOT
   ) {
     m.counterUsed = true;
-    m.eligibleBoosterIndex = opponentIdx;
+    m.eligibleBoosterIndex = prevLeaderIdx;
     room.revealState.phase = 'COUNTER';
     room.revealState.timerEndsAt = Date.now() + COUNTER_DURATION_MS;
     emitRevealUpdate(io, room);
@@ -898,40 +1056,49 @@ export function spendMomentum(io, room, socketId, slotIndex, amount) {
     scheduleRoomTimer(room.roomCode, COUNTER_DURATION_MS + 150, () => {
       finalizeSlotMatchup(io, room);
     });
-    return { ok: true, spend, counterOpened: true };
+    return { ok: true, spend: requested, counterOpened: true };
   }
 
   clearRoomTimer(room.roomCode);
   finalizeSlotMatchup(io, room);
-  return { ok: true, spend };
+  return { ok: true, spend: requested };
 }
 
 function finalizeSlotMatchup(io, room) {
   if (room.status !== 'REVEAL' || !room.revealState.activeMatchup) return;
   const m = room.revealState.activeMatchup;
   const isWorstXI = room.settings.gameMode === 'Worst XI';
-  const [s0, s1] = buildEffectiveScores(m, isWorstXI);
-  m.finalScore = [s0, s1];
+  const scores = buildEffectiveScores(m, isWorstXI);
+  m.finalScore = scores;
 
-  const winnerIndex = getSlotWinner(s0, s1, isWorstXI);
-  const margin = Math.abs(s0 - s1);
-  m.winnerIndex = winnerIndex;
-  m.margin = margin;
+  const ranking = evaluateSlotRanking(scores, room.players, isWorstXI);
+  m.winnerIndex = ranking.winnerIndex;
+  m.tiedWinnerIndices = ranking.tiedWinnerIndices;
+  m.margin = ranking.margin;
   m.eligibleBoosterIndex = null;
-  m.momentumEarned = [0, 0];
+  m.momentumEarned = room.players.map(() => 0);
 
-  if (winnerIndex !== -1) {
-    room.revealState.wins[winnerIndex] += 1;
-    const earned = calculateMomentumEarned(s0, s1);
+  if (ranking.winnerIndex !== -1) {
+    room.revealState.wins[ranking.winnerIndex] += 1;
+    const earned = calculateMomentumEarned(ranking.winningScore, ranking.runnerUpScore);
     if (earned > 0) {
-      room.players[winnerIndex].momentumBank += earned;
-      m.momentumEarned[winnerIndex] = earned;
+      room.players[ranking.winnerIndex].momentumBank += earned;
+      m.momentumEarned[ranking.winnerIndex] = earned;
     }
   }
 
-  room.revealState.totals[0] += s0;
-  room.revealState.totals[1] += s1;
-  room.revealState.slotResults.push({ ...m, boosts: [...m.boosts], finalScore: [...m.finalScore] });
+  for (let i = 0; i < room.players.length; i++) {
+    if (!room.players[i].resigned) {
+      room.revealState.totals[i] += scores[i];
+    }
+  }
+
+  room.revealState.slotResults.push({
+    ...m,
+    boosts: [...m.boosts],
+    finalScore: [...m.finalScore],
+    momentumEarned: [...m.momentumEarned]
+  });
   room.revealState.phase = 'SLOT_RESULT';
   room.revealState.timerEndsAt = 0;
 
@@ -943,14 +1110,14 @@ function finalizeSlotMatchup(io, room) {
 }
 
 function computeAwards(room) {
-  const results = room.revealState.slotResults;
+  const results = room.revealState.slotResults || [];
   let biggestSteal = null;
   let heartbreaker = null;
   let worstPanicPick = null;
 
   for (const r of results) {
     // Biggest Steal (boost flip)
-    if (r.stolenByIndex !== null && r.winnerIndex === r.stolenByIndex) {
+    if (r.stolenByIndex !== null && r.winnerIndex === r.stolenByIndex && room.players[r.stolenByIndex]) {
       const boostUsed = r.boosts[r.stolenByIndex];
       if (!biggestSteal || boostUsed > biggestSteal.boostUsed) {
         biggestSteal = {
@@ -963,21 +1130,27 @@ function computeAwards(room) {
       }
     }
 
-    // Heartbreaker (closest loss < 15 pts)
-    if (r.winnerIndex !== -1 && r.margin < 15) {
-      const loserIdx = r.winnerIndex === 0 ? 1 : 0;
-      if (!heartbreaker || r.margin < heartbreaker.margin) {
+    // Heartbreaker (closest runner-up loss < 15 pts)
+    if (r.winnerIndex !== -1 && r.margin < 15 && r.margin > 0) {
+      const isWorstXI = room.settings.gameMode === 'Worst XI';
+      const candidates = room.players
+        .map((p, idx) => ({ idx, score: r.finalScore[idx], resigned: Boolean(p.resigned) }))
+        .filter((e) => !e.resigned && e.idx !== r.winnerIndex)
+        .sort((a, b) => (isWorstXI ? a.score - b.score : b.score - a.score));
+      const runner = candidates[0];
+      if (runner && (!heartbreaker || r.margin < heartbreaker.margin)) {
         heartbreaker = {
           slotName: r.slotName,
-          loserName: room.players[loserIdx].name,
-          cardName: r.cards[loserIdx]?.name || 'Unknown',
+          loserName: room.players[runner.idx].name,
+          cardName: r.cards[runner.idx]?.name || 'Unknown',
           margin: r.margin
         };
       }
     }
 
-    // Worst Panic Pick (lowest slot score)
-    for (let i = 0; i < 2; i++) {
+    // Worst Panic Pick (lowest active slot score)
+    for (let i = 0; i < room.players.length; i++) {
+      if (r.resigned?.[i] || !r.cards[i]) continue;
       const score = r.baseScore[i];
       if (!worstPanicPick || score < worstPanicPick.score) {
         worstPanicPick = {
@@ -996,13 +1169,18 @@ function computeAwards(room) {
 function finishShowdown(io, room) {
   clearRoomTimer(room.roomCode);
   const isWorstXI = room.settings.gameMode === 'Worst XI';
-  const [w0, w1] = room.revealState.wins;
-  const [t0, t1] = room.revealState.totals;
+  const standings = computeStandings(room.players, room.revealState.wins, room.revealState.totals, isWorstXI);
+  const activeStandings = standings.filter((s) => !s.resigned);
 
   let overallWinnerIndex = -1;
-  if (w0 !== w1) overallWinnerIndex = w0 > w1 ? 0 : 1;
-  else if (t0 !== t1) {
-    overallWinnerIndex = isWorstXI ? (t0 < t1 ? 0 : 1) : t0 > t1 ? 0 : 1;
+  if (activeStandings.length === 1) {
+    overallWinnerIndex = activeStandings[0].playerIndex;
+  } else if (activeStandings.length >= 2) {
+    const first = activeStandings[0];
+    const second = activeStandings[1];
+    if (first.wins !== second.wins || first.total !== second.total) {
+      overallWinnerIndex = first.playerIndex;
+    }
   }
 
   room.revealState.overallWinnerIndex = overallWinnerIndex;
@@ -1019,8 +1197,6 @@ export function resignMatch(io, room, socketId) {
   const playerIdx = room.players.findIndex((p) => p.id === socketId);
   if (playerIdx === -1) return { error: 'Player not found.' };
 
-  clearRoomTimer(room.roomCode);
-
   if (room.status === 'LOBBY') {
     const leavingPlayer = room.players[playerIdx];
     room.players.splice(playerIdx, 1);
@@ -1036,31 +1212,81 @@ export function resignMatch(io, room, socketId) {
   }
 
   const resigning = room.players[playerIdx];
-  const winnerIdx = room.players.length >= 2 ? (playerIdx === 0 ? 1 : 0) : -1;
+  if (resigning.resigned) return { ok: true, alreadyResigned: true };
 
-  if (!room.revealState) {
-    room.revealState = {
-      currentSlotIndex: -1,
-      slotResults: [],
-      activeMatchup: null,
-      wins: [0, 0],
-      totals: [0, 0],
-      phase: 'FINISHED'
+  resigning.resigned = true;
+  resigning.tacticalDone = true;
+
+  // Reassign host if needed
+  if (room.hostId === socketId) {
+    const nextHost = room.players.find((p) => !p.resigned && p.connected) || room.players.find((p) => !p.resigned);
+    if (nextHost) room.hostId = nextHost.id;
+  }
+
+  const remainingActive = room.players.filter((p) => !p.resigned);
+
+  // If 1 or 0 active players remain, immediately end the match
+  if (remainingActive.length <= 1) {
+    clearRoomTimer(room.roomCode);
+    const winnerIdx = remainingActive.length === 1 ? room.players.indexOf(remainingActive[0]) : -1;
+
+    if (!room.revealState) {
+      room.revealState = {
+        currentSlotIndex: -1,
+        slotResults: [],
+        activeMatchup: null,
+        wins: room.players.map(() => 0),
+        totals: room.players.map(() => 0),
+        phase: 'FINISHED'
+      };
+    }
+
+    room.revealState.phase = 'FINISHED';
+    room.revealState.timerEndsAt = 0;
+    room.revealState.overallWinnerIndex = winnerIdx;
+    room.revealState.resignedByIndex = playerIdx;
+    room.revealState.resignedByName = resigning.name;
+    room.revealState.awards = computeAwards(room);
+    room.status = 'RESULTS';
+
+    emitRoomState(io, room);
+    emitRevealUpdate(io, room);
+
+    return {
+      ok: true,
+      matchEnded: true,
+      resignedBy: resigning.name,
+      winnerName: winnerIdx !== -1 ? room.players[winnerIdx]?.name : null
     };
   }
 
-  room.revealState.phase = 'FINISHED';
-  room.revealState.timerEndsAt = 0;
-  room.revealState.overallWinnerIndex = winnerIdx;
-  room.revealState.resignedByIndex = playerIdx;
-  room.revealState.resignedByName = resigning.name;
-  room.revealState.awards = computeAwards(room);
-  room.status = 'RESULTS';
+  // Match continues for remaining 2-5 active managers
+  if (room.status === 'DRAFTING' && room.activePlayerIndex === playerIdx) {
+    clearRoomTimer(room.roomCode);
+    for (const c of room.currentOfferedCards) {
+      returnCardToDeck(room, c);
+    }
+    room.currentOfferedCards = [];
+    advanceDraftTurn(io, room);
+  } else if (room.status === 'TACTICAL' && room.players.every((p) => p.tacticalDone || p.resigned)) {
+    finalizeTacticalPhase(io, room);
+  } else if (
+    room.status === 'REVEAL' &&
+    room.revealState?.activeMatchup?.eligibleBoosterIndex === playerIdx
+  ) {
+    clearRoomTimer(room.roomCode);
+    finalizeSlotMatchup(io, room);
+  } else {
+    emitRoomState(io, room);
+    if (room.status === 'REVEAL') emitRevealUpdate(io, room);
+  }
 
-  emitRoomState(io, room);
-  emitRevealUpdate(io, room);
-
-  return { ok: true, resignedBy: resigning.name, winnerName: winnerIdx !== -1 ? room.players[winnerIdx]?.name : null };
+  return {
+    ok: true,
+    matchEnded: false,
+    resignedBy: resigning.name,
+    winnerName: null
+  };
 }
 
 export function rematchRoom(io, room) {
@@ -1071,6 +1297,8 @@ export function rematchRoom(io, room) {
   room.timerEndsAt = 0;
   room.currentOfferedCards = [];
   room.vetoedCardIds = [];
+  room.turnExcludedIds = [];
+  room.turnExcludedNames = [];
   room.mysteryCardReal = null;
   room.mysteryCardPublicId = null;
   room.lastMysteryReveal = null;
@@ -1088,6 +1316,7 @@ export function rematchRoom(io, room) {
     p.swapUsed = false;
     p.captainIndex = null;
     p.viceCaptainIndex = null;
+    p.resigned = false;
   }
 
   emitRoomState(io, room);

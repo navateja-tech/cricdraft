@@ -7,5 +7,5 @@ This repository implements **XI Draft**, a mobile-first, real-time multiplayer c
 - **Pitch Conditions:** Green Seamer, Turning Track, Batting Highway, Bouncy Track
 - **Game Modes:** Classic H2H, Modern Stars, Legends, Worst XI
 - **Draft Tokens:** Single Pass (default 2), Triple Pass (default 1), Veto Token (toggle, default ON), Round 6 Wildcard Mystery Card (toggle, default ON)
-- **Tactical Intermission:** 15s, 1 Free Swap, Secret Captain (2.0×) & Vice-Captain (1.5×)
+- **Tactical Intermission:** 15s, 1 Free Swap, Secret Captain (1.15×) & Vice-Captain (1.10×)
 - **Showdown & Momentum Bank:** Sequential slot-by-slot H2H with 200+ margin overkill banking (`min(130, round(margin * 0.25))`), 6s Clutch Window (max +150 per slot), and 1 counter-boost chance.

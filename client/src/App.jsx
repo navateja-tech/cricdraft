@@ -79,6 +79,7 @@ export default function App() {
                   sound.playTap();
                   setResignOpen(true);
                 }}
+                onLeaveRoom={socket.leaveLocalRoom}
                 showToast={socket.showToast}
                 muted={sound.muted}
                 onToggleMute={sound.toggleMute}
@@ -101,6 +102,7 @@ export default function App() {
                   sound.playTap();
                   setResignOpen(true);
                 }}
+                onLeaveRoom={socket.leaveLocalRoom}
                 showToast={socket.showToast}
                 sound={sound}
               />
@@ -139,6 +141,7 @@ export default function App() {
         <ResignModal
           open={resignOpen}
           loading={resigning}
+          playerCount={roomState?.players?.filter((p) => !p.resigned).length || 2}
           onCancel={() => setResignOpen(false)}
           onConfirm={handleConfirmResign}
         />
