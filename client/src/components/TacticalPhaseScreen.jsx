@@ -199,54 +199,56 @@ export default function TacticalPhaseScreen({
       </div>
 
       <div className="flex-1 flex flex-col px-3.5 py-3 pb-4 gap-3 relative z-10">
-        {/* Header */}
+        {/* Header — 2 balanced rows so timer & title NEVER overlap on 375–430px screens */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={SPRING_CONFIG}
-          className="flex items-center justify-between gap-2"
+          className="space-y-1.5"
         >
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 truncate">
               Tactical Intermission
-            </div>
-            <h2 className="font-display text-3xl font-extrabold uppercase gold-metallic-text leading-none mt-0.5">
-              Final Adjustments
-            </h2>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="text-right">
-              <div
-                className={`font-display text-4xl font-extrabold leading-none tabular-nums ${
-                  timerDanger ? 'text-rose-400' : 'amber-text'
+            </span>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span
+                className={`h-8 px-2.5 rounded-full bg-[#111722] border border-white/[0.09] inline-flex items-center font-display text-base font-extrabold tabular-nums leading-none ${
+                  timerDanger ? 'text-rose-400 border-rose-400/40' : 'text-amber-300'
                 }`}
               >
                 {timerSec}s
-              </div>
-              <div className="text-[9.5px] text-slate-400 font-semibold uppercase tracking-wider">
-                Ratings hidden
-              </div>
+              </span>
+              <button
+                type="button"
+                onClick={onOpenTeams}
+                aria-label="View Squads"
+                title="View Squads"
+                className="h-8 px-2.5 rounded-full bg-[#111722] border border-white/[0.09] flex items-center gap-1 text-[11px] font-bold text-white hover:border-amber-400/50 active:scale-95 transition"
+              >
+                <Users className="w-3.5 h-3.5 text-amber-400" />
+                <span className="tabular-nums">{roomState.players.length}</span>
+              </button>
+              <AudioControls audio={sound} variant="surface" />
+              <button
+                type="button"
+                onClick={isResigned ? onLeaveRoom : onRequestResign}
+                aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
+                title={isResigned ? 'Leave Match' : 'Resign Match'}
+                className="w-8 h-8 rounded-full bg-[#111722] border border-white/[0.09] flex items-center justify-center text-rose-400/90 hover:text-rose-300 hover:border-rose-500/45 active:scale-95 transition"
+              >
+                <Flag className="w-3.5 h-3.5" />
+              </button>
             </div>
-            <AudioControls audio={sound} variant="surface" />
-            <button
-              type="button"
-              onClick={onOpenTeams}
-              aria-label="View Squads"
-              title="View Squads"
-              className="h-9 px-2.5 rounded-full surface-card flex items-center gap-1 text-[11px] font-bold text-white ring-1 ring-white/[0.08] hover:ring-amber-400/60 active:scale-95 transition"
-            >
-              <Users className="w-3.5 h-3.5 text-amber-400" />
-              <span>{roomState.players.length}</span>
-            </button>
-            <button
-              type="button"
-              onClick={isResigned ? onLeaveRoom : onRequestResign}
-              aria-label={isResigned ? 'Leave Match' : 'Resign Match'}
-              title={isResigned ? 'Leave Match' : 'Resign Match'}
-              className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-rose-400/85 hover:text-rose-300 hover:ring-1 hover:ring-rose-500/45 active:scale-95 transition"
-            >
-              <Flag className="w-3.5 h-3.5" />
-            </button>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-display text-[28px] font-extrabold uppercase gold-metallic-text leading-none">
+              Final Adjustments
+            </h2>
+            <span className="text-[10px] text-slate-400 font-medium whitespace-nowrap">
+              Ratings hidden
+            </span>
           </div>
         </motion.div>
 
@@ -376,37 +378,39 @@ export default function TacticalPhaseScreen({
                     : 'bg-transparent hover:bg-white/[0.04]'
                 }`}
               >
-                {/* Left: Position Number + Role Accent Dot + Full Slot Name */}
-                <div className="flex items-center gap-2 min-w-0 shrink-0">
-                  <span className="font-display text-[12px] font-bold text-slate-500 tabular-nums w-4 text-right">
+                {/* Left: Position Number + Role Accent Dot + Unclipped Slot Name */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="font-display text-[12px] font-bold text-slate-500 tabular-nums w-4 text-right shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${card ? SLOT_ACCENT[idx] : 'bg-white/15'}`} />
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-slate-300 whitespace-nowrap">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.05em] text-slate-300 whitespace-nowrap">
                     {slotName}
                   </span>
                 </div>
 
-                {/* Right: Badges + Assigned Player + Role hint */}
-                <div className="flex items-center gap-1.5 min-w-0">
-                  {isSwappedSlot && (
-                    <span className="px-1 py-[2px] rounded bg-sky-400/25 text-sky-200 inline-flex items-center shrink-0">
-                      <ArrowLeftRight className="w-2.5 h-2.5" />
-                    </span>
-                  )}
-                  {isC && (
-                    <span className="px-1.5 py-[1px] rounded bg-amber-400 text-[#0B0E14] text-[8px] font-extrabold shrink-0">
-                      C 1.15×
-                    </span>
-                  )}
-                  {isVC && (
-                    <span className="px-1.5 py-[1px] rounded bg-emerald-400 text-[#0B0E14] text-[8px] font-extrabold shrink-0">
-                      VC 1.10×
-                    </span>
-                  )}
+                {/* Right: Non-overlapping Badges + Assigned Player + Role hint */}
+                <div className="flex items-center gap-1.5 min-w-0 flex-1 justify-end">
                   <div className="min-w-0 text-right">
-                    <div className="font-display text-[15px] font-extrabold uppercase tracking-wide text-white truncate leading-none">
-                      {card ? getShortName(card.name) : '—'}
+                    <div className="flex items-center justify-end gap-1 min-w-0">
+                      {isSwappedSlot && (
+                        <span className="px-1 py-[2px] rounded bg-sky-400/20 text-sky-200 inline-flex items-center shrink-0">
+                          <ArrowLeftRight className="w-2.5 h-2.5" />
+                        </span>
+                      )}
+                      {isC && (
+                        <span className="px-1.5 py-[1px] rounded bg-amber-400 text-[#0B0E14] text-[7.5px] font-extrabold uppercase shrink-0 leading-none tabular-nums">
+                          C 1.15×
+                        </span>
+                      )}
+                      {isVC && (
+                        <span className="px-1.5 py-[1px] rounded bg-emerald-400 text-[#0B0E14] text-[7.5px] font-extrabold uppercase shrink-0 leading-none tabular-nums">
+                          VC 1.10×
+                        </span>
+                      )}
+                      <span className="font-display text-[15px] font-extrabold uppercase tracking-wide text-white truncate leading-none">
+                        {card ? getShortName(card.name) : '—'}
+                      </span>
                     </div>
                     {roleHint && (
                       <div className="text-[8.5px] text-slate-400 truncate leading-none mt-0.5">
@@ -422,7 +426,7 @@ export default function TacticalPhaseScreen({
                       className="w-3.5 h-2.5 rounded-[1px] object-cover shrink-0 opacity-90"
                     />
                   ) : card ? (
-                    <span className="font-display text-[10px] font-bold text-amber-300/85 shrink-0">
+                    <span className="font-display text-[10px] font-bold text-amber-300/85 shrink-0 w-5 text-center">
                       {card.country}
                     </span>
                   ) : null}

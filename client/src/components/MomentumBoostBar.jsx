@@ -40,7 +40,7 @@ export default function MomentumBoostBar({
       exit={{ opacity: 0, y: 8, scale: 0.985 }}
       transition={SPRING_CONFIG}
       className={`rounded-xl bg-[#0D131D] border overflow-hidden relative ${
-        isCounter ? 'border-rose-400/45' : 'border-amber-400/40'
+        isCounter ? 'border-rose-400/50' : 'border-amber-400/45'
       }`}
     >
       {/* Slim Top Countdown Rail */}
@@ -53,45 +53,43 @@ export default function MomentumBoostBar({
         />
       </div>
 
-      {/* Header Band */}
-      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-white/[0.06]">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="p-3 space-y-2.5">
+        {/* Title Row */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            {isCounter ? (
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+            ) : (
+              <Zap className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
+            )}
+            <span className="font-display text-[19px] font-extrabold uppercase tracking-wide text-white leading-none truncate">
+              {isCounter ? 'Counter-Boost!' : 'Clutch Window!'}
+            </span>
+          </div>
           <span
-            className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
-              isCounter ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-400/15 text-amber-300'
+            className={`font-display text-[19px] font-extrabold tabular-nums leading-none shrink-0 ${
+              isCounter ? 'text-rose-300' : 'text-amber-300'
             }`}
           >
-            {isCounter ? (
-              <ShieldAlert className="w-3.5 h-3.5" />
-            ) : (
-              <Zap className="w-3.5 h-3.5 fill-amber-300" />
-            )}
+            {sec}s
           </span>
-          <div className="min-w-0">
-            <div className="font-display text-[17px] font-extrabold uppercase tracking-wide text-white leading-none">
-              {isCounter ? 'Counter-Boost' : 'Clutch Window'}
-            </div>
-            <div className="text-[9.5px] font-medium text-slate-400 mt-0.5 leading-none truncate tabular-nums">
-              {isEligible
-                ? `${bankAvailable} pts banked${deficit > 0 ? ` • behind by ${deficit}` : ''}`
-                : `${eligibleName} deciding...`}
-            </div>
-          </div>
         </div>
 
-        <span
-          className={`px-2 py-1 rounded-lg bg-[#090D14] border border-white/[0.08] font-display text-base font-extrabold tabular-nums leading-none shrink-0 ${
-            isCounter ? 'text-rose-300' : 'text-amber-300'
-          }`}
-        >
-          {sec}s
-        </span>
-      </div>
-
-      {/* Body Controls */}
-      <div className="p-3">
+        {/* Meta Row */}
         {isEligible ? (
-          <div className="space-y-2">
+          <>
+            <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
+              <span className="text-slate-300">
+                Bank: <strong className="text-amber-300">{bankAvailable} pts</strong>
+              </span>
+              {deficit > 0 && (
+                <span className="text-rose-400">
+                  Behind by {deficit} pts
+                </span>
+              )}
+            </div>
+
+            {/* +50 / +100 Tier Buttons */}
             <div className="grid grid-cols-2 gap-2">
               {[50, 100].map((tier) => {
                 const allowed = tier === 50 ? canUse50 : canUse100;
@@ -101,17 +99,17 @@ export default function MomentumBoostBar({
                     type="button"
                     disabled={!allowed}
                     onClick={() => onSpend?.(tier)}
-                    className={`min-h-[44px] rounded-xl font-display text-[22px] font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition active:scale-[0.98] ${
+                    className={`min-h-[52px] rounded-xl font-display text-[24px] font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition active:scale-[0.98] ${
                       allowed
                         ? isCounter
                           ? 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_6px_18px_rgba(244,63,94,0.28)]'
-                          : 'gold-metallic-btn'
-                        : 'bg-white/[0.04] border border-white/[0.06] text-slate-500 cursor-not-allowed'
+                          : 'bg-[#F5C542] hover:bg-[#F7CF5B] text-[#141006] shadow-[0_6px_20px_rgba(245,197,66,0.25)]'
+                        : 'bg-[#151C28] border border-white/[0.06] text-slate-500 cursor-not-allowed'
                     }`}
                   >
                     <span className="leading-none">{isWorstXI ? `-${tier}` : `+${tier}`}</span>
                     {!allowed && (
-                      <span className="font-sans text-[8.5px] font-semibold tracking-normal text-slate-500 mt-0.5 leading-none">
+                      <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-slate-500 mt-1 leading-none">
                         Need {tier} pts
                       </span>
                     )}
@@ -120,14 +118,15 @@ export default function MomentumBoostBar({
               })}
             </div>
 
+            {/* Hold Bank */}
             <button
               type="button"
               onClick={onSkip}
-              className="w-full min-h-[36px] rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-300 hover:text-white transition active:scale-[0.98]"
+              className="w-full min-h-[38px] rounded-xl bg-[#1A2230] hover:bg-[#222C3D] border border-white/[0.07] text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-200 hover:text-white transition active:scale-[0.98]"
             >
               Hold Bank
             </button>
-          </div>
+          </>
         ) : (
           <div className="rounded-lg bg-white/[0.03] border border-white/[0.05] px-3 py-2 text-[11px] text-slate-300 text-center leading-snug">
             <strong className="text-white">{eligibleName}</strong> is choosing between{' '}

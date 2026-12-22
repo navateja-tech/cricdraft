@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Zap,
   Trophy,
   RotateCcw,
   Share2,
@@ -21,16 +20,9 @@ import EmojiReactions from './EmojiReactions';
 import AnimatedScore from './AnimatedScore';
 import PlayerAvatar from './PlayerAvatar';
 import AudioControls from './AudioControls';
-import { COUNTRY_META, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
-
-const BAR_COLORS = [
-  'from-amber-400 to-amber-500',
-  'from-emerald-400 to-teal-500',
-  'from-sky-400 to-cyan-400',
-  'from-rose-400 to-orange-400',
-  'from-lime-400 to-emerald-400',
-  'from-yellow-300 to-amber-400'
-];
+import ShowdownScorebug from './ShowdownScorebug';
+import ScorecardTable from './ScorecardTable';
+import { COUNTRY_META, getRoleHint, SPRING_CONFIG } from '../utils/constants';
 
 function BreakdownLine({ bd, boost, isWorstXI }) {
   if (!bd) return null;
@@ -104,8 +96,6 @@ export default function RevealScreen({
   const wins = revealState?.wins || players.map(() => 0);
   const totals = revealState?.totals || players.map(() => 0);
   const banks = revealState?.momentumBanks || players.map(() => 0);
-  const winProbP0 = revealState?.winProbabilityP0 ?? 50;
-  const winProbabilities = revealState?.winProbabilities || [];
   const standings =
     revealState?.standings ||
     players.map((p, idx) => ({
@@ -258,150 +248,17 @@ export default function RevealScreen({
         </div>
       </div>
 
-      {/* ── Broadcast Scorebug (hidden on Final Verdict to avoid duplicating standings) ── */}
+      {/* ── Upper Scorecard Header (Bank Points + Total Team Pts beneath; hidden on Final Verdict) ── */}
       {!isFinished && (
-      <div className="rounded-2xl bg-[#111722] border border-white/[0.08] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.45)] relative z-10">
-        {isMulti ? (
-          <div className="p-2.5 space-y-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {standings.map((s, rank) => {
-                const isMe = s.playerIndex === myIndex;
-                return (
-                  <div
-                    key={s.playerIndex}
-                    className={`shrink-0 rounded-xl px-2.5 py-1.5 flex items-center gap-2 transition ${
-                      isMe
-                        ? 'bg-amber-500/[0.14] border border-amber-400/45'
-                        : 'bg-white/[0.03] border border-white/[0.05]'
-                    } ${s.resigned ? 'opacity-45' : ''}`}
-                  >
-                    <span className="font-display text-xs font-bold text-slate-400 tabular-nums">
-                      #{rank + 1}
-                    </span>
-                    <span
-                      className={`font-display text-sm font-extrabold uppercase leading-none ${
-                        isMe ? 'text-amber-200' : 'text-white'
-                      }`}
-                    >
-                      {s.name}
-                    </span>
-                    {isMe && (
-                      <span className="px-1 py-[1px] rounded bg-amber-400 text-[#0B0E14] text-[7px] font-extrabold uppercase leading-none">
-                        YOU
-                      </span>
-                    )}
-                    <span className="font-display text-base font-extrabold text-white leading-none tabular-nums">
-                      {s.wins}
-                    </span>
-                    <span className="text-[9px] font-semibold text-amber-300/90 inline-flex items-center gap-0.5 tabular-nums">
-                      <Zap className="w-2.5 h-2.5 fill-amber-300" />
-                      {s.momentumBank}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="w-full h-[3px] rounded-full bg-white/[0.06] overflow-hidden flex">
-              {players.map((p, idx) => (
-                <motion.div
-                  key={p.id}
-                  animate={{ width: `${winProbabilities[idx] || 0}%` }}
-                  transition={SPRING_CONFIG}
-                  className={`h-full bg-gradient-to-r ${BAR_COLORS[idx % BAR_COLORS.length]}`}
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className="px-3.5 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              {/* Side 0 */}
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span
-                    className={`font-display text-[19px] font-extrabold uppercase truncate leading-none ${
-                      myIndex === 0 ? 'text-amber-200' : 'text-white'
-                    }`}
-                  >
-                    {players[0]?.name}
-                  </span>
-                  {myIndex === 0 && (
-                    <span className="px-1 py-[2px] rounded bg-amber-400 text-[#0B0E14] text-[7px] font-extrabold uppercase shrink-0 leading-none">
-                      YOU
-                    </span>
-                  )}
-                </div>
-                <div className="mt-1 flex items-center gap-1.5 text-[10px] font-medium text-slate-400 tabular-nums">
-                  <span className="inline-flex items-center gap-0.5 text-amber-300 font-semibold">
-                    <Zap className="w-2.5 h-2.5 fill-amber-300" />
-                    {banks[0]}
-                  </span>
-                  <span className="text-slate-600">•</span>
-                  <span>{totals[0].toLocaleString()} pts</span>
-                </div>
-              </div>
-
-              {/* Unified Center Score */}
-              <div className="flex flex-col items-center">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#0A0E16] border border-white/[0.08] tabular-nums">
-                  <span className="font-display text-[28px] font-extrabold text-amber-300 leading-none">
-                    {wins[0]}
-                  </span>
-                  <span className="text-xs font-bold text-slate-600">–</span>
-                  <span className="font-display text-[28px] font-extrabold text-emerald-300 leading-none">
-                    {wins[1]}
-                  </span>
-                </div>
-              </div>
-
-              {/* Side 1 */}
-              <div className="min-w-0 text-right">
-                <div className="flex items-center justify-end gap-1.5 min-w-0">
-                  {myIndex === 1 && (
-                    <span className="px-1 py-[2px] rounded bg-amber-400 text-[#0B0E14] text-[7px] font-extrabold uppercase shrink-0 leading-none">
-                      YOU
-                    </span>
-                  )}
-                  <span
-                    className={`font-display text-[19px] font-extrabold uppercase truncate leading-none ${
-                      myIndex === 1 ? 'text-amber-200' : 'text-white'
-                    }`}
-                  >
-                    {players[1]?.name}
-                  </span>
-                </div>
-                <div className="mt-1 flex items-center justify-end gap-1.5 text-[10px] font-medium text-slate-400 tabular-nums">
-                  <span>{totals[1].toLocaleString()} pts</span>
-                  <span className="text-slate-600">•</span>
-                  <span className="inline-flex items-center gap-0.5 text-emerald-300 font-semibold">
-                    <Zap className="w-2.5 h-2.5 fill-emerald-300" />
-                    {banks[1]}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Welded Bottom Win-Probability Meter */}
-            <div className="w-full h-[3px] bg-white/[0.05] flex">
-              <motion.div
-                animate={{ width: `${winProbP0}%` }}
-                transition={SPRING_CONFIG}
-                className="h-full bg-amber-400"
-              />
-              <motion.div
-                animate={{ width: `${100 - winProbP0}%` }}
-                transition={SPRING_CONFIG}
-                className="h-full bg-emerald-400"
-              />
-            </div>
-            <div className="px-3.5 py-1 bg-[#0C111B] flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-500 tabular-nums">
-              <span className="text-amber-300/80">{winProbP0}%</span>
-              <span>Win Probability</span>
-              <span className="text-emerald-300/80">{100 - winProbP0}%</span>
-            </div>
-          </>
-        )}
-      </div>
+        <ShowdownScorebug
+          players={players}
+          wins={wins}
+          totals={totals}
+          banks={banks}
+          standings={standings}
+          myIndex={myIndex}
+          isMulti={isMulti}
+        />
       )}
 
       {/* ── Main Stage: Final Verdict OR Active Duel ── */}
@@ -867,138 +724,15 @@ export default function RevealScreen({
         </div>
       )}
 
-      {/* ── Professional Broadcast Scorecard Table ── */}
-      {slotResults.length > 0 && (
-        <div className="rounded-2xl bg-[#111722] border border-white/[0.08] overflow-hidden relative z-10">
-          {/* Header Row */}
-          {!isMulti ? (
-            <div className="px-3.5 py-2 bg-[#0C121C] border-b border-white/[0.06] grid grid-cols-[1fr_auto_1fr] items-center text-[9.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
-              <span className={`truncate ${myIndex === 0 ? 'text-amber-300' : ''}`}>
-                {players[0]?.name}
-              </span>
-              <span className="text-slate-500 px-2">Scorecard {slotResults.length}/11</span>
-              <span className={`truncate text-right ${myIndex === 1 ? 'text-amber-300' : ''}`}>
-                {players[1]?.name}
-              </span>
-            </div>
-          ) : (
-            <div className="px-3.5 py-2 bg-[#0C121C] border-b border-white/[0.06] flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
-              <span>Match Scorecard</span>
-              <span className="text-slate-500 tabular-nums">{slotResults.length}/11</span>
-            </div>
-          )}
-
-          {/* Rows */}
-          <div className={`${isFinished ? '' : 'max-h-[216px] overflow-y-auto'} divide-y divide-white/[0.045]`}>
-            {slotResults.map((r, i) => {
-              const isLatest = i === slotResults.length - 1;
-              if (isMulti) {
-                const winnerName = r.winnerIndex !== -1 ? players[r.winnerIndex]?.name : 'Tie';
-                const winnerScore = r.winnerIndex !== -1 ? r.finalScore[r.winnerIndex] : null;
-                const wonByMe = r.winnerIndex === myIndex;
-                return (
-                  <div
-                    key={r.slotIndex}
-                    className={`px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] ${
-                      isLatest ? 'bg-white/[0.03]' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-500 w-[78px] truncate shrink-0">
-                        {r.slotName}
-                      </span>
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${wonByMe ? 'bg-amber-400' : 'bg-emerald-400/70'}`} />
-                      <span className={`font-semibold truncate ${wonByMe ? 'text-amber-200' : 'text-slate-100'}`}>
-                        {winnerName}
-                      </span>
-                    </div>
-                    <span className="font-display text-base font-extrabold text-emerald-300 tabular-nums shrink-0">
-                      {winnerScore ?? '—'}
-                    </span>
-                  </div>
-                );
-              }
-
-              const leftWon = r.winnerIndex === 0;
-              const rightWon = r.winnerIndex === 1;
-              return (
-                <div
-                  key={r.slotIndex}
-                  className={`px-3 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 ${
-                    isLatest ? 'bg-white/[0.03]' : ''
-                  }`}
-                >
-                  {/* Left Side */}
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span
-                      className={`font-display text-[16px] font-extrabold tabular-nums w-[32px] shrink-0 leading-none ${
-                        leftWon ? 'text-emerald-300' : 'text-slate-500'
-                      }`}
-                    >
-                      {r.finalScore[0]}
-                    </span>
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        leftWon ? 'bg-emerald-400' : 'bg-transparent'
-                      }`}
-                    />
-                    <span
-                      className={`text-[11px] truncate leading-none ${
-                        leftWon ? 'text-white font-semibold' : 'text-slate-400 font-medium'
-                      }`}
-                    >
-                      {getShortName(r.cards[0]?.name)}
-                    </span>
-                  </div>
-
-                  {/* Center Position */}
-                  <div className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-500 text-center min-w-[68px] whitespace-nowrap">
-                    {r.slotName}
-                  </div>
-
-                  {/* Right Side */}
-                  <div className="flex items-center justify-end gap-1.5 min-w-0">
-                    <span
-                      className={`text-[11px] truncate leading-none text-right ${
-                        rightWon ? 'text-white font-semibold' : 'text-slate-400 font-medium'
-                      }`}
-                    >
-                      {getShortName(r.cards[1]?.name)}
-                    </span>
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        rightWon ? 'bg-emerald-400' : 'bg-transparent'
-                      }`}
-                    />
-                    <span
-                      className={`font-display text-[16px] font-extrabold tabular-nums w-[32px] text-right shrink-0 leading-none ${
-                        rightWon ? 'text-emerald-300' : 'text-slate-500'
-                      }`}
-                    >
-                      {r.finalScore[1]}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 1v1 Totals Footer Row */}
-          {!isMulti && (
-            <div className="px-3.5 py-2 bg-[#0C121C] border-t border-white/[0.06] grid grid-cols-[1fr_auto_1fr] items-center tabular-nums">
-              <span className="font-display text-lg font-extrabold text-amber-300 leading-none">
-                {totals[0].toLocaleString()}
-              </span>
-              <span className="text-[8.5px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                Total Pts
-              </span>
-              <span className="font-display text-lg font-extrabold text-emerald-300 text-right leading-none">
-                {totals[1].toLocaleString()}
-              </span>
-            </div>
-          )}
-        </div>
-      )}
+      {/* ── Shared Broadcast Scorecard Table ── */}
+      <ScorecardTable
+        players={players}
+        slotResults={slotResults}
+        totals={totals}
+        myIndex={myIndex}
+        isMulti={isMulti}
+        expanded={isFinished}
+      />
 
       {/* Docked Emoji Bar */}
       <div className="mt-auto relative z-10">
