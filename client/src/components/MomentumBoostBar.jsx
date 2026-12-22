@@ -20,7 +20,8 @@ export default function MomentumBoostBar({
   const canUse100 = maxSpend >= 100;
   const [remainingMs, setRemainingMs] = useState(6000);
 
-  const totalWindowMs = phase === 'COUNTER' ? 5000 : 6000;
+  const isCounter = phase === 'COUNTER';
+  const totalWindowMs = isCounter ? 5000 : 6000;
 
   useEffect(() => {
     const update = () => setRemainingMs(Math.max(0, timerEndsAt - Date.now()));
@@ -34,97 +35,109 @@ export default function MomentumBoostBar({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.96 }}
+      initial={{ opacity: 0, y: 12, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 12, scale: 0.96 }}
+      exit={{ opacity: 0, y: 8, scale: 0.985 }}
       transition={SPRING_CONFIG}
-      className={`rounded-2xl p-3.5 relative overflow-hidden backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65)] ${
-        phase === 'COUNTER'
-          ? 'bg-[#2A0E16]/95 ring-1 ring-rose-400/75 shadow-[0_0_30px_rgba(244,63,94,0.28)]'
-          : 'bg-[#211A0C]/95 ring-1 ring-amber-400/80 shadow-[0_0_30px_rgba(245,158,11,0.28)]'
+      className={`rounded-xl bg-[#0D131D] border overflow-hidden relative ${
+        isCounter ? 'border-rose-400/45' : 'border-amber-400/40'
       }`}
     >
-      {/* Window Countdown Bar */}
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-white/10">
+      {/* Slim Top Countdown Rail */}
+      <div className="w-full h-[3px] bg-white/[0.06]">
         <div
           className={`h-full transition-[width] duration-75 ease-linear ${
-            phase === 'COUNTER' ? 'bg-rose-400' : 'bg-amber-400'
+            isCounter ? 'bg-rose-400' : 'bg-amber-400'
           }`}
           style={{ width: `${pct}%` }}
         />
       </div>
 
-      <div className="flex items-center justify-between gap-2 mb-2.5">
-        <div className="flex items-center gap-1.5">
-          {phase === 'COUNTER' ? (
-            <ShieldAlert className="w-4 h-4 text-rose-300" />
-          ) : (
-            <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
-          )}
-          <span className="font-display text-xl font-extrabold uppercase tracking-wide text-white leading-none">
-            {phase === 'COUNTER' ? 'Counter-Boost!' : 'Clutch Window!'}
+      {/* Header Band */}
+      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-white/[0.06]">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+              isCounter ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-400/15 text-amber-300'
+            }`}
+          >
+            {isCounter ? (
+              <ShieldAlert className="w-3.5 h-3.5" />
+            ) : (
+              <Zap className="w-3.5 h-3.5 fill-amber-300" />
+            )}
           </span>
+          <div className="min-w-0">
+            <div className="font-display text-[17px] font-extrabold uppercase tracking-wide text-white leading-none">
+              {isCounter ? 'Counter-Boost' : 'Clutch Window'}
+            </div>
+            <div className="text-[9.5px] font-medium text-slate-400 mt-0.5 leading-none truncate tabular-nums">
+              {isEligible
+                ? `${bankAvailable} pts banked${deficit > 0 ? ` • behind by ${deficit}` : ''}`
+                : `${eligibleName} deciding...`}
+            </div>
+          </div>
         </div>
-        <span className="font-display text-xl font-extrabold tabular-nums text-amber-300 leading-none">
+
+        <span
+          className={`px-2 py-1 rounded-lg bg-[#090D14] border border-white/[0.08] font-display text-base font-extrabold tabular-nums leading-none shrink-0 ${
+            isCounter ? 'text-rose-300' : 'text-amber-300'
+          }`}
+        >
           {sec}s
         </span>
       </div>
 
-      {isEligible ? (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] text-slate-200">
-            <span>
-              Bank: <strong className="text-amber-300">{bankAvailable} pts</strong>
-            </span>
-            {deficit > 0 && (
-              <span className="font-bold text-rose-300">
-                Behind by {deficit} pts
-              </span>
-            )}
-          </div>
+      {/* Body Controls */}
+      <div className="p-3">
+        {isEligible ? (
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2">
+              {[50, 100].map((tier) => {
+                const allowed = tier === 50 ? canUse50 : canUse100;
+                return (
+                  <button
+                    key={tier}
+                    type="button"
+                    disabled={!allowed}
+                    onClick={() => onSpend?.(tier)}
+                    className={`min-h-[44px] rounded-xl font-display text-[22px] font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition active:scale-[0.98] ${
+                      allowed
+                        ? isCounter
+                          ? 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_6px_18px_rgba(244,63,94,0.28)]'
+                          : 'gold-metallic-btn'
+                        : 'bg-white/[0.04] border border-white/[0.06] text-slate-500 cursor-not-allowed'
+                    }`}
+                  >
+                    <span className="leading-none">{isWorstXI ? `-${tier}` : `+${tier}`}</span>
+                    {!allowed && (
+                      <span className="font-sans text-[8.5px] font-semibold tracking-normal text-slate-500 mt-0.5 leading-none">
+                        Need {tier} pts
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {[50, 100].map((tier) => {
-              const allowed = tier === 50 ? canUse50 : canUse100;
-              return (
-                <button
-                  key={tier}
-                  type="button"
-                  disabled={!allowed}
-                  onClick={() => onSpend?.(tier)}
-                  className={`min-h-[48px] rounded-xl font-display text-2xl font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition ${
-                    allowed
-                      ? phase === 'COUNTER'
-                        ? 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_6px_18px_rgba(244,63,94,0.35)] active:scale-[0.97]'
-                        : 'gold-metallic-btn'
-                      : 'bg-white/[0.04] text-slate-500 cursor-not-allowed'
-                  }`}
-                >
-                  <span className="leading-none">{isWorstXI ? `-${tier}` : `+${tier}`}</span>
-                  {!allowed && (
-                    <span className="font-sans text-[9px] font-semibold tracking-normal text-slate-500 mt-0.5">
-                      Need {tier} pts
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={onSkip}
+              className="w-full min-h-[36px] rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-300 hover:text-white transition active:scale-[0.98]"
+            >
+              Hold Bank
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onSkip}
-            className="w-full min-h-[38px] rounded-xl bg-white/[0.06] hover:bg-white/[0.11] text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-white transition active:scale-[0.98]"
-          >
-            Hold Bank
-          </button>
-        </div>
-      ) : (
-        <div className="text-xs text-slate-200 font-medium text-center py-1">
-          <strong className="text-white">{eligibleName}</strong> is deciding between{' '}
-          {isWorstXI ? '-50 / -100' : '+50 / +100'} Momentum ({bankAvailable} pts banked)...
-        </div>
-      )}
+        ) : (
+          <div className="rounded-lg bg-white/[0.03] border border-white/[0.05] px-3 py-2 text-[11px] text-slate-300 text-center leading-snug">
+            <strong className="text-white">{eligibleName}</strong> is choosing between{' '}
+            <span className="text-amber-300 font-semibold">
+              {isWorstXI ? '-50 / -100' : '+50 / +100'}
+            </span>{' '}
+            Momentum ({bankAvailable} pts available)
+          </div>
+        )}
+      </div>
     </motion.div>
   );
 }

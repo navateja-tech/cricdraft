@@ -198,6 +198,10 @@ export function getShortName(name = '') {
   if (parts.length === 0) return name || '—';
   if (parts.length === 1) return parts[0];
   if (parts.length === 2 && parts[0].length <= 2) return cleaned;
+  if (parts.length >= 3 && /^(du|de|van|al|ul)$/i.test(parts[parts.length - 2])) {
+    const surname = `${parts[parts.length - 2]} ${parts[parts.length - 1]}`;
+    return parts[0].length <= 2 ? `${parts[0]} ${surname}` : `${parts[0][0]}. ${surname}`;
+  }
   return `${parts[0][0]}. ${parts[parts.length - 1]}`;
 }
 

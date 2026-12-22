@@ -211,7 +211,7 @@ export default function RevealScreen({
     : [];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col px-3.5 py-3 pb-4 gap-3 relative">
+    <div className="min-h-[100dvh] flex flex-col px-3.5 py-3 pb-6 gap-3 relative">
       {/* Subtle stadium spotlight wash */}
       <div className="absolute inset-x-0 top-0 h-40 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.09),transparent_68%)]" />
 
@@ -258,7 +258,8 @@ export default function RevealScreen({
         </div>
       </div>
 
-      {/* ── Broadcast Scorebug ── */}
+      {/* ── Broadcast Scorebug (hidden on Final Verdict to avoid duplicating standings) ── */}
+      {!isFinished && (
       <div className="rounded-2xl bg-[#111722] border border-white/[0.08] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.45)] relative z-10">
         {isMulti ? (
           <div className="p-2.5 space-y-2">
@@ -401,6 +402,7 @@ export default function RevealScreen({
           </>
         )}
       </div>
+      )}
 
       {/* ── Main Stage: Final Verdict OR Active Duel ── */}
       {isFinished ? (
@@ -887,7 +889,7 @@ export default function RevealScreen({
           )}
 
           {/* Rows */}
-          <div className="max-h-[216px] overflow-y-auto divide-y divide-white/[0.045]">
+          <div className={`${isFinished ? '' : 'max-h-[216px] overflow-y-auto'} divide-y divide-white/[0.045]`}>
             {slotResults.map((r, i) => {
               const isLatest = i === slotResults.length - 1;
               if (isMulti) {
@@ -922,14 +924,14 @@ export default function RevealScreen({
               return (
                 <div
                   key={r.slotIndex}
-                  className={`px-3.5 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 ${
+                  className={`px-3 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 ${
                     isLatest ? 'bg-white/[0.03]' : ''
                   }`}
                 >
                   {/* Left Side */}
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <span
-                      className={`font-display text-[17px] font-extrabold tabular-nums w-[36px] shrink-0 leading-none ${
+                      className={`font-display text-[16px] font-extrabold tabular-nums w-[32px] shrink-0 leading-none ${
                         leftWon ? 'text-emerald-300' : 'text-slate-500'
                       }`}
                     >
@@ -941,7 +943,7 @@ export default function RevealScreen({
                       }`}
                     />
                     <span
-                      className={`text-[11.5px] truncate leading-none ${
+                      className={`text-[11px] truncate leading-none ${
                         leftWon ? 'text-white font-semibold' : 'text-slate-400 font-medium'
                       }`}
                     >
@@ -950,14 +952,14 @@ export default function RevealScreen({
                   </div>
 
                   {/* Center Position */}
-                  <div className="text-[8.5px] font-bold uppercase tracking-[0.12em] text-slate-500 text-center min-w-[78px] whitespace-nowrap">
+                  <div className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-500 text-center min-w-[68px] whitespace-nowrap">
                     {r.slotName}
                   </div>
 
                   {/* Right Side */}
-                  <div className="flex items-center justify-end gap-2 min-w-0">
+                  <div className="flex items-center justify-end gap-1.5 min-w-0">
                     <span
-                      className={`text-[11.5px] truncate leading-none text-right ${
+                      className={`text-[11px] truncate leading-none text-right ${
                         rightWon ? 'text-white font-semibold' : 'text-slate-400 font-medium'
                       }`}
                     >
@@ -969,7 +971,7 @@ export default function RevealScreen({
                       }`}
                     />
                     <span
-                      className={`font-display text-[17px] font-extrabold tabular-nums w-[36px] text-right shrink-0 leading-none ${
+                      className={`font-display text-[16px] font-extrabold tabular-nums w-[32px] text-right shrink-0 leading-none ${
                         rightWon ? 'text-emerald-300' : 'text-slate-500'
                       }`}
                     >
