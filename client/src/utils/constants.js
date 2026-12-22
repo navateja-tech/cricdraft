@@ -190,9 +190,14 @@ export function getInitials(name = '') {
 }
 
 export function getShortName(name = '') {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length <= 1) return name;
-  if (parts.length === 2 && parts[0].length <= 2) return name;
+  const cleaned = String(name || '')
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned.split(' ').filter(Boolean);
+  if (parts.length === 0) return name || '—';
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2 && parts[0].length <= 2) return cleaned;
   return `${parts[0][0]}. ${parts[parts.length - 1]}`;
 }
 
