@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, AlertTriangle, Info } from 'lucide-react';
 import { useSocket } from './hooks/useSocket';
 import { useSound } from './hooks/useSound';
 import LobbyScreen from './components/LobbyScreen';
@@ -7,6 +8,14 @@ import DraftCardScreen from './components/DraftCardScreen';
 import TacticalPhaseScreen from './components/TacticalPhaseScreen';
 import RevealScreen from './components/RevealScreen';
 import ResignModal from './components/ResignModal';
+import TeamsSheet from './components/TeamsSheet';
+
+const PAGE_TRANSITION = {
+  initial: { opacity: 0, y: 14, scale: 0.985 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: -10, scale: 0.99 },
+  transition: { type: 'spring', stiffness: 320, damping: 28, mass: 0.85 }
+};
 
 export default function App() {
   const socket = useSocket();
@@ -14,6 +23,7 @@ export default function App() {
   const { roomState, revealState, toast } = socket;
   const [resignOpen, setResignOpen] = useState(false);
   const [resigning, setResigning] = useState(false);
+  const [teamsOpen, setTeamsOpen] = useState(false);
 
   const status = roomState?.status || 'LOBBY';
 
@@ -33,13 +43,7 @@ export default function App() {
       <div className="app-shell">
         <AnimatePresence mode="wait">
           {!roomState || status === 'LOBBY' ? (
-            <motion.div
-              key="lobby"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div key="lobby" {...PAGE_TRANSITION}>
               <LobbyScreen
                 connected={socket.connected}
                 socketId={socket.socketId}
@@ -59,13 +63,7 @@ export default function App() {
               />
             </motion.div>
           ) : status === 'DRAFTING' ? (
-            <motion.div
-              key="draft"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div key="draft" {...PAGE_TRANSITION}>
               <DraftCardScreen
                 roomState={roomState}
                 socketId={socket.socketId}
@@ -79,6 +77,10 @@ export default function App() {
                   sound.playTap();
                   setResignOpen(true);
                 }}
+                onOpenTeams={() => {
+                  sound.playTap();
+                  setTeamsOpen(true);
+                }}
                 onLeaveRoom={socket.leaveLocalRoom}
                 showToast={socket.showToast}
                 muted={sound.muted}
@@ -87,20 +89,19 @@ export default function App() {
               />
             </motion.div>
           ) : status === 'TACTICAL' ? (
-            <motion.div
-              key="tactical"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div key="tactical" {...PAGE_TRANSITION}>
               <TacticalPhaseScreen
                 roomState={roomState}
                 socketId={socket.socketId}
+                onStageTactical={socket.stageTactical}
                 onSubmitTactical={socket.submitTactical}
                 onRequestResign={() => {
                   sound.playTap();
                   setResignOpen(true);
+                }}
+                onOpenTeams={() => {
+                  sound.playTap();
+                  setTeamsOpen(true);
                 }}
                 onLeaveRoom={socket.leaveLocalRoom}
                 showToast={socket.showToast}
@@ -108,13 +109,7 @@ export default function App() {
               />
             </motion.div>
           ) : (
-            <motion.div
-              key="reveal"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div key="reveal" {...PAGE_TRANSITION}>
               <RevealScreen
                 roomState={roomState}
                 revealState={revealState}
@@ -127,6 +122,10 @@ export default function App() {
                   sound.playTap();
                   setResignOpen(true);
                 }}
+                onOpenTeams={() => {
+                  sound.playTap();
+                  setTeamsOpen(true);
+                }}
                 onLeaveRoom={socket.leaveLocalRoom}
                 showToast={socket.showToast}
                 muted={sound.muted}
@@ -137,6 +136,17 @@ export default function App() {
           )}
         </AnimatePresence>
 
+        {/* Global Live Squads Watcher Sheet (Draft, Tactical, Showdown, Results) */}
+        <TeamsSheet
+          open={teamsOpen && Boolean(roomState) && status !== 'LOBBY'}
+          onClose={() => setTeamsOpen(false)}
+          players={roomState?.players || []}
+          mySocketId={socket.socketId}
+          activePlayerIndex={roomState?.activePlayerIndex ?? -1}
+          status={status}
+          enableVeto={roomState?.settings?.enableVeto !== false}
+        />
+
         {/* Global Resign Confirmation Modal */}
         <ResignModal
           open={resignOpen}
@@ -146,26 +156,34 @@ export default function App() {
           onConfirm={handleConfirmResign}
         />
 
-        {/* Global Floating Toast */}
+        {/* Sleek Broadcast Toast Pill (non-blocking, sits safely below top timer) */}
         <AnimatePresence>
           {toast && (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: -18, scale: 0.94 }}
+              initial={{ opacity: 0, y: -22, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -14, scale: 0.94 }}
-              className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] max-w-[380px] w-[calc(100%-32px)] pointer-events-none"
+              exit={{ opacity: 0, y: -16, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+              className="fixed top-14 left-1/2 -translate-x-1/2 z-[100] max-w-[390px] w-[calc(100%-32px)] pointer-events-none flex justify-center"
             >
               <div
-                className={`px-4 py-2.5 rounded-2xl text-center text-xs font-bold shadow-glassCard backdrop-blur-xl border ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.55)] ring-1 ${
                   toast.tone === 'rose'
-                    ? 'bg-rose-950/90 border-rose-400/60 text-rose-200'
+                    ? 'bg-[#2A0E15]/95 ring-rose-400/55 text-rose-100'
                     : toast.tone === 'emerald'
-                    ? 'bg-emerald-950/90 border-emerald-400/60 text-emerald-200'
-                    : 'bg-[#171C26]/95 border-amber-400/60 text-amber-200'
+                    ? 'bg-[#0C261D]/95 ring-emerald-400/55 text-emerald-100'
+                    : 'bg-[#171C26]/95 ring-amber-400/55 text-amber-100'
                 }`}
               >
-                {toast.message}
+                {toast.tone === 'rose' ? (
+                  <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                ) : toast.tone === 'emerald' ? (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                ) : (
+                  <Info className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                )}
+                <span className="truncate">{toast.message}</span>
               </div>
             </motion.div>
           )}

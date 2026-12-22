@@ -9,9 +9,19 @@ import {
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 6;
+export const MIN_TURN_SEC = 10;
+export const MAX_TURN_SEC = 60;
+export const DEFAULT_TURN_SEC = 25;
 
-const TURN_DURATION_MS = 25000;
-const TACTICAL_DURATION_MS = 15000;
+const TACTICAL_DURATION_MS = 25000;
+
+function getTurnDurationMs(room) {
+  const sec = Number(room?.settings?.turnDurationSec);
+  const clamped = Number.isFinite(sec)
+    ? Math.max(MIN_TURN_SEC, Math.min(MAX_TURN_SEC, Math.round(sec)))
+    : DEFAULT_TURN_SEC;
+  return clamped * 1000;
+}
 const PASS_TIME_BONUS_MS = 5000;
 const CLUTCH_DURATION_MS = 6000;
 const COUNTER_DURATION_MS = 5000;
@@ -102,15 +112,21 @@ function sanitizeSettings(raw = {}) {
   const triplePasses = Number.isInteger(Number(raw.triplePasses))
     ? Math.max(0, Math.min(3, Number(raw.triplePasses)))
     : 1;
+  const rawTurnSec = Number(raw.turnDurationSec);
+  const turnDurationSec = Number.isFinite(rawTurnSec)
+    ? Math.max(MIN_TURN_SEC, Math.min(MAX_TURN_SEC, Math.round(rawTurnSec)))
+    : DEFAULT_TURN_SEC;
 
   return {
     format: validFormats.includes(raw.format) ? raw.format : 'T20',
     pitchCondition: validPitches.includes(raw.pitchCondition) ? raw.pitchCondition : 'Batting Highway',
     gameMode: validModes.includes(raw.gameMode) ? raw.gameMode : 'Classic H2H',
+    turnDurationSec,
     singlePasses,
     triplePasses,
     enableVeto: raw.enableVeto !== undefined ? Boolean(raw.enableVeto) : true,
-    enableMysteryRound: raw.enableMysteryRound !== undefined ? Boolean(raw.enableMysteryRound) : true
+    enableMysteryRound: raw.enableMysteryRound !== undefined ? Boolean(raw.enableMysteryRound) : true,
+    enableSwap: raw.enableSwap !== undefined ? Boolean(raw.enableSwap) : true
   };
 }
 
@@ -126,6 +142,7 @@ function createPlayerState(socketId, name, sessionToken, settings) {
     momentumBank: 0,
     tacticalDone: false,
     swapUsed: false,
+    preSwapRoster: null,
     captainIndex: null,
     viceCaptainIndex: null,
     resigned: false,
@@ -379,6 +396,7 @@ export function startGame(io, room, socketId) {
     p.momentumBank = 0;
     p.tacticalDone = false;
     p.swapUsed = false;
+    p.preSwapRoster = null;
     p.captainIndex = null;
     p.viceCaptainIndex = null;
     p.resigned = false;
@@ -389,11 +407,12 @@ export function startGame(io, room, socketId) {
 }
 
 function beginDraftTurn(io, room) {
+  const turnMs = getTurnDurationMs(room);
   dealThreeCards(room);
-  room.timerEndsAt = Date.now() + TURN_DURATION_MS;
+  room.timerEndsAt = Date.now() + turnMs;
   emitRoomState(io, room);
 
-  scheduleRoomTimer(room.roomCode, TURN_DURATION_MS + 150, () => {
+  scheduleRoomTimer(room.roomCode, turnMs + 150, () => {
     handleTurnTimeout(io, room);
   });
 }
@@ -488,7 +507,7 @@ export function pickCardSlot(io, room, socketId, cardId, slotIndex, isAuto = fal
     return { error: 'Slot is already filled.' };
   }
   if (room.vetoedCardIds.includes(cardId)) {
-    return { error: 'That card has been vetoed!' };
+    return { error: 'That card is on HOLD!' };
   }
 
   const offeredEntry = room.currentOfferedCards.find((c) => c.id === cardId);
@@ -543,7 +562,7 @@ export function singlePass(io, room, socketId, cardId) {
   if (!active || active.id !== socketId) return { error: 'Not your turn.' };
   if (active.resigned) return { error: 'You have resigned.' };
   if (active.singlePassesLeft <= 0) return { error: 'No Single Passes remaining.' };
-  if (room.vetoedCardIds.includes(cardId)) return { error: 'Cannot swap a vetoed card.' };
+  if (room.vetoedCardIds.includes(cardId)) return { error: 'Cannot swap a held card.' };
 
   const idx = room.currentOfferedCards.findIndex((c) => c.id === cardId);
   if (idx === -1) return { error: 'Card not found.' };
@@ -582,8 +601,9 @@ export function singlePass(io, room, socketId, cardId) {
   room.currentOfferedCards[idx] = newCard;
   active.singlePassesLeft -= 1;
 
+  const turnMs = getTurnDurationMs(room);
   const remaining = Math.max(0, room.timerEndsAt - Date.now());
-  const nextRemaining = Math.min(TURN_DURATION_MS, remaining + PASS_TIME_BONUS_MS);
+  const nextRemaining = Math.min(turnMs, remaining + PASS_TIME_BONUS_MS);
   room.timerEndsAt = Date.now() + nextRemaining;
   scheduleRoomTimer(room.roomCode, nextRemaining + 150, () => handleTurnTimeout(io, room));
 
@@ -596,8 +616,8 @@ export function triplePass(io, room, socketId) {
   const active = room.players[room.activePlayerIndex];
   if (!active || active.id !== socketId) return { error: 'Not your turn.' };
   if (active.resigned) return { error: 'You have resigned.' };
-  if (active.triplePassesLeft <= 0) return { error: 'No Triple Passes remaining.' };
-  if (room.deck.length < 3) return { error: 'Not enough players left in deck for Triple Pass.' };
+  if (active.triplePassesLeft <= 0) return { error: 'No Reroll Passes remaining.' };
+  if (room.deck.length < 3) return { error: 'Not enough players left in deck for Reroll Pass.' };
 
   const oldCards = [...room.currentOfferedCards];
   const oldReals = oldCards
@@ -611,7 +631,7 @@ export function triplePass(io, room, socketId) {
   }
   room.deck = shuffle(room.deck);
 
-  // Temporarily avoid Mystery mask on Triple Pass reroll
+  // Temporarily avoid Mystery mask on Reroll Pass
   const savedRound = room.round;
   room.round = -1;
   dealThreeCards(room, oldRealIds, oldRealNames);
@@ -619,8 +639,9 @@ export function triplePass(io, room, socketId) {
 
   active.triplePassesLeft -= 1;
 
+  const turnMs = getTurnDurationMs(room);
   const remaining = Math.max(0, room.timerEndsAt - Date.now());
-  const nextRemaining = Math.min(TURN_DURATION_MS, remaining + PASS_TIME_BONUS_MS);
+  const nextRemaining = Math.min(turnMs, remaining + PASS_TIME_BONUS_MS);
   room.timerEndsAt = Date.now() + nextRemaining;
   scheduleRoomTimer(room.roomCode, nextRemaining + 150, () => handleTurnTimeout(io, room));
 
@@ -630,17 +651,17 @@ export function triplePass(io, room, socketId) {
 
 export function vetoCard(io, room, socketId, cardId) {
   if (room.status !== 'DRAFTING') return { error: 'Not in drafting phase.' };
-  if (!room.settings.enableVeto) return { error: 'Veto token is disabled.' };
+  if (!room.settings.enableVeto) return { error: 'Hold token is disabled.' };
 
   const active = room.players[room.activePlayerIndex];
   if (!active) return { error: 'No active turn.' };
-  if (active.id === socketId) return { error: 'You can only veto on an opponent’s turn.' };
+  if (active.id === socketId) return { error: 'You can only Hold on an opponent’s turn.' };
 
   const opponent = room.players.find((p) => p.id === socketId);
   if (!opponent) return { error: 'Player not found.' };
-  if (opponent.resigned) return { error: 'Resigned players cannot veto.' };
-  if (!opponent.vetoAvailable) return { error: 'You already used your Veto Token.' };
-  if (room.vetoedCardIds.length >= 1) return { error: 'A card is already vetoed this turn.' };
+  if (opponent.resigned) return { error: 'Resigned players cannot use Hold.' };
+  if (!opponent.vetoAvailable) return { error: 'You already used your Hold Token.' };
+  if (room.vetoedCardIds.length >= 1) return { error: 'A card is already held this turn.' };
 
   const exists = room.currentOfferedCards.some((c) => c.id === cardId);
   if (!exists) return { error: 'Card not found on current turn.' };
@@ -657,11 +678,95 @@ function beginTacticalPhase(io, room) {
   room.currentOfferedCards = [];
   room.vetoedCardIds = [];
   room.timerEndsAt = Date.now() + TACTICAL_DURATION_MS;
+  for (const p of room.players) {
+    p.preSwapRoster = [...p.roster];
+    p.swapUsed = false;
+    p.tacticalDone = false;
+    p.captainIndex = null;
+    p.viceCaptainIndex = null;
+  }
   emitRoomState(io, room);
 
   scheduleRoomTimer(room.roomCode, TACTICAL_DURATION_MS + 200, () => {
     finalizeTacticalPhase(io, room);
   });
+}
+
+function applyTacticalPayload(room, player, payload = {}) {
+  const { swapA, swapB, captainIndex, viceCaptainIndex } = payload;
+  const hasSwapKeys = Object.prototype.hasOwnProperty.call(payload, 'swapA') ||
+    Object.prototype.hasOwnProperty.call(payload, 'swapB');
+
+  // Recompute roster deterministically from preSwapRoster so staging + undo + resubmit always stay accurate
+  if (hasSwapKeys && player.preSwapRoster) {
+    if (!room.settings.enableSwap) {
+      player.roster = [...player.preSwapRoster];
+      player.swapUsed = false;
+    } else if (
+      Number.isInteger(swapA) &&
+      Number.isInteger(swapB) &&
+      swapA >= 0 &&
+      swapA <= 10 &&
+      swapB >= 0 &&
+      swapB <= 10 &&
+      swapA !== swapB
+    ) {
+      const next = [...player.preSwapRoster];
+      const temp = next[swapA];
+      next[swapA] = next[swapB];
+      next[swapB] = temp;
+      player.roster = next;
+      player.swapUsed = true;
+    } else {
+      player.roster = [...player.preSwapRoster];
+      player.swapUsed = false;
+    }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(payload, 'captainIndex')) {
+    if (Number.isInteger(captainIndex) && captainIndex >= 0 && captainIndex <= 10) {
+      player.captainIndex = captainIndex;
+    } else if (captainIndex === null) {
+      player.captainIndex = null;
+    }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(payload, 'viceCaptainIndex')) {
+    if (
+      Number.isInteger(viceCaptainIndex) &&
+      viceCaptainIndex >= 0 &&
+      viceCaptainIndex <= 10 &&
+      viceCaptainIndex !== player.captainIndex
+    ) {
+      player.viceCaptainIndex = viceCaptainIndex;
+    } else if (viceCaptainIndex === null) {
+      player.viceCaptainIndex = null;
+    }
+  }
+}
+
+// Live-saves staged swap / C / VC on the server so timer expiry never loses player selections.
+// Emits only to the acting player to keep tactics hidden from opponents until Showdown.
+export function stageTactical(io, room, socketId, payload = {}) {
+  if (room.status !== 'TACTICAL') return { error: 'Not in tactical phase.' };
+  const player = room.players.find((p) => p.id === socketId);
+  if (!player) return { error: 'Player not found.' };
+  if (player.tacticalDone || player.resigned) return { error: 'Tactics already locked.' };
+
+  if (
+    !room.settings.enableSwap &&
+    Number.isInteger(payload.swapA) &&
+    Number.isInteger(payload.swapB)
+  ) {
+    return { error: 'Swapping is disabled for this match.' };
+  }
+
+  applyTacticalPayload(room, player, payload);
+
+  if (player.connected && player.id) {
+    io.to(player.id).emit('room_state', getSanitizedRoom(room, player.sessionToken));
+  }
+  return { ok: true, swapUsed: player.swapUsed };
 }
 
 export function submitTactical(io, room, socketId, payload = {}) {
@@ -670,35 +775,7 @@ export function submitTactical(io, room, socketId, payload = {}) {
   if (!player) return { error: 'Player not found.' };
   if (player.tacticalDone || player.resigned) return { ok: true };
 
-  const { swapA, swapB, captainIndex, viceCaptainIndex } = payload;
-
-  if (
-    !player.swapUsed &&
-    Number.isInteger(swapA) &&
-    Number.isInteger(swapB) &&
-    swapA >= 0 &&
-    swapA <= 10 &&
-    swapB >= 0 &&
-    swapB <= 10 &&
-    swapA !== swapB
-  ) {
-    const temp = player.roster[swapA];
-    player.roster[swapA] = player.roster[swapB];
-    player.roster[swapB] = temp;
-    player.swapUsed = true;
-  }
-
-  if (Number.isInteger(captainIndex) && captainIndex >= 0 && captainIndex <= 10) {
-    player.captainIndex = captainIndex;
-  }
-  if (
-    Number.isInteger(viceCaptainIndex) &&
-    viceCaptainIndex >= 0 &&
-    viceCaptainIndex <= 10 &&
-    viceCaptainIndex !== player.captainIndex
-  ) {
-    player.viceCaptainIndex = viceCaptainIndex;
-  }
+  applyTacticalPayload(room, player, payload);
 
   player.tacticalDone = true;
   emitRoomState(io, room);
@@ -734,6 +811,7 @@ function finalizeTacticalPhase(io, room) {
       }
     }
     p.tacticalDone = true;
+    p.preSwapRoster = null;
     p.momentumBank = 0;
   }
 
@@ -1314,6 +1392,7 @@ export function rematchRoom(io, room) {
     p.momentumBank = 0;
     p.tacticalDone = false;
     p.swapUsed = false;
+    p.preSwapRoster = null;
     p.captainIndex = null;
     p.viceCaptainIndex = null;
     p.resigned = false;

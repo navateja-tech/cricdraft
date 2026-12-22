@@ -19,7 +19,8 @@ import {
   ChevronDown,
   User,
   Pencil,
-  Star
+  Star,
+  ArrowLeftRight
 } from 'lucide-react';
 import { FORMATS, PITCH_CONDITIONS, GAME_MODES, SPRING_CONFIG } from '../utils/constants';
 
@@ -110,7 +111,7 @@ function RichDropdown({ label, value, options, disabled = false, icon, onChange 
   );
 }
 
-function PassStepper({ label, value, min = 0, max = 5, disabled = false, onChange }) {
+function PassStepper({ label, value, min = 0, max = 5, step = 1, suffix = '', disabled = false, onChange }) {
   return (
     <div className="min-h-[46px] rounded-xl px-3.5 py-1.5 field-recess flex items-center justify-between gap-2">
       <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-200 truncate">
@@ -121,21 +122,21 @@ function PassStepper({ label, value, min = 0, max = 5, disabled = false, onChang
         <button
           type="button"
           disabled={disabled || value <= min}
-          onClick={() => onChange(Math.max(min, value - 1))}
+          onClick={() => onChange(Math.max(min, value - step))}
           aria-label={`Decrease ${label}`}
           className="w-7 h-7 rounded-full border border-white/25 hover:border-amber-400/70 hover:bg-white/[0.06] flex items-center justify-center text-slate-200 active:scale-90 transition disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
 
-        <span className="font-display text-2xl font-extrabold text-amber-300 leading-none min-w-[20px] text-center tabular-nums">
-          {value}
+        <span className="font-display text-2xl font-extrabold text-amber-300 leading-none min-w-[34px] text-center tabular-nums">
+          {value}{suffix}
         </span>
 
         <button
           type="button"
           disabled={disabled || value >= max}
-          onClick={() => onChange(Math.min(max, value + 1))}
+          onClick={() => onChange(Math.min(max, value + step))}
           aria-label={`Increase ${label}`}
           className="w-7 h-7 rounded-full border border-white/25 hover:border-amber-400/70 hover:bg-white/[0.06] flex items-center justify-center text-slate-200 active:scale-90 transition disabled:opacity-30 disabled:cursor-not-allowed"
         >
@@ -176,10 +177,12 @@ export default function LobbyScreen({
     format: 'T20',
     pitchCondition: 'Batting Highway',
     gameMode: 'Classic H2H',
+    turnDurationSec: 25,
     singlePasses: 2,
     triplePasses: 1,
     enableVeto: true,
-    enableMysteryRound: true
+    enableMysteryRound: true,
+    enableSwap: true
   });
 
   const handleCreate = async () => {
@@ -454,6 +457,16 @@ export default function LobbyScreen({
 
           <div className="space-y-2">
             <PassStepper
+              label="Turn Clock"
+              value={settings.turnDurationSec || 25}
+              min={10}
+              max={60}
+              step={5}
+              suffix="s"
+              disabled={!isHost}
+              onChange={(val) => handleSettingChange({ turnDurationSec: val })}
+            />
+            <PassStepper
               label="Single Pass"
               value={settings.singlePasses}
               min={0}
@@ -462,7 +475,7 @@ export default function LobbyScreen({
               onChange={(val) => handleSettingChange({ singlePasses: val })}
             />
             <PassStepper
-              label="Triple Pass"
+              label="Reroll Pass"
               value={settings.triplePasses}
               min={0}
               max={3}
@@ -471,30 +484,42 @@ export default function LobbyScreen({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2 pt-0.5">
+          <div className="grid grid-cols-3 gap-1.5 pt-0.5">
             <button
               disabled={!isHost}
               onClick={() => handleSettingChange({ enableVeto: !settings.enableVeto })}
-              className={`min-h-[40px] px-3 chamfer-pill inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
                 settings.enableVeto
                   ? 'bg-gradient-to-b from-rose-900/75 to-rose-950/90 text-rose-100 ring-1 ring-inset ring-rose-400/55 shadow-[0_0_16px_rgba(244,63,94,0.2)]'
                   : 'bg-white/[0.04] text-slate-500'
               }`}
             >
-              <Shield className="w-3.5 h-3.5" />
-              Veto: {settings.enableVeto ? 'ON' : 'OFF'}
+              <Shield className="w-3 h-3 shrink-0" />
+              Hold {settings.enableVeto ? 'ON' : 'OFF'}
             </button>
             <button
               disabled={!isHost}
               onClick={() => handleSettingChange({ enableMysteryRound: !settings.enableMysteryRound })}
-              className={`min-h-[40px] px-3 chamfer-pill inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
                 settings.enableMysteryRound
                   ? 'bg-gradient-to-b from-amber-800/55 to-amber-950/85 text-amber-100 ring-1 ring-inset ring-amber-400/60 shadow-[0_0_16px_rgba(245,158,11,0.2)]'
                   : 'bg-white/[0.04] text-slate-500'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              R6 Mystery: {settings.enableMysteryRound ? 'ON' : 'OFF'}
+              <Sparkles className="w-3 h-3 shrink-0" />
+              R6 {settings.enableMysteryRound ? 'ON' : 'OFF'}
+            </button>
+            <button
+              disabled={!isHost}
+              onClick={() => handleSettingChange({ enableSwap: settings.enableSwap === false })}
+              className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
+                settings.enableSwap !== false
+                  ? 'bg-gradient-to-b from-sky-900/70 to-sky-950/90 text-sky-100 ring-1 ring-inset ring-sky-400/55 shadow-[0_0_16px_rgba(56,189,248,0.18)]'
+                  : 'bg-white/[0.04] text-slate-500'
+              }`}
+            >
+              <ArrowLeftRight className="w-3 h-3 shrink-0" />
+              Swap {settings.enableSwap !== false ? 'ON' : 'OFF'}
             </button>
           </div>
         </div>
@@ -599,7 +624,7 @@ export default function LobbyScreen({
         </div>
 
         <p className="text-[11px] text-slate-200/90 mt-1.5 max-w-[295px] mx-auto leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-          Draft 11 stars blind from 3-card deals. Outsmart with Vetoes, Captains &amp; Momentum boosts.
+          Draft 11 stars blind from 3-card deals. Outsmart with Holds, Captains &amp; Momentum boosts.
         </p>
       </motion.div>
 
@@ -719,8 +744,17 @@ export default function LobbyScreen({
 
               <SectionDivider title="Rules & Tokens" />
 
-              {/* Clean Pass Steppers (- 2 + / - 1 +) */}
+              {/* Turn Clock & Pass Steppers */}
               <div className="space-y-2">
+                <PassStepper
+                  label="Turn Clock"
+                  value={draftSettings.turnDurationSec}
+                  min={10}
+                  max={60}
+                  step={5}
+                  suffix="s"
+                  onChange={(val) => handleSettingChange({ turnDurationSec: val })}
+                />
                 <PassStepper
                   label="Single Pass"
                   value={draftSettings.singlePasses}
@@ -729,7 +763,7 @@ export default function LobbyScreen({
                   onChange={(val) => handleSettingChange({ singlePasses: val })}
                 />
                 <PassStepper
-                  label="Triple Pass"
+                  label="Reroll Pass"
                   value={draftSettings.triplePasses}
                   min={0}
                   max={3}
@@ -737,31 +771,42 @@ export default function LobbyScreen({
                 />
               </div>
 
-              {/* Chamfered Veto & R6 Mystery Toggles */}
-              <div className="grid grid-cols-2 gap-2 pt-0.5">
+              {/* Chamfered Hold, R6 Mystery & Swap Toggles */}
+              <div className="grid grid-cols-3 gap-1.5 pt-0.5">
                 <button
                   onClick={() => handleSettingChange({ enableVeto: !draftSettings.enableVeto })}
-                  className={`min-h-[40px] px-2.5 chamfer-pill inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
                     draftSettings.enableVeto
                       ? 'bg-gradient-to-b from-rose-900/75 to-[#3A141C] text-rose-100 ring-1 ring-inset ring-rose-400/55 shadow-[0_0_16px_rgba(244,63,94,0.22)]'
                       : 'bg-white/[0.04] text-slate-500'
                   }`}
                 >
-                  <ShieldAlert className={`w-3.5 h-3.5 ${draftSettings.enableVeto ? 'text-rose-300' : 'text-slate-500'}`} />
-                  Veto: {draftSettings.enableVeto ? 'ON' : 'OFF'}
+                  <ShieldAlert className={`w-3 h-3 shrink-0 ${draftSettings.enableVeto ? 'text-rose-300' : 'text-slate-500'}`} />
+                  Hold {draftSettings.enableVeto ? 'ON' : 'OFF'}
                 </button>
                 <button
                   onClick={() =>
                     handleSettingChange({ enableMysteryRound: !draftSettings.enableMysteryRound })
                   }
-                  className={`min-h-[40px] px-2.5 chamfer-pill inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
                     draftSettings.enableMysteryRound
                       ? 'bg-gradient-to-b from-[#4B3914] to-[#2A200C] text-amber-100 ring-1 ring-inset ring-amber-400/60 shadow-[0_0_16px_rgba(245,158,11,0.22)]'
                       : 'bg-white/[0.04] text-slate-500'
                   }`}
                 >
-                  <Sparkles className={`w-3.5 h-3.5 ${draftSettings.enableMysteryRound ? 'text-amber-300' : 'text-slate-500'}`} />
-                  R6 Mystery: {draftSettings.enableMysteryRound ? 'ON' : 'OFF'}
+                  <Sparkles className={`w-3 h-3 shrink-0 ${draftSettings.enableMysteryRound ? 'text-amber-300' : 'text-slate-500'}`} />
+                  R6 {draftSettings.enableMysteryRound ? 'ON' : 'OFF'}
+                </button>
+                <button
+                  onClick={() => handleSettingChange({ enableSwap: !draftSettings.enableSwap })}
+                  className={`min-h-[40px] px-2 chamfer-pill inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition active:scale-[0.97] ${
+                    draftSettings.enableSwap
+                      ? 'bg-gradient-to-b from-sky-900/70 to-[#0C2030] text-sky-100 ring-1 ring-inset ring-sky-400/55 shadow-[0_0_16px_rgba(56,189,248,0.18)]'
+                      : 'bg-white/[0.04] text-slate-500'
+                  }`}
+                >
+                  <ArrowLeftRight className={`w-3 h-3 shrink-0 ${draftSettings.enableSwap ? 'text-sky-300' : 'text-slate-500'}`} />
+                  Swap {draftSettings.enableSwap ? 'ON' : 'OFF'}
                 </button>
               </div>
 
@@ -824,7 +869,9 @@ export default function LobbyScreen({
       {/* Bottom 3 Stat Badges */}
       <div className="mt-auto pt-3 grid grid-cols-3 gap-2 text-center relative z-10">
         <div className="hero-panel rounded-xl py-2.5 px-1.5">
-          <div className="font-display text-[21px] font-extrabold text-amber-200 leading-none">25s</div>
+          <div className="font-display text-[21px] font-extrabold text-amber-200 leading-none">
+            {draftSettings.turnDurationSec}s
+          </div>
           <div className="text-[9px] uppercase tracking-[0.12em] text-slate-400 mt-1 font-semibold">
             Turn Clock
           </div>

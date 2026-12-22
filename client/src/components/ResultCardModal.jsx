@@ -99,7 +99,7 @@ export default function ResultCardModal({
               </span>
               <button
                 onClick={onClose}
-                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white"
+                className="w-9 h-9 rounded-full surface-card flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -228,7 +228,7 @@ export default function ResultCardModal({
               type="button"
               disabled={exporting}
               onClick={handleDownload}
-              className="w-full min-h-[50px] rounded-2xl amber-btn font-display text-xl font-extrabold uppercase tracking-wider flex items-center justify-center gap-2"
+              className="w-full min-h-[52px] rounded-2xl gold-metallic-btn font-display text-xl font-extrabold uppercase tracking-wider flex items-center justify-center gap-2"
             >
               {done ? (
                 <>

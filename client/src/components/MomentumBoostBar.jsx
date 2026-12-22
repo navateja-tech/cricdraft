@@ -36,12 +36,12 @@ export default function MomentumBoostBar({
     <motion.div
       initial={{ opacity: 0, y: 18, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 14, scale: 0.96 }}
+      exit={{ opacity: 0, y: 12, scale: 0.96 }}
       transition={SPRING_CONFIG}
-      className={`rounded-2xl p-3 border relative overflow-hidden ${
+      className={`rounded-2xl p-3.5 relative overflow-hidden backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65)] ${
         phase === 'COUNTER'
-          ? 'bg-rose-950/55 border-rose-400/70 shadow-roseGlow'
-          : 'bg-amber-950/45 border-amber-400/70 shadow-amberGlow'
+          ? 'bg-[#2A0E16]/95 ring-1 ring-rose-400/75 shadow-[0_0_30px_rgba(244,63,94,0.28)]'
+          : 'bg-[#211A0C]/95 ring-1 ring-amber-400/80 shadow-[0_0_30px_rgba(245,158,11,0.28)]'
       }`}
     >
       {/* Window Countdown Bar */}
@@ -54,22 +54,24 @@ export default function MomentumBoostBar({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-1.5">
           {phase === 'COUNTER' ? (
             <ShieldAlert className="w-4 h-4 text-rose-300" />
           ) : (
             <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
           )}
-          <span className="font-display text-lg font-extrabold uppercase tracking-wide text-white leading-none">
+          <span className="font-display text-xl font-extrabold uppercase tracking-wide text-white leading-none">
             {phase === 'COUNTER' ? 'Counter-Boost!' : 'Clutch Window!'}
           </span>
         </div>
-        <span className="text-xs font-extrabold tabular-nums text-amber-300">{sec}s</span>
+        <span className="font-display text-xl font-extrabold tabular-nums text-amber-300 leading-none">
+          {sec}s
+        </span>
       </div>
 
       {isEligible ? (
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between text-[11px] text-slate-200">
             <span>
               Bank: <strong className="text-amber-300">{bankAvailable} pts</strong>
@@ -93,9 +95,9 @@ export default function MomentumBoostBar({
                   className={`min-h-[48px] rounded-xl font-display text-2xl font-extrabold uppercase tracking-wider flex flex-col items-center justify-center transition ${
                     allowed
                       ? phase === 'COUNTER'
-                        ? 'bg-gradient-to-r from-rose-500 to-rose-400 text-white active:scale-[0.97]'
-                        : 'amber-btn'
-                      : 'bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed'
+                        ? 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_6px_18px_rgba(244,63,94,0.35)] active:scale-[0.97]'
+                        : 'gold-metallic-btn'
+                      : 'bg-white/[0.04] text-slate-500 cursor-not-allowed'
                   }`}
                 >
                   <span className="leading-none">{isWorstXI ? `-${tier}` : `+${tier}`}</span>
@@ -112,14 +114,15 @@ export default function MomentumBoostBar({
           <button
             type="button"
             onClick={onSkip}
-            className="w-full min-h-[40px] rounded-xl bg-white/8 border border-white/15 text-xs font-bold text-slate-300 hover:text-white transition"
+            className="w-full min-h-[38px] rounded-xl bg-white/[0.06] hover:bg-white/[0.11] text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-white transition active:scale-[0.98]"
           >
             Hold Bank
           </button>
         </div>
       ) : (
         <div className="text-xs text-slate-200 font-medium text-center py-1">
-          {eligibleName} is deciding between {isWorstXI ? '-50 / -100' : '+50 / +100'} Momentum ({bankAvailable} pts banked)...
+          <strong className="text-white">{eligibleName}</strong> is deciding between{' '}
+          {isWorstXI ? '-50 / -100' : '+50 / +100'} Momentum ({bankAvailable} pts banked)...
         </div>
       )}
     </motion.div>

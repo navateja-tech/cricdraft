@@ -145,6 +145,26 @@
     animation: slotPulse 1.7s ease-in-out infinite;
   }
 
+  /* Brief shimmer sweep on active/marquee cards */
+  .card-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%);
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 240, 180, 0.14) 50%,
+      transparent 70%
+    );
+    animation: cardShimmer 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   /* Hex-shield sports jersey crest clip */
   .crest-hex {
     clip-path: polygon(50% 0%, 93% 22%, 93% 70%, 50% 100%, 7% 70%, 7% 22%);
@@ -158,6 +178,16 @@
   }
 }
 
+@keyframes cardShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
 @keyframes slotPulse {
   0%,
   100% {
@@ -166,6 +196,15 @@
   50% {
     box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.85), 0 0 20px rgba(245, 158, 11, 0.24);
   }
+}
+
+/* Hide scrollbar inside horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom subtle scrollbars inside sheets/modals */

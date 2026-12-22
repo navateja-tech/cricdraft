@@ -90,7 +90,7 @@ export function useSocket() {
     });
 
     socket.on('veto_toast', ({ vetoedBy }) => {
-      showToast(`${vetoedBy} used VETO!`, 'rose');
+      showToast(`${vetoedBy} used HOLD!`, 'rose');
     });
 
     socket.on('resign_toast', ({ resignedBy, winnerName, matchEnded }) => {
@@ -199,6 +199,7 @@ export function useSocket() {
     singlePass: (cardId) => emitWithAck('single_pass', { cardId }),
     triplePass: () => emitWithAck('triple_pass'),
     vetoCard: (cardId) => emitWithAck('veto_card', { cardId }),
+    stageTactical: (payload) => emitWithAck('stage_tactical', payload),
     submitTactical: (payload) => emitWithAck('submit_tactical', payload),
     spendMomentum: (slotIndex, amount) => emitWithAck('spend_momentum', { slotIndex, amount }),
     sendEmoji,

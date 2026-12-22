@@ -2,7 +2,7 @@
 
 A mobile-first, real-time multiplayer **cricket blind slot-draft** duel built with React 18, Vite, TailwindCSS, Framer Motion, Node.js, Express, and Socket.io.
 
-Draft 11 international cricketers blind from balanced 3-card deals, lock them into exact Playing XI positions on pure cricket instinct, outsmart your opponent with Vetoes and secret Captain multipliers, and steal close matchups with the Momentum Bank.
+Draft 11 international cricketers blind from balanced 3-card deals, lock them into exact Playing XI positions on pure cricket instinct, outsmart your opponent with Holds and secret Captain multipliers, and steal close matchups with the Momentum Bank.
 
 ---
 
@@ -14,22 +14,22 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
 - **Customizable Match Conditions** (editable live by the host in the Waiting Lobby):
   - **Format:** `T20` | `ODI` | `Test`
   - **Pitch Condition:** `Batting Highway` (`+30` Openers & Top Order), `Green Seamer` (`+35` Fast Bowlers), `Turning Track` (`+35` Spinner), `Bouncy Track` (`+20` Wicket Keeper & Fast Bowler 1)
-  - **Game Mode:** `Classic H2H` (all 265 stars), `Modern Stars` (241 live `iccrankings.in` ranked players), `Legends` (24 all-time icons), `Worst XI` (lowest rating wins)
-- **Custom Token Controls:** Clean `−` / `+` steppers for **Single Passes** (`0–5`, default `2`) and **Triple Passes** (`0–3`, default `1`), plus toggles for **Veto Token** and **Round 6 Wildcard Mystery Card**.
+  - **Game Mode:** `Classic H2H` (all 273 stars), `Modern Stars` (214 ICC ranked & modern stars), `Legends` (59 all-time icons), `Worst XI` (lowest rating wins)
+- **Custom Token & Timer Controls:** Clean `−` / `+` steppers for **Turn Clock** (`10–60s`, default `25s`), **Single Passes** (`0–5`, default `2`), and **Reroll Passes** (`0–3`, default `1`), plus toggles for **Hold Token**, **Round 6 Wildcard Mystery Card**, and **Pre-Battle Slot Swap**.
 
 ### 3-Card Tactical Blind Draft
 - **Hidden Ratings & Zero Fit Spoilers:** Ratings (`baseRating`, `formatModifiers`) are stripped server-side during `DRAFTING` and `TACTICAL`. Cards display only name, country, handedness (`LHB` / `RHB`), and a broad role hint (e.g., `OPENER`, `BATTER`, `ALL-ROUNDER`, `FINISHER`, `KEEPER`, `SPINNER`, `PACER`) — and open Playing XI slots show no fit percentages.
 - **Pure Blind Round 6 Mystery Card:** When enabled, 1 card on Round 6 is masked server-side as `{ id, isMystery: true }` with **zero** role, tier, country, or rating hints — place it purely on instinct, then watch it unmask on lock-in.
-- **25-Second Turn Timer:** Linear amber progress bar with `+5s` bonus on Single/Triple Pass (capped at `25s`) and smart auto-pick fallback on timeout.
+- **Adjustable Turn Timer (`10–60s`, default `25s`):** Linear amber progress bar with `+5s` bonus on Single/Reroll Pass (capped at the host's configured turn clock) and smart auto-pick fallback on timeout.
 - **Draft Tokens:**
   - **Single Pass:** Frosted `↺` icon on the top-right of each card replaces only that card (cannot immediately reappear on the same turn).
-  - **Triple Pass:** Rerolls all 3 dealt cards.
-  - **Veto Token:** Opponent-only ban that locks out 1 of the active player's 3 options with a frosted red `VETOED` stamp.
+  - **Reroll Pass:** Rerolls all 3 dealt cards.
+  - **Hold Token:** Opponent-only ban that locks out 1 of the active player's 3 options with a frosted red `HELD` stamp.
 - **Balanced 3-Section Mini Pitch Grid:** All 11 slots organized cleanly into **Top Order** (`3`), **Middle & All-Rounders** (`4`), and **Keeper & Bowling** (`4`).
 - **Live Interactions:** `Teams` comparison bottom sheet (2-column for 1v1, horizontally scrollable table for 3–6 players), floating emoji reactions (`🔥`, `💀`, `😂`, `👏`), Web Audio SFX with mute toggle, mobile haptic vibration, and a **Resign** button with confirmation modal on every screen (in 3–6 player games, resigning forfeits only your seat while remaining managers keep playing).
 
-### Tactical Intermission (15s)
-- **1 Free Slot Swap** inside your drafted XI (with undo before locking in).
+### Tactical Intermission (25s)
+- **1 Free Slot Swap** inside your drafted XI (optional host toggle, live-synced to server with undo before locking in).
 - **Secret Captain (`1.15×`) & Vice-Captain (`1.10×`)** hidden from your opponent until their slots collide in the Showdown.
 
 ### Head-to-Head Showdown & Momentum Bank
@@ -147,9 +147,9 @@ Runs at `http://localhost:5173`. Copy `client/.env.example` to `client/.env` and
 | `update_settings` | C → S | Host updates conditions, pass counts, or toggles in lobby |
 | `start_game` | C → S | Shuffle deck & deal opening 3 cards |
 | `pick_card_slot` | C → S | Lock chosen card into slot `{ cardId, slotIndex }` |
-| `single_pass` | C → S | Swap 1 offered card (`+5s` up to `25s`) |
-| `triple_pass` | C → S | Reroll all 3 offered cards (`+5s` up to `25s`) |
-| `veto_card` | C → S | Ban 1 card from opponent's active turn |
+| `single_pass` | C → S | Swap 1 offered card (`+5s` up to turn clock) |
+| `triple_pass` | C → S | Reroll Pass — reroll all 3 offered cards (`+5s` up to turn clock) |
+| `veto_card` | C → S | Hold Token — ban 1 card from opponent's active turn |
 | `submit_tactical` | C → S | Submit `{ swapA, swapB, captainIndex, viceCaptainIndex }` |
 | `spend_momentum` | C → S | Spend `50`, `100`, or `0` (Hold) during Clutch/Counter window |
 | `send_emoji` | C → S | Broadcast floating emoji reaction |

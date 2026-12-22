@@ -164,9 +164,9 @@ export const PITCH_CONDITIONS = [
 ];
 
 export const GAME_MODES = [
-  { id: 'Classic H2H', hint: 'All 265 stars' },
-  { id: 'Modern Stars', hint: '241 ICC ranked' },
-  { id: 'Legends', hint: '24 all-time icons' },
+  { id: 'Classic H2H', hint: 'All 273 stars' },
+  { id: 'Modern Stars', hint: '214 ICC & stars' },
+  { id: 'Legends', hint: '59 all-time icons' },
   { id: 'Worst XI', hint: 'Lowest wins' }
 ];
 

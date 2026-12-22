@@ -2,11 +2,18 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import { SLOTS, getShortName } from '../utils/constants';
 
-// Balanced 3-section mini pitch layout (3 + 4 + 4 = 11 slots, zero awkward dangling box!)
-const PITCH_SECTIONS = [
-  { label: 'Top Order', indices: [0, 1, 2], cols: 'grid-cols-3' },
-  { label: 'Middle & All-Rounders', indices: [3, 4, 5, 6], cols: 'grid-cols-2' },
-  { label: 'Keeper & Bowling', indices: [7, 8, 9, 10], cols: 'grid-cols-2' }
+const SLOT_ACCENT = [
+  'bg-amber-400',   // Opener 1
+  'bg-amber-400',   // Opener 2
+  'bg-amber-300',   // Top Order
+  'bg-amber-300',   // Middle Order
+  'bg-emerald-400', // All-Rounder 1
+  'bg-emerald-400', // All-Rounder 2
+  'bg-orange-400',  // Finisher
+  'bg-cyan-400',    // Wicket Keeper
+  'bg-cyan-300',    // Spinner
+  'bg-rose-400',    // Fast Bowler 1
+  'bg-rose-400'     // Fast Bowler 2
 ];
 
 export default function SlotGrid({
@@ -17,77 +24,74 @@ export default function SlotGrid({
   highlightIndices = []
 }) {
   return (
-    <div className="space-y-2">
-      {PITCH_SECTIONS.map((section) => (
-        <div key={section.label} className="space-y-1">
-          <div className="flex items-center gap-2 px-0.5">
-            <span className="text-[8.5px] font-bold uppercase tracking-[0.18em] text-slate-500">
-              {section.label}
-            </span>
-            <div className="h-[1px] flex-1 bg-white/[0.05]" />
-          </div>
+    <div className="hero-panel rounded-2xl overflow-hidden divide-y divide-white/[0.055]">
+      {SLOTS.map((slotName, idx) => {
+        const assigned = roster[idx];
+        const isFilled = Boolean(assigned);
+        const canPlace = isMyTurn && selectedCard && !isFilled;
+        const isHighlighted = highlightIndices.includes(idx);
 
-          <div className={`grid ${section.cols} gap-1.5`}>
-            {section.indices.map((idx) => {
-              const slotName = SLOTS[idx];
-              const assigned = roster[idx];
-              const isFilled = Boolean(assigned);
-              const canPlace = isMyTurn && selectedCard && !isFilled;
-              const isHighlighted = highlightIndices.includes(idx);
+        return (
+          <button
+            key={slotName}
+            type="button"
+            disabled={!canPlace}
+            onClick={() => canPlace && onSlotPick?.(idx)}
+            className={`w-full min-h-[34px] px-3 py-1.5 flex items-center justify-between gap-2 text-left transition ${
+              isHighlighted
+                ? 'bg-amber-500/22 ring-1 ring-inset ring-amber-400'
+                : isFilled
+                ? 'bg-white/[0.02]'
+                : canPlace
+                ? 'bg-amber-500/[0.07] hover:bg-amber-500/[0.15] active:bg-amber-500/20 cursor-pointer'
+                : 'bg-transparent cursor-default'
+            }`}
+          >
+            {/* Left: Position Number + Role Accent Dot + Full Slot Name */}
+            <div className="flex items-center gap-2 min-w-0 shrink-0">
+              <span className="font-display text-[12px] font-bold text-slate-500 tabular-nums w-4 text-right">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isFilled ? SLOT_ACCENT[idx] : 'bg-white/15'}`} />
+              <span
+                className={`text-[10.5px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap ${
+                  isFilled ? 'text-slate-300' : canPlace ? 'text-amber-200' : 'text-slate-500'
+                }`}
+              >
+                {slotName}
+              </span>
+            </div>
 
-              let slotClasses = 'surface-inner';
-              if (isFilled) {
-                slotClasses = 'bg-[#171D28]/95 ring-1 ring-white/[0.08]';
-              } else if (isHighlighted) {
-                slotClasses = 'bg-amber-500/18 ring-1 ring-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.22)]';
-              } else if (canPlace) {
-                slotClasses =
-                  'bg-amber-500/[0.09] hover:bg-amber-500/[0.18] slot-pulse cursor-pointer active:scale-[0.96]';
-              }
-
-              return (
-                <button
-                  key={slotName}
-                  type="button"
-                  disabled={!canPlace}
-                  onClick={() => canPlace && onSlotPick?.(idx)}
-                  className={`min-h-[48px] px-2.5 py-1.5 rounded-xl text-left transition flex items-center justify-between gap-1 ${slotClasses} ${
-                    canPlace ? '' : 'cursor-default'
-                  }`}
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[8.5px] font-bold uppercase tracking-wider text-slate-400 truncate leading-tight">
-                      {slotName}
-                    </div>
-                    {isFilled ? (
-                      <div className="font-display text-[14px] font-extrabold uppercase tracking-wide text-white leading-tight truncate mt-0.5">
-                        {getShortName(assigned.name)}
-                      </div>
-                    ) : (
-                      <div
-                        className={`text-[10px] font-semibold leading-tight mt-0.5 ${
-                          canPlace ? 'text-amber-300' : 'text-slate-600'
-                        }`}
-                      >
-                        {canPlace ? 'Tap slot' : 'Empty'}
-                      </div>
-                    )}
-                  </div>
-
-                  {isFilled && (
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      <span className="font-display text-[11px] font-bold text-amber-300/90">
-                        {assigned.country}
-                      </span>
-                      <Lock className="w-2.5 h-2.5 text-slate-500" />
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+            {/* Right: Assigned Player + Country Flag/Code OR Subtle Place Action */}
+            {isFilled ? (
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="font-display text-[15px] font-extrabold uppercase tracking-wide text-white truncate leading-none">
+                  {getShortName(assigned.name)}
+                </span>
+                {assigned.countryImageUrl ? (
+                  <img
+                    src={assigned.countryImageUrl}
+                    alt={assigned.country}
+                    referrerPolicy="no-referrer"
+                    className="w-3.5 h-2.5 rounded-[1px] object-cover shrink-0 opacity-90"
+                  />
+                ) : (
+                  <span className="font-display text-[10px] font-bold text-amber-300/85 shrink-0">
+                    {assigned.country}
+                  </span>
+                )}
+                <Lock className="w-2.5 h-2.5 text-slate-500 shrink-0" />
+              </div>
+            ) : canPlace ? (
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/18 ring-1 ring-amber-400/55 text-[9px] font-extrabold uppercase tracking-[0.12em] text-amber-300 shrink-0 slot-pulse">
+                Place
+              </span>
+            ) : (
+              <span className="text-[10px] text-slate-600 font-medium">—</span>
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

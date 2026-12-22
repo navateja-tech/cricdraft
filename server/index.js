@@ -13,6 +13,7 @@ import {
   singlePass,
   triplePass,
   vetoCard,
+  stageTactical,
   submitTactical,
   spendMomentum,
   resignMatch,
@@ -158,6 +159,13 @@ io.on('connection', (socket) => {
       io.to(room.roomCode).emit('veto_toast', { vetoedBy: result.vetoedBy, cardId: payload.cardId });
     }
     if (typeof ack === 'function') ack(result.error ? { ok: false, error: result.error } : { ok: true });
+  });
+
+  socket.on('stage_tactical', (payload = {}, ack) => {
+    const { room } = getPlayerBySocket(socket.id);
+    if (!room) return;
+    const result = stageTactical(io, room, socket.id, payload);
+    if (typeof ack === 'function') ack(result.error ? { ok: false, error: result.error } : { ok: true, ...result });
   });
 
   socket.on('submit_tactical', (payload = {}, ack) => {

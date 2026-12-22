@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import PlayerMiniCard from './PlayerMiniCard';
 import SlotGrid from './SlotGrid';
-import TeamsSheet from './TeamsSheet';
 import EmojiReactions from './EmojiReactions';
-import { getRoleHint, SPRING_CONFIG } from '../utils/constants';
+import PlayerAvatar from './PlayerAvatar';
+import { COUNTRY_META, getRoleHint, SPRING_CONFIG } from '../utils/constants';
 
 export default function DraftCardScreen({
   roomState,
@@ -25,16 +25,27 @@ export default function DraftCardScreen({
   onVetoCard,
   onSendEmoji,
   onRequestResign,
+  onOpenTeams,
   onLeaveRoom,
   showToast,
   muted,
   onToggleMute,
   sound
 }) {
+  const turnDurationSec = roomState.settings?.turnDurationSec || 25;
+  const turnDurationMs = turnDurationSec * 1000;
   const [selectedCardId, setSelectedCardId] = useState(null);
-  const [showTeams, setShowTeams] = useState(false);
-  const [remainingMs, setRemainingMs] = useState(25000);
+  const [remainingMs, setRemainingMs] = useState(turnDurationMs);
   const [mysteryModal, setMysteryModal] = useState(null);
+  const [recentPickSlot, setRecentPickSlot] = useState(null);
+
+  // Card flip (Single Pass) & deck gather/spread shuffle (Reroll Pass) animation state
+  const [flipKeys, setFlipKeys] = useState([0, 0, 0]);
+  const [flippingSlots, setFlippingSlots] = useState([false, false, false]);
+  const [shuffleKey, setShuffleKey] = useState(0);
+  const [isShuffling, setIsShuffling] = useState(false);
+
+  const prevMetaRef = useRef({ turnKey: '', ids: [] });
   const lastMysterySeqRef = useRef(0);
   const lastTickSecRef = useRef(-1);
 
@@ -49,6 +60,44 @@ export default function DraftCardScreen({
   const isMysteryRound = roomState.settings.enableMysteryRound && roomState.round === 6;
 
   const selectedCard = offeredCards.find((c) => c.id === selectedCardId && !vetoedIds.includes(c.id)) || null;
+
+  // Detect Single Pass (1 card changed on same turn -> 3D flip) & Reroll Pass (3 cards changed -> deck shuffle spread)
+  useEffect(() => {
+    const turnKey = `${roomState.round}-${roomState.activePlayerIndex}`;
+    const nextIds = offeredCards.map((c) => c.id);
+    const prev = prevMetaRef.current;
+
+    if (prev.turnKey === turnKey && prev.ids.length === nextIds.length && nextIds.length > 0) {
+      const changedIndices = [];
+      for (let i = 0; i < nextIds.length; i++) {
+        if (prev.ids[i] !== nextIds[i]) changedIndices.push(i);
+      }
+
+      if (changedIndices.length === 1) {
+        const idx = changedIndices[0];
+        setFlippingSlots((arr) => {
+          const copy = [...arr];
+          copy[idx] = false;
+          return copy;
+        });
+        setFlipKeys((arr) => {
+          const copy = [...arr];
+          copy[idx] += 1;
+          return copy;
+        });
+      } else if (changedIndices.length >= 2) {
+        setIsShuffling(false);
+        setShuffleKey((k) => k + 1);
+      }
+    } else if (prev.turnKey !== turnKey && nextIds.length > 0) {
+      // Fresh deal on turn transition: quick fan-out deal
+      setIsShuffling(false);
+      setFlippingSlots([false, false, false]);
+      setShuffleKey((k) => k + 1);
+    }
+
+    prevMetaRef.current = { turnKey, ids: nextIds };
+  }, [offeredCards, roomState.round, roomState.activePlayerIndex]);
 
   // Sync timer smoothly
   useEffect(() => {
@@ -66,7 +115,7 @@ export default function DraftCardScreen({
     return () => clearInterval(id);
   }, [roomState.timerEndsAt, isMyTurn, sound]);
 
-  // Clear selection when turn changes or card gets vetoed
+  // Clear selection when turn changes or card gets held
   useEffect(() => {
     if (!isMyTurn) {
       setSelectedCardId(null);
@@ -89,9 +138,9 @@ export default function DraftCardScreen({
     }
   }, [roomState.lastMysteryReveal, sound]);
 
-  const timerPct = Math.max(0, Math.min(100, (remainingMs / 25000) * 100));
+  const timerPct = Math.max(0, Math.min(100, (remainingMs / turnDurationMs) * 100));
   const timerSec = Math.ceil(remainingMs / 1000);
-  const timerDanger = timerSec <= 6;
+  const timerDanger = timerSec <= Math.min(6, Math.max(3, Math.floor(turnDurationSec * 0.25)));
 
   const handleSelectCard = (cardId) => {
     if (!isMyTurn) return;
@@ -102,29 +151,52 @@ export default function DraftCardScreen({
   const handleSlotPick = async (slotIndex) => {
     if (!selectedCard) return;
     sound.playLock();
+    setRecentPickSlot(slotIndex);
+    setTimeout(() => setRecentPickSlot(null), 700);
     const res = await onPickCardSlot(selectedCard.id, slotIndex);
     if (!res?.ok) showToast(res?.error || 'Could not assign slot', 'rose');
     else setSelectedCardId(null);
   };
 
-  const handleSinglePass = async (cardId) => {
+  const handleSinglePass = async (cardId, slotIndex = 0) => {
     sound.playPass();
-    const res = await onSinglePass(cardId);
-    if (!res?.ok) showToast(res?.error || 'Cannot swap card', 'rose');
-    else if (selectedCardId === cardId) setSelectedCardId(null);
+    // Play first half of 3D flip immediately for tactile instant feedback
+    setFlippingSlots((arr) => {
+      const copy = [...arr];
+      copy[slotIndex] = true;
+      return copy;
+    });
+    const waitFlip = new Promise((r) => setTimeout(r, 170));
+    const [res] = await Promise.all([onSinglePass(cardId), waitFlip]);
+    if (!res?.ok) {
+      setFlippingSlots((arr) => {
+        const copy = [...arr];
+        copy[slotIndex] = false;
+        return copy;
+      });
+      showToast(res?.error || 'Cannot swap card', 'rose');
+    } else if (selectedCardId === cardId) {
+      setSelectedCardId(null);
+    }
   };
 
   const handleTriplePass = async () => {
     sound.playPass();
-    const res = await onTriplePass();
-    if (!res?.ok) showToast(res?.error || 'Cannot reroll all', 'rose');
-    else setSelectedCardId(null);
+    setSelectedCardId(null);
+    // Gather cards into center tilted deck before spreading out the new deal
+    setIsShuffling(true);
+    const waitGather = new Promise((r) => setTimeout(r, 260));
+    const [res] = await Promise.all([onTriplePass(), waitGather]);
+    if (!res?.ok) {
+      setIsShuffling(false);
+      showToast(res?.error || 'Cannot reroll all', 'rose');
+    }
   };
 
   const handleVeto = async (cardId) => {
     sound.playVeto();
     const res = await onVetoCard(cardId);
-    if (!res?.ok) showToast(res?.error || 'Cannot veto card', 'rose');
+    if (!res?.ok) showToast(res?.error || 'Cannot hold card', 'rose');
   };
 
   const canVetoNow =
@@ -135,11 +207,11 @@ export default function DraftCardScreen({
     vetoedIds.length === 0;
 
   return (
-    <div className="h-[100dvh] max-h-[844px] flex flex-col overflow-hidden relative">
+    <div className="min-h-[100dvh] flex flex-col relative">
       {/* Subtle stadium spotlight glow */}
       <div className="absolute inset-x-0 top-0 h-44 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.10),transparent_65%)]" />
 
-      {/* Top Edge 25s Linear Timer Bar */}
+      {/* Top Edge Turn Clock Linear Timer Bar */}
       <div className="w-full h-[4px] bg-white/[0.06] shrink-0 overflow-hidden relative z-10">
         <div
           className={`h-full transition-[width] duration-100 ease-linear ${
@@ -151,8 +223,8 @@ export default function DraftCardScreen({
         />
       </div>
 
-      {/* Main Content — tuned for 390×844 zero-scroll fit */}
-      <div className="flex-1 flex flex-col px-3 pt-2.5 pb-2 justify-between min-h-0 relative z-10 gap-2">
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col px-3 pt-2.5 pb-3 relative z-10 gap-2">
         {/* Top Header */}
         <div className="flex items-center justify-between gap-2 shrink-0">
           <div
@@ -196,14 +268,15 @@ export default function DraftCardScreen({
               {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
             <button
-              onClick={() => {
-                sound.playTap();
-                setShowTeams(true);
-              }}
-              className="h-9 px-2.5 rounded-full surface-card flex items-center gap-1 text-[11px] font-bold text-white hover:ring-1 hover:ring-amber-500/50 active:scale-95 transition"
+              onClick={onOpenTeams}
+              aria-label="View Squads"
+              className="h-9 px-2.5 rounded-full surface-card flex items-center gap-1.5 text-[11px] font-bold text-white ring-1 ring-white/[0.08] hover:ring-amber-400/60 active:scale-95 transition"
             >
               <Users className="w-3.5 h-3.5 text-amber-400" />
-              Teams
+              <span>Squads</span>
+              <span className="px-1 py-[1px] rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold leading-none tabular-nums">
+                {players.length}
+              </span>
             </button>
           </div>
         </div>
@@ -230,37 +303,40 @@ export default function DraftCardScreen({
               {me?.singlePassesLeft ?? 0}× Single
             </span>
             <span className="px-2 py-0.5 rounded-full surface-inner text-[9px] font-bold text-amber-300 whitespace-nowrap">
-              {me?.triplePassesLeft ?? 0}× Triple
+              {me?.triplePassesLeft ?? 0}× Reroll
             </span>
           </div>
         </div>
 
-        {/* 3 Vertical Collector-Grade Player Cards */}
-        <div className="grid grid-cols-3 gap-2 pt-1.5 shrink-0">
-          <AnimatePresence mode="popLayout">
-            {offeredCards.map((card) => (
-              <PlayerMiniCard
-                key={card.id}
-                card={card}
-                selected={selectedCardId === card.id}
-                vetoed={vetoedIds.includes(card.id)}
-                isMyTurn={isMyTurn}
-                canSinglePass={(me?.singlePassesLeft ?? 0) > 0}
-                canVeto={canVetoNow}
-                onSelect={handleSelectCard}
-                onSinglePass={handleSinglePass}
-                onVeto={handleVeto}
-              />
-            ))}
-          </AnimatePresence>
+        {/* 3 Vertical Collector-Grade Player Cards (with 3D perspective for Single Pass flip & spread shuffle) */}
+        <div className="grid grid-cols-3 gap-2 pt-1.5 shrink-0" style={{ perspective: '1000px' }}>
+          {offeredCards.map((card, slotIndex) => (
+            <PlayerMiniCard
+              key={slotIndex}
+              slotIndex={slotIndex}
+              card={card}
+              selected={selectedCardId === card.id}
+              vetoed={vetoedIds.includes(card.id)}
+              isMyTurn={isMyTurn}
+              canSinglePass={(me?.singlePassesLeft ?? 0) > 0}
+              canVeto={canVetoNow}
+              isShuffling={isShuffling}
+              isFlipping={flippingSlots[slotIndex]}
+              flipKey={flipKeys[slotIndex]}
+              shuffleKey={shuffleKey}
+              onSelect={handleSelectCard}
+              onSinglePass={handleSinglePass}
+              onVeto={handleVeto}
+            />
+          ))}
         </div>
 
-        {/* Action Bar: Reroll All 3 OR Opponent Veto Status */}
+        {/* Action Bar: Reroll All 3 OR Opponent Hold Status */}
         <div className="shrink-0">
           {isMyTurn ? (
             <button
               type="button"
-              disabled={(me?.triplePassesLeft ?? 0) <= 0}
+              disabled={(me?.triplePassesLeft ?? 0) <= 0 || isShuffling}
               onClick={handleTriplePass}
               className={`w-full h-[38px] rounded-xl flex items-center justify-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] transition ${
                 (me?.triplePassesLeft ?? 0) > 0
@@ -268,7 +344,7 @@ export default function DraftCardScreen({
                   : 'surface-inner text-slate-600 cursor-not-allowed'
               }`}
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className={`w-3.5 h-3.5 ${isShuffling ? 'animate-spin' : ''}`} />
               Reroll All 3 ({me?.triplePassesLeft ?? 0} left) • +5s
             </button>
           ) : (
@@ -283,34 +359,41 @@ export default function DraftCardScreen({
               {isResigned
                 ? 'You resigned — spectating remaining managers'
                 : canVetoNow
-                ? 'Tap VETO on any card to block it'
+                ? 'Tap HOLD on any card to block it'
                 : vetoedIds.length > 0
-                ? 'Card vetoed — opponent has 2 choices'
+                ? 'Card held — opponent has 2 choices'
                 : `Waiting for ${activePlayer?.name}`}
             </div>
           )}
         </div>
 
         {/* Your Playing XI Section Header */}
-        <div className="flex items-center justify-between px-0.5 shrink-0">
-          <span className="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-slate-300">
-            Your Playing XI{' '}
-            <span className="text-amber-300">{me?.roster.filter(Boolean).length || 0}/11</span>
+        <div className="flex items-center justify-between px-0.5 shrink-0 pt-0.5">
+          <span className="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-slate-200">
+            Playing XI{' '}
+            <span className="text-amber-300 tabular-nums">
+              {me?.roster.filter(Boolean).length || 0}/11
+            </span>
           </span>
-          {selectedCard && (
-            <span className="text-[10px] font-bold text-amber-300 truncate max-w-[180px]">
-              {selectedCard.isMystery ? 'Blind pick — trust your gut' : selectedCard.name}
+          {selectedCard ? (
+            <span className="text-[10px] font-bold text-amber-300 truncate max-w-[190px]">
+              {selectedCard.isMystery ? 'Blind pick — tap any slot' : `Tap slot for ${selectedCard.name}`}
+            </span>
+          ) : (
+            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-500">
+              Lineup Sheet
             </span>
           )}
         </div>
 
-        {/* Balanced 3-Section Mini Pitch Grid */}
+        {/* Official Lineup Sheet (11 crisp numbered rows inside one card) */}
         <div className="shrink-0">
           <SlotGrid
             roster={me?.roster || []}
             selectedCard={selectedCard}
             isMyTurn={isMyTurn}
             onSlotPick={handleSlotPick}
+            highlightIndices={recentPickSlot !== null ? [recentPickSlot] : []}
           />
         </div>
 
@@ -320,49 +403,62 @@ export default function DraftCardScreen({
         </div>
       </div>
 
-      {/* Round 6 Mystery Flip Reveal Overlay */}
+      {/* Round 6 Mystery Flip Reveal Overlay (tap to dismiss) */}
       <AnimatePresence>
         {mysteryModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 backdrop-blur-sm px-6"
+            onClick={() => setMysteryModal(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md px-6 cursor-pointer"
           >
             <motion.div
               initial={{ rotateY: 90, scale: 0.72 }}
               animate={{ rotateY: 0, scale: 1 }}
-              exit={{ scale: 0.86, opacity: 0 }}
+              exit={{ scale: 0.88, opacity: 0 }}
               transition={SPRING_CONFIG}
-              className="w-full max-w-[300px] rounded-3xl p-6 text-center surface-card ring-1 ring-amber-400/80 shadow-[0_0_45px_rgba(245,158,11,0.35)]"
+              className="w-full max-w-[310px] rounded-3xl p-6 text-center hero-panel ring-1 ring-amber-400/85 shadow-[0_0_55px_rgba(245,158,11,0.38)] card-shimmer relative overflow-hidden"
             >
+              <div className="absolute inset-x-0 top-0 h-[3px] bg-white/10">
+                <motion.div
+                  initial={{ width: '100%' }}
+                  animate={{ width: '0%' }}
+                  transition={{ duration: 2.6, ease: 'linear' }}
+                  className="h-full bg-gradient-to-r from-amber-500 to-yellow-300"
+                />
+              </div>
+
               <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-[0.18em] mb-3">
                 <Sparkles className="w-3 h-3" />
                 Mystery Unmasked
               </div>
-              <div className="text-xs text-slate-300 mb-1">
-                {mysteryModal.playerName} locked into {mysteryModal.slotName}
+              <div className="text-xs text-slate-300 mb-3">
+                {mysteryModal.playerName} locked into <strong className="text-white">{mysteryModal.slotName}</strong>
               </div>
-              <div className="font-display text-4xl font-extrabold uppercase text-white leading-none mt-2">
+              <div className="flex justify-center mb-2">
+                <PlayerAvatar
+                  player={mysteryModal.revealedPlayer}
+                  roleHint={getRoleHint(mysteryModal.revealedPlayer.primaryRole)}
+                  country={COUNTRY_META[mysteryModal.revealedPlayer.country] || COUNTRY_META.NZ}
+                  size="lg"
+                />
+              </div>
+              <div className="font-display text-4xl font-extrabold uppercase gold-metallic-text leading-none mt-1">
                 {mysteryModal.revealedPlayer.name}
               </div>
-              <div className="mt-2 text-xs font-semibold text-amber-300">
+              <div className="mt-2.5 text-xs font-semibold text-amber-200">
                 {mysteryModal.revealedPlayer.country} •{' '}
                 {getRoleHint(mysteryModal.revealedPlayer.primaryRole).label} •{' '}
                 {mysteryModal.revealedPlayer.handedness}
+              </div>
+              <div className="mt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
+                Tap anywhere to continue
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* See Teams Bottom Sheet */}
-      <TeamsSheet
-        open={showTeams}
-        onClose={() => setShowTeams(false)}
-        players={players}
-        mySocketId={socketId}
-      />
     </div>
   );
 }
