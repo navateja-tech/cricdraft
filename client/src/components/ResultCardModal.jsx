@@ -120,7 +120,7 @@ export default function ResultCardModal({
                     XI DRAFT
                   </div>
                   <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-0.5">
-                    {roomState.settings.format} • {roomState.settings.pitchCondition}
+                    {roomState.settings.format} • {roomState.settings.gameMode}
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-widest text-amber-300">

@@ -1,30 +1,22 @@
-export const SLOTS = [
-  'Opener 1',
-  'Opener 2',
-  'Top Order',
-  'Middle Order',
-  'All-Rounder 1',
-  'All-Rounder 2',
-  'Finisher',
-  'Wicket Keeper',
-  'Spinner',
-  'Fast Bowler 1',
-  'Fast Bowler 2'
+// Exact 11-slot mapping aligned 1-to-1 with xi_draft_players_database_v9.csv columns
+export const SLOT_DEFS = [
+  { key: 'OP1', label: 'Opener 1', short: 'OPN 1', accent: 'bg-amber-400' },
+  { key: 'OP2', label: 'Opener 2', short: 'OPN 2', accent: 'bg-amber-400' },
+  { key: 'TP', label: 'Top Order', short: 'TOP', accent: 'bg-amber-300' },
+  { key: 'MD1', label: 'Middle Order', short: 'MID', accent: 'bg-amber-300' },
+  { key: 'MD2', label: 'Finisher', short: 'FIN', accent: 'bg-orange-400' },
+  { key: 'WK', label: 'Wicket Keeper', short: 'WK', accent: 'bg-cyan-400' },
+  { key: 'AR1', label: 'All-Rounder 1', short: 'AR 1', accent: 'bg-emerald-400' },
+  { key: 'AR2', label: 'All-Rounder 2', short: 'AR 2', accent: 'bg-emerald-400' },
+  { key: 'BOWL1', label: 'Fast Bowler 1', short: 'PACE 1', accent: 'bg-rose-400' },
+  { key: 'BOWL2', label: 'Fast Bowler 2', short: 'PACE 2', accent: 'bg-rose-400' },
+  { key: 'BOWL3', label: 'Spinner', short: 'SPIN', accent: 'bg-cyan-300' }
 ];
 
-export const SLOT_SHORT = {
-  'Opener 1': 'OPN 1',
-  'Opener 2': 'OPN 2',
-  'Top Order': 'TOP',
-  'Middle Order': 'MID',
-  'All-Rounder 1': 'AR 1',
-  'All-Rounder 2': 'AR 2',
-  'Finisher': 'FIN',
-  'Wicket Keeper': 'WK',
-  'Spinner': 'SPIN',
-  'Fast Bowler 1': 'PACE 1',
-  'Fast Bowler 2': 'PACE 2'
-};
+export const SLOT_KEYS = SLOT_DEFS.map((s) => s.key);
+export const SLOTS = SLOT_DEFS.map((s) => s.label);
+export const SLOT_ACCENT = SLOT_DEFS.map((s) => s.accent);
+export const SLOT_SHORT = Object.fromEntries(SLOT_DEFS.map((s) => [s.label, s.short]));
 
 export const ROLE_HINTS = {
   'Opener 1': {
@@ -67,26 +59,6 @@ export const ROLE_HINTS = {
     crestGlow: 'rgba(251, 191, 36, 0.24)',
     accentLine: '#FBBF24'
   },
-  'All-Rounder 1': {
-    label: 'All-Rounder',
-    short: 'ALL-ROUNDER',
-    styleTag: 'Dual Threat',
-    badge: 'bg-emerald-500/18 text-emerald-300',
-    tint: 'radial-gradient(ellipse at 50% -10%, rgba(16, 185, 129, 0.26), transparent 62%)',
-    crest: 'from-emerald-400/35 via-emerald-600/20 to-[#141923]',
-    crestGlow: 'rgba(16, 185, 129, 0.28)',
-    accentLine: '#10B981'
-  },
-  'All-Rounder 2': {
-    label: 'All-Rounder',
-    short: 'ALL-ROUNDER',
-    styleTag: 'Dual Threat',
-    badge: 'bg-emerald-500/18 text-emerald-300',
-    tint: 'radial-gradient(ellipse at 50% -10%, rgba(16, 185, 129, 0.26), transparent 62%)',
-    crest: 'from-emerald-400/35 via-emerald-600/20 to-[#141923]',
-    crestGlow: 'rgba(16, 185, 129, 0.28)',
-    accentLine: '#10B981'
-  },
   'Finisher': {
     label: 'Finisher',
     short: 'FINISHER',
@@ -107,15 +79,25 @@ export const ROLE_HINTS = {
     crestGlow: 'rgba(6, 182, 212, 0.28)',
     accentLine: '#06B6D4'
   },
-  'Spinner': {
-    label: 'Spinner',
-    short: 'SPINNER',
-    styleTag: 'Spin Attack',
-    badge: 'bg-cyan-500/20 text-cyan-300',
-    tint: 'radial-gradient(ellipse at 50% -10%, rgba(34, 211, 238, 0.25), transparent 62%)',
-    crest: 'from-cyan-300/35 via-teal-600/20 to-[#141923]',
-    crestGlow: 'rgba(34, 211, 238, 0.28)',
-    accentLine: '#22D3EE'
+  'All-Rounder 1': {
+    label: 'All-Rounder',
+    short: 'ALL-ROUNDER',
+    styleTag: 'Dual Threat',
+    badge: 'bg-emerald-500/18 text-emerald-300',
+    tint: 'radial-gradient(ellipse at 50% -10%, rgba(16, 185, 129, 0.26), transparent 62%)',
+    crest: 'from-emerald-400/35 via-emerald-600/20 to-[#141923]',
+    crestGlow: 'rgba(16, 185, 129, 0.28)',
+    accentLine: '#10B981'
+  },
+  'All-Rounder 2': {
+    label: 'All-Rounder',
+    short: 'ALL-ROUNDER',
+    styleTag: 'Dual Threat',
+    badge: 'bg-emerald-500/18 text-emerald-300',
+    tint: 'radial-gradient(ellipse at 50% -10%, rgba(16, 185, 129, 0.26), transparent 62%)',
+    crest: 'from-emerald-400/35 via-emerald-600/20 to-[#141923]',
+    crestGlow: 'rgba(16, 185, 129, 0.28)',
+    accentLine: '#10B981'
   },
   'Fast Bowler 1': {
     label: 'Fast Bowler',
@@ -136,6 +118,16 @@ export const ROLE_HINTS = {
     crest: 'from-rose-400/35 via-rose-600/20 to-[#141923]',
     crestGlow: 'rgba(244, 63, 94, 0.28)',
     accentLine: '#F43F5E'
+  },
+  'Spinner': {
+    label: 'Spinner',
+    short: 'SPINNER',
+    styleTag: 'Spin Attack',
+    badge: 'bg-cyan-500/20 text-cyan-300',
+    tint: 'radial-gradient(ellipse at 50% -10%, rgba(34, 211, 238, 0.25), transparent 62%)',
+    crest: 'from-cyan-300/35 via-teal-600/20 to-[#141923]',
+    crestGlow: 'rgba(34, 211, 238, 0.28)',
+    accentLine: '#22D3EE'
   }
 };
 
@@ -156,18 +148,12 @@ export function getRoleHint(primaryRole) {
 
 export const FORMATS = ['T20', 'ODI', 'Test'];
 
-export const PITCH_CONDITIONS = [
-  { id: 'Batting Highway', hint: '+30 Openers' },
-  { id: 'Green Seamer', hint: '+35 Pacers' },
-  { id: 'Turning Track', hint: '+35 Spinner' },
-  { id: 'Bouncy Track', hint: '+20 WK & Pace' }
-];
-
 export const GAME_MODES = [
-  { id: 'Classic H2H', hint: 'All 273 stars' },
-  { id: 'Modern Stars', hint: '214 ICC & stars' },
-  { id: 'Legends', hint: '59 all-time icons' },
-  { id: 'Worst XI', hint: 'Lowest wins' }
+  { id: 'Classic', hint: '76 stars • 6 Rare • Trap bluffs' },
+  { id: 'Rising Stars', hint: '64 next-gen talents' },
+  { id: 'Legends', hint: '64 icons • 9 Rare • Trap bluffs' },
+  { id: 'IPL', hint: '64 franchise heroes • 3 Rare' },
+  { id: 'Worst XI', hint: '60 cult flops • Lowest wins' }
 ];
 
 export const EMOJIS = ['🔥', '💀', '😂', '👏'];
@@ -210,12 +196,6 @@ export function getShortName(name = '') {
   return `${parts[0][0]}. ${parts[parts.length - 1]}`;
 }
 
-export function getEffectiveRating(player, format = 'T20') {
-  if (!player) return 0;
-  const mod = player.formatModifiers?.[format] || 0;
-  return Math.max(150, Math.min(1000, player.baseRating + mod));
-}
-
 export function getTierBadge(rating) {
   if (rating >= 900) return { label: 'ICON', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/40' };
   if (rating >= 820) return { label: 'WORLD CLASS', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' };
@@ -223,54 +203,6 @@ export function getTierBadge(rating) {
   if (rating >= 650) return { label: 'SOLID', cls: 'bg-white/10 text-slate-200 border-white/20' };
   if (rating >= 500) return { label: 'OUT OF POS', cls: 'bg-orange-500/15 text-orange-300 border-orange-400/35' };
   return { label: 'PANIC PICK', cls: 'bg-rose-500/15 text-rose-300 border-rose-400/35' };
-}
-
-function isEmergencySlot(role, slot) {
-  const map = {
-    'Opener 1': ['Opener 2', 'Top Order'],
-    'Opener 2': ['Opener 1', 'Top Order'],
-    'Top Order': ['Opener 1', 'Opener 2', 'Middle Order'],
-    'Middle Order': ['Top Order', 'Finisher'],
-    'Finisher': ['Middle Order'],
-    'All-Rounder 1': ['Middle Order', 'Finisher', 'Fast Bowler 2', 'Spinner'],
-    'All-Rounder 2': ['Middle Order', 'Finisher', 'Fast Bowler 2', 'Spinner'],
-    'Fast Bowler 1': ['Fast Bowler 2'],
-    'Fast Bowler 2': ['Fast Bowler 1'],
-    'Spinner': ['All-Rounder 2']
-  };
-  return Boolean(map[role]?.includes(slot));
-}
-
-export function previewSlotFit(player, targetSlot) {
-  if (!player || player.isMystery) return 'unknown';
-  if (player.primaryRole === targetSlot) return 'perfect';
-  if (player.secondaryRoles?.includes(targetSlot)) return 'secondary';
-  if (isEmergencySlot(player.primaryRole, targetSlot)) return 'emergency';
-  return 'panic';
-}
-
-export function previewSlotScore(player, targetSlot, format, pitchCondition, roster, mult = 1) {
-  if (!player) return 0;
-  const base = getEffectiveRating(player, format);
-  const fit = previewSlotFit(player, targetSlot);
-  const fitMult =
-    fit === 'perfect' ? 1.0 : fit === 'secondary' ? 0.92 : fit === 'emergency' ? 0.65 : 0.35;
-  let score = base * fitMult;
-
-  if (pitchCondition === 'Green Seamer' && ['Fast Bowler 1', 'Fast Bowler 2'].includes(targetSlot)) score += 35;
-  else if (pitchCondition === 'Turning Track' && targetSlot === 'Spinner') score += 35;
-  else if (pitchCondition === 'Batting Highway' && ['Opener 1', 'Opener 2', 'Top Order'].includes(targetSlot)) score += 30;
-  else if (pitchCondition === 'Bouncy Track' && ['Wicket Keeper', 'Fast Bowler 1'].includes(targetSlot)) score += 20;
-
-  if (roster) {
-    const sameCountry = roster.filter((p) => p && p.country === player.country).length;
-    if (sameCountry >= 3) score += 20;
-    if ((targetSlot === 'Opener 1' || targetSlot === 'Opener 2') && roster[0] && roster[1]) {
-      if (roster[0].handedness !== roster[1].handedness) score += 20;
-    }
-  }
-  score = Math.min(score, 1000) * mult;
-  return Math.round(Math.min(score, 2000));
 }
 
 export const SPRING_CONFIG = { type: 'spring', stiffness: 280, damping: 24 };

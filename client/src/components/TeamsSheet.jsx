@@ -3,26 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Users, Columns2, Crown, Shield, RotateCcw, RefreshCw, Ban, Eye } from 'lucide-react';
 import {
   SLOTS,
+  SLOT_ACCENT,
   COUNTRY_META,
   getRoleHint,
   getShortName,
   SPRING_CONFIG
 } from '../utils/constants';
 import PlayerAvatar from './PlayerAvatar';
-
-const SLOT_ACCENT = [
-  'bg-amber-400',
-  'bg-amber-400',
-  'bg-amber-300',
-  'bg-amber-300',
-  'bg-emerald-400',
-  'bg-emerald-400',
-  'bg-orange-400',
-  'bg-cyan-400',
-  'bg-cyan-300',
-  'bg-rose-400',
-  'bg-rose-400'
-];
 
 export default function TeamsSheet({
   open,
@@ -320,6 +307,16 @@ export default function TeamsSheet({
                                   <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
                                     <div className="min-w-0 text-right">
                                       <div className="flex items-center justify-end gap-1">
+                                        {card.isDummy && (
+                                          <span className="px-1 py-[1px] rounded bg-rose-500/20 text-rose-300 text-[7px] font-extrabold uppercase leading-none shrink-0">
+                                            DUMMY
+                                          </span>
+                                        )}
+                                        {!card.isDummy && card.cardType === 'rare' && (
+                                          <span className="px-1 py-[1px] rounded bg-amber-400/25 text-amber-200 text-[7px] font-extrabold uppercase leading-none shrink-0">
+                                            RARE
+                                          </span>
+                                        )}
                                         {isC && (
                                           <span className="px-1 py-[1px] rounded bg-amber-400 text-[#0B0E14] text-[7.5px] font-extrabold uppercase inline-flex items-center gap-0.5 shrink-0 leading-none">
                                             <Crown className="w-2 h-2" /> C

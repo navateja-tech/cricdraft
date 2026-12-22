@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Users,
   RefreshCw,
+  RotateCcw,
   Volume2,
   VolumeX,
   ShieldAlert,
   Sparkles,
+  AlertTriangle,
   Flag
 } from 'lucide-react';
 import PlayerMiniCard from './PlayerMiniCard';
@@ -37,6 +39,7 @@ export default function DraftCardScreen({
   const [selectedCardId, setSelectedCardId] = useState(null);
   const [remainingMs, setRemainingMs] = useState(turnDurationMs);
   const [mysteryModal, setMysteryModal] = useState(null);
+  const [dummyModal, setDummyModal] = useState(null);
   const [recentPickSlot, setRecentPickSlot] = useState(null);
 
   // Card flip (Single Pass) & deck gather/spread shuffle (Reroll Pass) animation state
@@ -47,6 +50,7 @@ export default function DraftCardScreen({
 
   const prevMetaRef = useRef({ turnKey: '', ids: [] });
   const lastMysterySeqRef = useRef(0);
+  const lastDummySeqRef = useRef(0);
   const lastTickSecRef = useRef(-1);
 
   const players = roomState.players || [];
@@ -56,7 +60,7 @@ export default function DraftCardScreen({
   const isMyTurn = !isResigned && activePlayer?.id === socketId;
   const offeredCards = roomState.currentOfferedCards || [];
   const vetoedIds = roomState.vetoedCardIds || [];
-  const format = roomState.settings.format;
+  const gameMode = roomState.settings.gameMode;
   const isMysteryRound = roomState.settings.enableMysteryRound && roomState.round === 6;
 
   const selectedCard = offeredCards.find((c) => c.id === selectedCardId && !vetoedIds.includes(c.id)) || null;
@@ -137,6 +141,18 @@ export default function DraftCardScreen({
       return () => clearTimeout(t);
     }
   }, [roomState.lastMysteryReveal, sound]);
+
+  // Trigger dramatic Trap Dummy reveal when a player falls for a bluff card
+  useEffect(() => {
+    const reveal = roomState.lastDummyReveal;
+    if (reveal && reveal.seq !== lastDummySeqRef.current) {
+      lastDummySeqRef.current = reveal.seq;
+      setDummyModal(reveal);
+      sound.playVeto();
+      const t = setTimeout(() => setDummyModal(null), 2800);
+      return () => clearTimeout(t);
+    }
+  }, [roomState.lastDummyReveal, sound]);
 
   const timerPct = Math.max(0, Math.min(100, (remainingMs / turnDurationMs) * 100));
   const timerSec = Math.ceil(remainingMs / 1000);
@@ -281,30 +297,70 @@ export default function DraftCardScreen({
           </div>
         </div>
 
-        {/* Readable Round, Conditions & Token Badges */}
-        <div className="flex items-center justify-between gap-1.5 shrink-0">
+        {/* Clean Round & Remaining Passes Status Strip */}
+        <div className="flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="px-2 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-extrabold uppercase tracking-wider text-white shrink-0">
+            <span className="px-2 py-1 rounded-lg bg-white/[0.07] text-[10px] font-extrabold uppercase tracking-wider text-white shrink-0 tabular-nums">
               RD {roomState.round}/11
             </span>
-            <span className="text-[10px] font-semibold text-slate-400 truncate">
-              {format} • {roomState.settings.pitchCondition}
+            <span className="text-[10.5px] font-semibold text-slate-400 truncate">
+              {gameMode}
             </span>
-          </div>
-
-          <div className="flex items-center gap-1 shrink-0">
             {isMysteryRound && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/18 text-amber-300 text-[9px] font-extrabold uppercase tracking-wider animate-pulse">
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[8.5px] font-extrabold uppercase tracking-wider animate-pulse shrink-0">
                 <Sparkles className="w-2.5 h-2.5" />
-                Wildcard
+                R6
               </span>
             )}
-            <span className="px-2 py-0.5 rounded-full surface-inner text-[9px] font-bold text-slate-200 whitespace-nowrap">
-              {me?.singlePassesLeft ?? 0}× Single
-            </span>
-            <span className="px-2 py-0.5 rounded-full surface-inner text-[9px] font-bold text-amber-300 whitespace-nowrap">
-              {me?.triplePassesLeft ?? 0}× Reroll
-            </span>
+          </div>
+
+          {/* Crisp Remaining Pass Pills */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div
+              title="Remaining Single Passes"
+              className={`h-[26px] pl-2 pr-1.5 rounded-lg inline-flex items-center gap-1.5 ring-1 transition ${
+                (me?.singlePassesLeft ?? 0) > 0
+                  ? 'bg-[#141A25] ring-white/15 text-slate-100'
+                  : 'bg-white/[0.02] ring-white/[0.06] text-slate-600'
+              }`}
+            >
+              <RotateCcw className={`w-3 h-3 ${(me?.singlePassesLeft ?? 0) > 0 ? 'text-sky-300' : 'text-slate-600'}`} />
+              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                Single
+              </span>
+              <span
+                className={`min-w-[18px] h-[18px] px-1 rounded flex items-center justify-center font-display text-[13px] font-extrabold leading-none tabular-nums ${
+                  (me?.singlePassesLeft ?? 0) > 0
+                    ? 'bg-sky-500/20 text-sky-200'
+                    : 'bg-white/[0.05] text-slate-600'
+                }`}
+              >
+                {me?.singlePassesLeft ?? 0}
+              </span>
+            </div>
+
+            <div
+              title="Remaining Reroll Passes"
+              className={`h-[26px] pl-2 pr-1.5 rounded-lg inline-flex items-center gap-1.5 ring-1 transition ${
+                (me?.triplePassesLeft ?? 0) > 0
+                  ? 'bg-amber-500/[0.08] ring-amber-400/40 text-amber-100'
+                  : 'bg-white/[0.02] ring-white/[0.06] text-slate-600'
+              }`}
+            >
+              <RefreshCw className={`w-3 h-3 ${(me?.triplePassesLeft ?? 0) > 0 ? 'text-amber-300' : 'text-slate-600'}`} />
+              <span className="text-[9px] font-bold uppercase tracking-wider text-amber-200/75">
+                Reroll
+              </span>
+              <span
+                className={`min-w-[18px] h-[18px] px-1 rounded flex items-center justify-center font-display text-[13px] font-extrabold leading-none tabular-nums ${
+                  (me?.triplePassesLeft ?? 0) > 0
+                    ? 'bg-amber-400/25 text-amber-200'
+                    : 'bg-white/[0.05] text-slate-600'
+                }`}
+              >
+                {me?.triplePassesLeft ?? 0}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -449,8 +505,58 @@ export default function DraftCardScreen({
               </div>
               <div className="mt-2.5 text-xs font-semibold text-amber-200">
                 {mysteryModal.revealedPlayer.country} •{' '}
-                {getRoleHint(mysteryModal.revealedPlayer.primaryRole).label} •{' '}
-                {mysteryModal.revealedPlayer.handedness}
+                {getRoleHint(mysteryModal.revealedPlayer.primaryRole).label}
+                {mysteryModal.revealedPlayer.handedness ? ` • ${mysteryModal.revealedPlayer.handedness}` : ''}
+              </div>
+              {mysteryModal.revealedPlayer.isDummy && (
+                <div className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/25 ring-1 ring-rose-400/60 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
+                  <AlertTriangle className="w-3 h-3" />
+                  Trap Dummy • 9 pts!
+                </div>
+              )}
+              <div className="mt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
+                Tap anywhere to continue
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Trap Dummy Bluff Reveal Overlay */}
+      <AnimatePresence>
+        {dummyModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDummyModal(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 backdrop-blur-md px-6 cursor-pointer"
+          >
+            <motion.div
+              initial={{ scale: 0.78, rotate: -3 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0.88, opacity: 0 }}
+              transition={SPRING_CONFIG}
+              className="w-full max-w-[310px] rounded-3xl p-6 text-center bg-[#181016] ring-2 ring-rose-500/75 shadow-[0_0_55px_rgba(244,63,94,0.38)] relative overflow-hidden"
+            >
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-extrabold uppercase tracking-[0.18em] mb-3">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                Trap Exposed!
+              </div>
+              <div className="text-xs text-slate-300 mb-2">
+                {dummyModal.playerName} drafted a decoy into{' '}
+                <strong className="text-white">{dummyModal.slotName}</strong>
+              </div>
+              <div className="font-display text-4xl font-extrabold uppercase text-rose-200 leading-none mt-2">
+                {dummyModal.revealedPlayer?.name}
+              </div>
+              <div className="mt-3 px-4 py-2 rounded-2xl bg-rose-950/60 border border-dashed border-rose-400/50 inline-flex flex-col items-center">
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-rose-300">
+                  Dummy Card Rating
+                </span>
+                <span className="font-display text-5xl font-extrabold text-rose-400 leading-none mt-0.5">
+                  9
+                </span>
               </div>
               <div className="mt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
                 Tap anywhere to continue

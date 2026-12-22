@@ -13,8 +13,7 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
 - **5-Character Private Room Codes** (e.g., `CRK82`) displayed as a shareable VIP Match Pass ticket with one-tap copy confirmation.
 - **Customizable Match Conditions** (editable live by the host in the Waiting Lobby):
   - **Format:** `T20` | `ODI` | `Test`
-  - **Pitch Condition:** `Batting Highway` (`+30` Openers & Top Order), `Green Seamer` (`+35` Fast Bowlers), `Turning Track` (`+35` Spinner), `Bouncy Track` (`+20` Wicket Keeper & Fast Bowler 1)
-  - **Game Mode:** `Classic H2H` (all 273 stars), `Modern Stars` (214 ICC ranked & modern stars), `Legends` (59 all-time icons), `Worst XI` (lowest rating wins)
+  - **Game Mode (strict CSV pool filtering):** `Classic` (76 stars, 6 Rare + trap bluffs), `Rising Stars` (64 next-gen talents), `Legends` (64 icons, 9 Rare + trap bluffs), `IPL` (64 franchise heroes, 3 Rare + trap bluffs), `Worst XI` (60 cult flops — lowest score wins)
 - **Custom Token & Timer Controls:** Clean `−` / `+` steppers for **Turn Clock** (`10–60s`, default `25s`), **Single Passes** (`0–5`, default `2`), and **Reroll Passes** (`0–3`, default `1`), plus toggles for **Hold Token**, **Round 6 Wildcard Mystery Card**, and **Pre-Battle Slot Swap**.
 
 ### 3-Card Tactical Blind Draft
@@ -25,7 +24,7 @@ Draft 11 international cricketers blind from balanced 3-card deals, lock them in
   - **Single Pass:** Frosted `↺` icon on the top-right of each card replaces only that card (cannot immediately reappear on the same turn).
   - **Reroll Pass:** Rerolls all 3 dealt cards.
   - **Hold Token:** Opponent-only ban that locks out 1 of the active player's 3 options with a frosted red `HELD` stamp.
-- **Balanced 3-Section Mini Pitch Grid:** All 11 slots organized cleanly into **Top Order** (`3`), **Middle & All-Rounders** (`4`), and **Keeper & Bowling** (`4`).
+- **Official 11-Slot Lineup Sheet:** Ordered cleanly (`OP1, OP2, TP, MD1, MD2, WK, AR1, AR2, BOWL1, BOWL2, BOWL3`) matching `xi_draft_players_database_v9.csv` 1-to-1.
 - **Live Interactions:** `Teams` comparison bottom sheet (2-column for 1v1, horizontally scrollable table for 3–6 players), floating emoji reactions (`🔥`, `💀`, `😂`, `👏`), Web Audio SFX with mute toggle, mobile haptic vibration, and a **Resign** button with confirmation modal on every screen (in 3–6 player games, resigning forfeits only your seat while remaining managers keep playing).
 
 ### Tactical Intermission (25s)

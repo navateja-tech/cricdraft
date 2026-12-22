@@ -2,10 +2,15 @@ import crypto from 'crypto';
 import { PLAYERS } from './players.js';
 import {
   SLOTS,
+  MAX_RARE_PER_DEAL,
+  MAX_RARE_PER_SQUAD,
+  createEmptyDummyCard,
   calculateSlotBreakdown,
   calculateMomentumEarned,
   getOutOfPositionQuip
 } from './ratingEngine.js';
+
+export const GAME_MODES = ['Classic', 'Rising Stars', 'Legends', 'IPL', 'Worst XI'];
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 6;
@@ -72,25 +77,25 @@ function shuffle(arr) {
   return copy;
 }
 
-// Builds a deck large enough for 2-6 players (11 slots each + reroll buffer).
-// Keeps 100% unique cricketers whenever the pool fits; clones extra waves with unique IDs only when needed.
-function buildDeck(gameMode, playerCount = 2) {
-  let pool = PLAYERS;
-  if (gameMode === 'Modern Stars') {
-    pool = PLAYERS.filter((p) => p.era === 'modern');
-  } else if (gameMode === 'Legends') {
-    pool = PLAYERS.filter((p) => p.era === 'legend');
-  }
-  if (pool.length === 0) {
-    pool = PLAYERS;
+// Strict mode pool filtering: returns ONLY players from the selected mode (excluding dummy rows, which are kept separately for Rare_Trap_Chance bluffs).
+function buildModePools(gameMode, playerCount = 2) {
+  const safeMode = GAME_MODES.includes(gameMode) ? gameMode : 'Classic';
+  const modeAll = PLAYERS.filter((p) => p.mode === safeMode);
+  const realPool = modeAll.filter((p) => !p.isDummy);
+  const dummyPool = modeAll.filter((p) => p.isDummy);
+
+  const dummyTrapByName = new Map();
+  for (const d of dummyPool) {
+    dummyTrapByName.set(d.name, d);
   }
 
-  const needed = Math.max(24, playerCount * 11 + 8);
-  const deck = shuffle(pool);
+  const basePool = realPool.length > 0 ? realPool : PLAYERS.filter((p) => !p.isDummy);
+  const needed = Math.max(24, playerCount * 11 + 10);
+  const deck = shuffle(basePool);
   let wave = 2;
 
   while (deck.length < needed) {
-    const extraWave = shuffle(pool).map((p) => ({
+    const extraWave = shuffle(basePool).map((p) => ({
       ...p,
       id: `${p.id}#w${wave}`
     }));
@@ -98,13 +103,42 @@ function buildDeck(gameMode, playerCount = 2) {
     wave += 1;
   }
 
-  return deck;
+  return { deck, dummyTrapByName };
+}
+
+// If a dealt card has a Dummy trap twin in the active mode, roll its Rare_Trap_Chance (~0.10).
+// When triggered, swap in the Dummy trap card disguised visually as its real twin until picked!
+function maybeApplyDummyTrap(room, card) {
+  if (!card || card.isDummy || !room.dummyTrapByName) return card;
+  const trapBase = room.dummyTrapByName.get(card.name);
+  if (!trapBase) return card;
+  const chance = Number(trapBase.rareTrapChance) || 0;
+  if (chance <= 0 || Math.random() >= chance) return card;
+
+  const trapId = `${trapBase.id}#t${++room.trapSeq}`;
+  return {
+    ...trapBase,
+    id: trapId,
+    isTrap: true,
+    isDummy: true,
+    cardType: 'dummy',
+    // Used ONLY server-side to disguise unrevealed bluff card during DRAFTING
+    _disguiseAsRare: Boolean(card.isRare),
+    _disguiseRareTitle: card.rareTitle || null,
+    _disguiseRarityBadge: card.rarityBadge || null,
+    _disguiseCardType: card.cardType || 'standard',
+    _originalRealId: card.id
+  };
+}
+
+function countSquadRares(player) {
+  if (!player || !Array.isArray(player.roster)) return 0;
+  return player.roster.filter((c) => c && !c.isDummy && c.cardType === 'rare').length;
 }
 
 function sanitizeSettings(raw = {}) {
   const validFormats = ['T20', 'ODI', 'Test'];
-  const validPitches = ['Green Seamer', 'Turning Track', 'Batting Highway', 'Bouncy Track'];
-  const validModes = ['Classic H2H', 'Modern Stars', 'Legends', 'Worst XI'];
+  const validModes = GAME_MODES;
 
   const singlePasses = Number.isInteger(Number(raw.singlePasses))
     ? Math.max(0, Math.min(5, Number(raw.singlePasses)))
@@ -119,8 +153,7 @@ function sanitizeSettings(raw = {}) {
 
   return {
     format: validFormats.includes(raw.format) ? raw.format : 'T20',
-    pitchCondition: validPitches.includes(raw.pitchCondition) ? raw.pitchCondition : 'Batting Highway',
-    gameMode: validModes.includes(raw.gameMode) ? raw.gameMode : 'Classic H2H',
+    gameMode: validModes.includes(raw.gameMode) ? raw.gameMode : 'Classic',
     turnDurationSec,
     singlePasses,
     triplePasses,
@@ -150,45 +183,61 @@ function createPlayerState(socketId, name, sessionToken, settings) {
   };
 }
 
-// Deal 3 distinct cricketers (unique names) balanced across different primary roles whenever possible
+// Deal 3 distinct cricketers (unique names) balanced across primary roles.
+// Enforces Rare caps: max 1 Rare card per deal, and skips Rare cards if active player already has 3 Rares.
 function dealThreeCards(room, excludeIds = [], excludeNames = []) {
   const excludedIds = new Set(excludeIds);
   const excludedNames = new Set(excludeNames);
+  const active = room.players[room.activePlayerIndex];
+  const squadAtRareCap = countSquadRares(active) >= MAX_RARE_PER_SQUAD;
   const picked = [];
   const usedRoles = new Set();
   const usedNames = new Set();
+  let raresInDeal = 0;
 
-  // Pass 1: distinct primary roles + unique names excluding excludeIds/excludeNames
+  const canTakeRare = (candidate) => {
+    if (candidate.cardType !== 'rare') return true;
+    if (squadAtRareCap) return false;
+    return raresInDeal < MAX_RARE_PER_DEAL;
+  };
+
+  // Pass 1: distinct primary roles + unique names + Rare caps
   for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
     const candidate = room.deck[i];
     if (excludedIds.has(candidate.id) || excludedNames.has(candidate.name) || usedNames.has(candidate.name)) {
       continue;
     }
+    if (!canTakeRare(candidate)) continue;
     if (!usedRoles.has(candidate.primaryRole)) {
       picked.push(candidate);
       usedRoles.add(candidate.primaryRole);
       usedNames.add(candidate.name);
+      if (candidate.cardType === 'rare') raresInDeal += 1;
       room.deck.splice(i, 1);
     }
   }
 
-  // Pass 2: fill remaining with unique names excluding excludeIds/excludeNames
+  // Pass 2: fill remaining with unique names + Rare caps
   for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
     const candidate = room.deck[i];
     if (excludedIds.has(candidate.id) || excludedNames.has(candidate.name) || usedNames.has(candidate.name)) {
       continue;
     }
+    if (!canTakeRare(candidate)) continue;
     picked.push(candidate);
     usedNames.add(candidate.name);
+    if (candidate.cardType === 'rare') raresInDeal += 1;
     room.deck.splice(i, 1);
   }
 
-  // Pass 3: relax excludedNames if deck is tight
+  // Pass 3: relax excludedNames if deck is tight (still keep Rare cap per deal)
   for (let i = room.deck.length - 1; i >= 0 && picked.length < 3; i--) {
     const candidate = room.deck[i];
     if (excludedIds.has(candidate.id) || usedNames.has(candidate.name)) continue;
+    if (candidate.cardType === 'rare' && raresInDeal >= MAX_RARE_PER_DEAL) continue;
     picked.push(candidate);
     usedNames.add(candidate.name);
+    if (candidate.cardType === 'rare') raresInDeal += 1;
     room.deck.splice(i, 1);
   }
 
@@ -197,23 +246,26 @@ function dealThreeCards(room, excludeIds = [], excludeNames = []) {
     picked.push(room.deck.pop());
   }
 
+  // Roll Rare_Trap_Chance bluffs for eligible marquee cards (only outside Mystery mask)
+  const trapRolled = picked.map((c) => maybeApplyDummyTrap(room, c));
+
   // Apply Round 6 Mystery Mask server-side (zero leaks)
   const isMysteryTurn = room.settings.enableMysteryRound && room.round === 6;
   room.mysteryCardReal = null;
   room.mysteryCardPublicId = null;
 
-  if (isMysteryTurn && picked.length > 0) {
-    const maskIdx = Math.floor(Math.random() * picked.length);
-    const secretPlayer = picked[maskIdx];
+  if (isMysteryTurn && trapRolled.length > 0) {
+    const maskIdx = Math.floor(Math.random() * trapRolled.length);
+    const secretPlayer = trapRolled[maskIdx];
     room.mysteryCardReal = secretPlayer;
     room.mysteryCardPublicId = `mystery-r6-p${room.activePlayerIndex}`;
-    picked[maskIdx] = {
+    trapRolled[maskIdx] = {
       id: room.mysteryCardPublicId,
       isMystery: true
     };
   }
 
-  room.currentOfferedCards = picked;
+  room.currentOfferedCards = trapRolled;
   room.vetoedCardIds = [];
   room.turnExcludedIds = [];
   room.turnExcludedNames = [];
@@ -228,9 +280,18 @@ function getRealCard(room, cardId) {
 
 function returnCardToDeck(room, cardOrPublic) {
   const real = cardOrPublic.isMystery ? room.mysteryCardReal : cardOrPublic;
-  if (real && !room.deck.some((d) => d.id === real.id)) {
-    room.deck.push(real);
-    room.deck = shuffle(room.deck);
+  if (real) {
+    // If a trap dummy card is returned unpicked, return its real counterpart to the deck (never pollute deck with trap clones)
+    if (real.isDummy && real.isTrap) {
+      const twin = room.modeBasePool?.find((p) => p.name === real.name && !p.isDummy);
+      if (twin && !room.deck.some((d) => d.name === twin.name)) {
+        room.deck.push({ ...twin });
+        room.deck = shuffle(room.deck);
+      }
+    } else if (!room.deck.some((d) => d.id === real.id)) {
+      room.deck.push(real);
+      room.deck = shuffle(room.deck);
+    }
   }
   if (cardOrPublic.isMystery) {
     room.mysteryCardReal = null;
@@ -238,15 +299,58 @@ function returnCardToDeck(room, cardOrPublic) {
   }
 }
 
-function stripRatingFields(card) {
+// Strips private/blind fields during DRAFTING & TACTICAL.
+// Also masks unrevealed trap dummy cards as their twin so clients cannot inspect DevTools to dodge traps!
+function stripRatingFields(card, { maskTrap = false } = {}) {
   if (!card || card.isMystery) return card;
-  const { baseRating, formatModifiers, iccRatings, source, ...publicCard } = card;
+  const {
+    positionRatings,
+    baseRating,
+    rareTrapChance,
+    rarityMultiplier,
+    _disguiseAsRare,
+    _disguiseRareTitle,
+    _disguiseRarityBadge,
+    _disguiseCardType,
+    _originalRealId,
+    ...publicCard
+  } = card;
+
+  if (maskTrap && publicCard.isDummy && publicCard.isTrap) {
+    return {
+      ...publicCard,
+      cardType: _disguiseCardType || 'standard',
+      isRare: Boolean(_disguiseAsRare),
+      rareTitle: _disguiseRareTitle || null,
+      rarityBadge: _disguiseRarityBadge || null,
+      isDummy: false,
+      isTrap: false
+    };
+  }
   return publicCard;
 }
 
 export function getSanitizedRoom(room, viewerSessionToken = null) {
   const isRevealOrResults = room.status === 'REVEAL' || room.status === 'RESULTS';
-  const sanitizeCard = isRevealOrResults ? (c) => c : stripRatingFields;
+  const sanitizeOffered = isRevealOrResults
+    ? (c) => stripRatingFields(c, { maskTrap: false })
+    : (c) => stripRatingFields(c, { maskTrap: true });
+  const sanitizeRosterCard = (c) => {
+    if (!c) return null;
+    if (isRevealOrResults) {
+      const {
+        _disguiseAsRare,
+        _disguiseRareTitle,
+        _disguiseRarityBadge,
+        _disguiseCardType,
+        _originalRealId,
+        ...clean
+      } = c;
+      return clean;
+    }
+    return stripRatingFields(c, { maskTrap: false });
+  };
+
   return {
     roomCode: room.roomCode,
     status: room.status,
@@ -257,18 +361,24 @@ export function getSanitizedRoom(room, viewerSessionToken = null) {
     round: room.round,
     activePlayerIndex: room.activePlayerIndex,
     timerEndsAt: room.timerEndsAt,
-    currentOfferedCards: room.currentOfferedCards.map(sanitizeCard),
+    currentOfferedCards: room.currentOfferedCards.map(sanitizeOffered),
     vetoedCardIds: room.vetoedCardIds,
     lastMysteryReveal: room.lastMysteryReveal
       ? {
           ...room.lastMysteryReveal,
-          revealedPlayer: sanitizeCard(room.lastMysteryReveal.revealedPlayer)
+          revealedPlayer: sanitizeRosterCard(room.lastMysteryReveal.revealedPlayer)
+        }
+      : null,
+    lastDummyReveal: room.lastDummyReveal
+      ? {
+          ...room.lastDummyReveal,
+          revealedPlayer: sanitizeRosterCard(room.lastDummyReveal.revealedPlayer)
         }
       : null,
     lastPickEvent: room.lastPickEvent
       ? {
           ...room.lastPickEvent,
-          playerCard: sanitizeCard(room.lastPickEvent.playerCard)
+          playerCard: sanitizeRosterCard(room.lastPickEvent.playerCard)
         }
       : null,
     players: room.players.map((p) => {
@@ -276,7 +386,7 @@ export function getSanitizedRoom(room, viewerSessionToken = null) {
       return {
         id: p.id,
         name: p.name,
-        roster: p.roster.map((c) => (c ? sanitizeCard(c) : null)),
+        roster: p.roster.map(sanitizeRosterCard),
         singlePassesLeft: p.singlePassesLeft,
         triplePassesLeft: p.triplePassesLeft,
         vetoAvailable: p.vetoAvailable,
@@ -321,8 +431,12 @@ export function createRoom({ hostId, playerName, sessionToken, settings }) {
     mysteryCardReal: null,
     mysteryCardPublicId: null,
     lastMysteryReveal: null,
+    lastDummyReveal: null,
     lastPickEvent: null,
     deck: [],
+    modeBasePool: [],
+    dummyTrapByName: new Map(),
+    trapSeq: 0,
     players: [host],
     revealState: null
   };
@@ -384,8 +498,13 @@ export function startGame(io, room, socketId) {
   room.round = 1;
   room.activePlayerIndex = 0;
   room.lastMysteryReveal = null;
+  room.lastDummyReveal = null;
   room.lastPickEvent = null;
-  room.deck = buildDeck(room.settings.gameMode, room.players.length);
+  room.trapSeq = 0;
+  const { deck, dummyTrapByName } = buildModePools(room.settings.gameMode, room.players.length);
+  room.deck = deck;
+  room.modeBasePool = PLAYERS.filter((p) => p.mode === room.settings.gameMode && !p.isDummy);
+  room.dummyTrapByName = dummyTrapByName;
   room.revealState = null;
 
   for (const p of room.players) {
@@ -473,6 +592,7 @@ function handleTurnTimeout(io, room) {
   let bestSlot = openSlots[0];
   let bestScore = -1;
 
+  const isWorstXI = room.settings.gameMode === 'Worst XI';
   for (const offered of availableCards) {
     const real = getRealCard(room, offered.id);
     if (!real) continue;
@@ -480,8 +600,7 @@ function handleTurnTimeout(io, room) {
       const score = calculateSlotBreakdown({
         player: real,
         targetSlot: SLOTS[slotIdx],
-        format: room.settings.format,
-        pitchCondition: room.settings.pitchCondition,
+        isWorstXI,
         roster: active.roster
       }).finalScore;
       if (score > bestScore) {
@@ -550,6 +669,15 @@ export function pickCardSlot(io, room, socketId, cardId, slotIndex, isAuto = fal
       slotName: SLOTS[slotIndex],
       revealedPlayer: realPlayer
     };
+  } else if (realPlayer.isDummy && realPlayer.isTrap) {
+    room.lastDummyReveal = {
+      seq: Date.now(),
+      playerName: active.name,
+      playerIndex: room.activePlayerIndex,
+      slotIndex,
+      slotName: SLOTS[slotIndex],
+      revealedPlayer: realPlayer
+    };
   }
 
   advanceDraftTurn(io, room);
@@ -586,9 +714,23 @@ export function singlePass(io, room, socketId, cardId) {
     ...currentRealCards.map((c) => c.name)
   ]);
 
-  let replacementIdx = room.deck.findIndex(
-    (p) => !excludedIds.has(p.id) && !excludedNames.has(p.name)
-  );
+  const currentRaresInDeal = room.currentOfferedCards.filter(
+    (c, i) => i !== idx && !c.isMystery && c.cardType === 'rare'
+  ).length;
+  const squadAtRareCap = countSquadRares(active) >= MAX_RARE_PER_SQUAD;
+
+  let replacementIdx = room.deck.findIndex((p) => {
+    if (excludedIds.has(p.id) || excludedNames.has(p.name)) return false;
+    if (p.cardType === 'rare' && (squadAtRareCap || currentRaresInDeal >= MAX_RARE_PER_DEAL)) {
+      return false;
+    }
+    return true;
+  });
+  if (replacementIdx === -1) {
+    replacementIdx = room.deck.findIndex(
+      (p) => !excludedIds.has(p.id) && !excludedNames.has(p.name)
+    );
+  }
   if (replacementIdx === -1) {
     replacementIdx = room.deck.findIndex((p) => !excludedIds.has(p.id));
   }
@@ -596,7 +738,8 @@ export function singlePass(io, room, socketId, cardId) {
     return { error: 'No fresh players left in the deck to swap.' };
   }
 
-  const [newCard] = room.deck.splice(replacementIdx, 1);
+  const [rawNewCard] = room.deck.splice(replacementIdx, 1);
+  const newCard = maybeApplyDummyTrap(room, rawNewCard);
   returnCardToDeck(room, oldEntry);
   room.currentOfferedCards[idx] = newCard;
   active.singlePassesLeft -= 1;
@@ -790,21 +933,29 @@ function finalizeTacticalPhase(io, room) {
   if (room.status !== 'TACTICAL') return;
   clearRoomTimer(room.roomCode);
 
+  const isWorstXI = room.settings.gameMode === 'Worst XI';
   for (const p of room.players) {
     if (!p.resigned) {
+      // Defensive XI validation: pad any null/missing slot with an empty Dummy card (rating 0)
+      for (let i = 0; i < 11; i++) {
+        if (!p.roster[i]) {
+          p.roster[i] = createEmptyDummyCard(i, room.settings.gameMode);
+        }
+      }
       const scores = p.roster.map((card, idx) => ({
         idx,
+        isDummy: Boolean(card?.isDummy),
         score: calculateSlotBreakdown({
           player: card,
           targetSlot: SLOTS[idx],
-          format: room.settings.format,
-          pitchCondition: room.settings.pitchCondition,
+          isWorstXI,
           roster: p.roster
         }).adjustedBeforeCaptain
       }));
-      scores.sort((a, b) =>
-        room.settings.gameMode === 'Worst XI' ? a.score - b.score : b.score - a.score
-      );
+      scores.sort((a, b) => {
+        if (a.isDummy !== b.isDummy) return a.isDummy ? 1 : -1;
+        return isWorstXI ? a.score - b.score : b.score - a.score;
+      });
       if (p.captainIndex === null) p.captainIndex = scores[0]?.idx ?? 0;
       if (p.viceCaptainIndex === null || p.viceCaptainIndex === p.captainIndex) {
         p.viceCaptainIndex = scores.find((s) => s.idx !== p.captainIndex)?.idx ?? 1;
@@ -967,15 +1118,15 @@ function revealNextSlot(io, room, slotIndex) {
   }
 
   const slotName = SLOTS[slotIndex];
+  const isWorstXI = room.settings.gameMode === 'Worst XI';
   const cards = room.players.map((p) => p.roster[slotIndex]);
   const breakdowns = room.players.map((p) =>
     calculateSlotBreakdown({
       player: p.roster[slotIndex],
       targetSlot: slotName,
-      format: room.settings.format,
-      pitchCondition: room.settings.pitchCondition,
       isCaptain: p.captainIndex === slotIndex,
       isViceCaptain: p.viceCaptainIndex === slotIndex,
+      isWorstXI,
       roster: p.roster
     })
   );
@@ -1226,9 +1377,9 @@ function computeAwards(room) {
       }
     }
 
-    // Worst Panic Pick (lowest active slot score)
+    // Worst Panic Pick (exclude Dummy cards from real-player leaderboards/awards)
     for (let i = 0; i < room.players.length; i++) {
-      if (r.resigned?.[i] || !r.cards[i]) continue;
+      if (r.resigned?.[i] || !r.cards[i] || r.cards[i].isDummy) continue;
       const score = r.baseScore[i];
       if (!worstPanicPick || score < worstPanicPick.score) {
         worstPanicPick = {
@@ -1380,8 +1531,12 @@ export function rematchRoom(io, room) {
   room.mysteryCardReal = null;
   room.mysteryCardPublicId = null;
   room.lastMysteryReveal = null;
+  room.lastDummyReveal = null;
   room.lastPickEvent = null;
   room.deck = [];
+  room.modeBasePool = [];
+  room.dummyTrapByName = new Map();
+  room.trapSeq = 0;
   room.revealState = null;
 
   for (const p of room.players) {

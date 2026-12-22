@@ -1,8614 +1,11361 @@
-// Combined player database (100% with verified real Sportmonks portraits):
-// - Live ICC Men's ranked stars from https://iccrankings.in/ (Test, ODI & T20I)
-// - Curated all-time Legends & fan favorites with calibrated ratings
-// - Real player cutout photos & country flags matched from players_data_with_all_info.csv (Sportmonks CDN)
-// Note: iccRatings, baseRating, formatModifiers, and source are stripped server-side during DRAFTING & TACTICAL.
+// Generated from xi_draft_players_database_v9.csv (344 rows).
+// Modes: Classic, Rising Stars, Legends, IPL, Worst XI
+// Positional rating columns: OP1, OP2, TP, MD1, MD2, WK, AR1, AR2, BOWL1, BOWL2, BOWL3
+// Card types: 'standard' | 'rare' | 'dummy' (dummy rows are trap bluff cards with Rare_Trap_Chance = 0.1)
+// Note: positionRatings, baseRating, rareTrapChance, rarityMultiplier, and unrevealed trap flags
+// are stripped server-side during DRAFTING & TACTICAL phases.
 
 export const PLAYERS = [
   {
-    "id": "harry-brook",
-    "name": "Harry Brook",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -2,
-      "ODI": -68,
-      "Test": 70
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/3734.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 6,
-          "points": 783
-        },
-        "ODI": {
-          "rank": null,
-          "points": 634
-        },
-        "Test": {
-          "rank": 1,
-          "points": 861
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "joe-root",
-    "name": "Joe Root",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 884,
-    "formatModifiers": {
-      "T20": -89,
-      "ODI": -47,
-      "Test": 46
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/138.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 11,
-          "points": 645
-        },
-        "Test": {
-          "rank": 2,
-          "points": 816
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": 13,
-          "points": 200
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "temba-bavuma",
-    "name": "Temba Bavuma",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 829,
-    "formatModifiers": {
-      "T20": -47,
-      "ODI": -88,
-      "Test": 88
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/651.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 42,
-          "points": 534
-        },
-        "Test": {
-          "rank": 3,
-          "points": 799
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "steve-smith",
-    "name": "Steve Smith",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 898,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/768.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 4,
-          "points": 775
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "travis-head",
-    "name": "Travis Head",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 827,
-    "formatModifiers": {
-      "T20": -27,
-      "ODI": -37,
-      "Test": 64
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/26.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 16,
-          "points": 646
-        },
-        "ODI": {
-          "rank": 21,
-          "points": 591
-        },
-        "Test": {
-          "rank": 5,
-          "points": 766
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": 47,
-          "points": 88
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "rishabh-pant",
-    "name": "Rishabh Pant",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 867,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/53.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 6,
-          "points": 735
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "shubman-gill",
-    "name": "Shubman Gill",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 909,
-    "formatModifiers": {
-      "T20": -79,
-      "ODI": 56,
-      "Test": -57
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/3362.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 1,
-          "points": 794
-        },
-        "Test": {
-          "rank": 7,
-          "points": 716
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "rahmat-shah",
-    "name": "Rahmat Shah",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 809,
-    "formatModifiers": {
-      "T20": -95,
-      "ODI": -40,
-      "Test": 40
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/296.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 32,
-          "points": 566
-        },
-        "Test": {
-          "rank": 8,
-          "points": 712
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "rachin-ravindra",
-    "name": "Rachin Ravindra",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 784,
-    "formatModifiers": {
-      "T20": -32,
-      "ODI": -33,
-      "Test": 64
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/5594.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 37,
-          "points": 545
-        },
-        "Test": {
-          "rank": 9,
-          "points": 711
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 35,
-          "points": 117
-        },
-        "ODI": {
-          "rank": null,
-          "points": 131
-        },
-        "Test": {
-          "rank": null,
-          "points": 123
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "daryl-mitchell",
-    "name": "Daryl Mitchell",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 900,
-    "formatModifiers": {
-      "T20": -84,
-      "ODI": 51,
-      "Test": -52
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/5678.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 778
-        },
-        "Test": {
-          "rank": 10,
-          "points": 710
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "glenn-phillips",
-    "name": "Glenn Phillips",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 791,
-    "formatModifiers": {
-      "T20": -7,
-      "ODI": -47,
-      "Test": 53
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/216.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 22,
-          "points": 623
-        },
-        "ODI": {
-          "rank": 40,
-          "points": 537
-        },
-        "Test": {
-          "rank": 11,
-          "points": 706
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 46,
-          "points": 97
-        },
-        "Test": {
-          "rank": 12,
-          "points": 202
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "saud-shakeel",
-    "name": "Saud Shakeel",
-    "country": "PAK",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 840,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/1472.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 12,
-          "points": 700
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "yashasvi-jaiswal",
-    "name": "Yashasvi Jaiswal",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 825,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/6820.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 13,
-          "points": 681
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "aiden-markram",
-    "name": "Aiden Markram",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 773,
-    "formatModifiers": {
-      "T20": -18,
-      "ODI": -32,
-      "Test": 51
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/66.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": null,
-          "points": 580
-        },
-        "ODI": {
-          "rank": 43,
-          "points": 533
-        },
-        "Test": {
-          "rank": null,
-          "points": 680
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 39,
-          "points": 109
-        },
-        "ODI": {
-          "rank": 40,
-          "points": 133
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "devon-conway",
-    "name": "Devon Conway",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 824,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/4817.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 680
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "kamindu-mendis",
-    "name": "Kamindu Mendis",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 818,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/914.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 16,
-          "points": 672
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "wiaan-mulder",
-    "name": "Wiaan Mulder",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 922,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/6107.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 17,
-          "points": 669
-        }
-      },
-      "bowling": {
-        "Test": {
-          "rank": null,
-          "points": 612
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 2,
-          "points": 409
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "cameron-green",
-    "name": "Cameron Green",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 781,
-    "formatModifiers": {
-      "T20": -32,
-      "ODI": -103,
-      "Test": 32
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/630.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 43,
-          "points": 543
-        },
-        "Test": {
-          "rank": 18,
-          "points": 666
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 36,
-          "points": 114
-        },
-        "Test": {
-          "rank": 21,
-          "points": 159
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "babar-azam",
-    "name": "Babar Azam",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 794,
-    "formatModifiers": {
-      "T20": -74,
-      "ODI": 57,
-      "Test": 17
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/8.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 50,
-          "points": 528
-        },
-        "ODI": {
-          "rank": 9,
-          "points": 661
-        },
-        "Test": {
-          "rank": 19,
-          "points": 663
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "kl-rahul",
-    "name": "KL Rahul",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 819,
-    "formatModifiers": {
-      "T20": -126,
-      "ODI": 9,
-      "Test": -10
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/47.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 12,
-          "points": 635
-        },
-        "Test": {
-          "rank": null,
-          "points": 661
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "alex-carey",
-    "name": "Alex Carey",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 808,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/37.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 659
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "jamie-smith",
-    "name": "Jamie Smith",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 808,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/3815.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 659
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "ryan-rickelton",
-    "name": "Ryan Rickelton",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 785,
-    "formatModifiers": {
-      "T20": -22,
-      "ODI": -114,
-      "Test": 21
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/662.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 29,
-          "points": 591
-        },
-        "Test": {
-          "rank": 24,
-          "points": 657
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "towhid-hridoy",
-    "name": "Towhid Hridoy",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 774,
-    "formatModifiers": {
-      "T20": -24,
-      "ODI": -1,
-      "Test": 25
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/1127.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 33,
-          "points": 572
-        },
-        "ODI": {
-          "rank": null,
-          "points": 571
-        },
-        "Test": {
-          "rank": 25,
-          "points": 648
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "dhananjaya-de-silva",
-    "name": "Dhananjaya de Silva",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 795,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/171.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 26,
-          "points": 642
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 142
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "dinesh-chandimal",
-    "name": "Dinesh Chandimal",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 793,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/180.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 27,
-          "points": 640
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "henry-nicholls",
-    "name": "Henry Nicholls",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 792,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/206.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 28,
-          "points": 639
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "ben-duckett",
-    "name": "Ben Duckett",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 858,
-    "formatModifiers": {
-      "T20": -62,
-      "ODI": 73,
-      "Test": -73
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/670.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 4,
-          "points": 754
-        },
-        "Test": {
-          "rank": 29,
-          "points": 630
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "litton-das",
-    "name": "Litton Das",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 784,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/253.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 30,
-          "points": 628
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "mushfiqur-rahim",
-    "name": "Mushfiqur Rahim",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 781,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/256.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 31,
-          "points": 624
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "devdutt-padikkal",
-    "name": "Devdutt Padikkal",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 773,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/4931.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 32,
-          "points": 614
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "pathum-nissanka",
-    "name": "Pathum Nissanka",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 799,
-    "formatModifiers": {
-      "T20": 51,
-      "ODI": -23,
-      "Test": -28
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/6403.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 11,
-          "points": 720
-        },
-        "ODI": {
-          "rank": 27,
-          "points": 574
-        },
-        "Test": {
-          "rank": 33,
-          "points": 611
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "ravindra-jadeja",
-    "name": "Ravindra Jadeja",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 832,
-    "formatModifiers": {
-      "T20": -47,
-      "ODI": -89,
-      "Test": 88
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/55.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 34,
-          "points": 608
-        }
-      },
-      "bowling": {
-        "Test": {
-          "rank": 19,
-          "points": 668
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 27,
-          "points": 147
-        },
-        "Test": {
-          "rank": 3,
-          "points": 406
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "kusal-mendis",
-    "name": "Kusal Mendis",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 801,
-    "formatModifiers": {
-      "T20": -16,
-      "ODI": 61,
-      "Test": -44
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/166.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 21,
-          "points": 624
-        },
-        "ODI": {
-          "rank": 8,
-          "points": 674
-        },
-        "Test": {
-          "rank": 35,
-          "points": 594
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "mohammad-rizwan",
-    "name": "Mohammad Rizwan",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 744,
-    "formatModifiers": {
-      "T20": -132,
-      "ODI": -4,
-      "Test": 3
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/20.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 44,
-          "points": 532
-        },
-        "Test": {
-          "rank": 36,
-          "points": 581
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "shan-masood",
-    "name": "Shan Masood",
-    "country": "PAK",
-    "handedness": "LHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 742,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/797.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 38,
-          "points": 574
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "tom-blundell",
-    "name": "Tom Blundell",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 739,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/211.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 39,
-          "points": 571
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "justin-greaves",
-    "name": "Justin Greaves",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 812,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/730.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 40,
-          "points": 563
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": 9,
-          "points": 229
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "tom-latham",
-    "name": "Tom Latham",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 732,
-    "formatModifiers": {
-      "T20": -132,
-      "ODI": -132,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/205.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 41,
-          "points": 561
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "david-bedingham",
-    "name": "David Bedingham",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 730,
-    "formatModifiers": {
-      "T20": -130,
-      "ODI": -130,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/6044.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 42,
-          "points": 559
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "dhruv-jurel",
-    "name": "Dhruv Jurel",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 729,
-    "formatModifiers": {
-      "T20": -129,
-      "ODI": -129,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/8391.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 43,
-          "points": 558
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "ollie-pope",
-    "name": "Ollie Pope",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 729,
-    "formatModifiers": {
-      "T20": -129,
-      "ODI": -129,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/147.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 44,
-          "points": 557
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "shai-hope",
-    "name": "Shai Hope",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 832,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": 61,
-      "Test": -105
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/109.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 8,
-          "points": 759
-        },
-        "ODI": {
-          "rank": 7,
-          "points": 710
-        },
-        "Test": {
-          "rank": null,
-          "points": 555
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "marnus-labuschagne",
-    "name": "Marnus Labuschagne",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 727,
-    "formatModifiers": {
-      "T20": -127,
-      "ODI": -127,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/29.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 555
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "tony-de-zorzi",
-    "name": "Tony de Zorzi",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 725,
-    "formatModifiers": {
-      "T20": -125,
-      "ODI": -125,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/691.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 553
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "marques-ackerman",
-    "name": "Marques Ackerman",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 725,
-    "formatModifiers": {
-      "T20": -125,
-      "ODI": -125,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/6191.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": null,
-          "points": 553
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "craig-ervine",
-    "name": "Craig Ervine",
-    "country": "ZIM",
-    "handedness": "LHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 720,
-    "formatModifiers": {
-      "T20": -120,
-      "ODI": -120,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/85.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "Test": {
-          "rank": 50,
-          "points": 546
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "virat-kohli",
+    "id": "classic-virat-kohli-rare",
+    "mode": "Classic",
     "name": "Virat Kohli",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
+    "primaryRoleCode": "TP",
     "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 951,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
+    "positionRatings": {
+      "OP1": 880,
+      "OP2": 865,
+      "TP": 960,
+      "MD1": 935,
+      "MD2": 870,
+      "WK": 580,
+      "AR1": 710,
+      "AR2": 620,
+      "BOWL1": 420,
+      "BOWL2": 410,
+      "BOWL3": 450
     },
-    "era": "modern",
+    "baseRating": 960,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/46.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 778
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Chase Master",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "ibrahim-zadran",
-    "name": "Ibrahim Zadran",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 864,
-    "formatModifiers": {
-      "T20": -66,
-      "ODI": 65,
-      "Test": -70
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/375.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 17,
-          "points": 643
-        },
-        "ODI": {
-          "rank": 5,
-          "points": 752
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "rohit-sharma",
+    "id": "classic-rohit-sharma-standard",
+    "mode": "Classic",
     "name": "Rohit Sharma",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
+    "primaryRoleCode": "OP1",
     "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 923,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
+    "positionRatings": {
+      "OP1": 945,
+      "OP2": 935,
+      "TP": 890,
+      "MD1": 845,
+      "MD2": 800,
+      "WK": 540,
+      "AR1": 680,
+      "AR2": 600,
+      "BOWL1": 430,
+      "BOWL2": 415,
+      "BOWL3": 440
     },
-    "era": "modern",
+    "baseRating": 945,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/278.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 6,
-          "points": 745
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "tom-banton",
-    "name": "Tom Banton",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 780,
-    "formatModifiers": {
-      "T20": -48,
-      "ODI": 47,
-      "Test": -88
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/3497.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 41,
-          "points": 546
-        },
-        "ODI": {
-          "rank": null,
-          "points": 634
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "rahmanullah-gurbaz",
-    "name": "Rahmanullah Gurbaz",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 794,
-    "formatModifiers": {
-      "T20": -21,
-      "ODI": 20,
-      "Test": -115
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/344.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 26,
-          "points": 606
-        },
-        "ODI": {
-          "rank": 17,
-          "points": 618
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "quinton-de-kock",
-    "name": "Quinton de Kock",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 767,
-    "formatModifiers": {
-      "T20": -46,
-      "ODI": 46,
-      "Test": -89
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/77.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 49,
-          "points": 529
-        },
-        "ODI": {
-          "rank": 18,
-          "points": 617
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "sikandar-raza",
-    "name": "Sikandar Raza",
-    "country": "ZIM",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 920,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": -36,
-      "Test": -100
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/350.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 38,
-          "points": 552
-        },
-        "ODI": {
-          "rank": 19,
-          "points": 603
-        }
-      },
-      "bowling": {
-        "T20": {
-          "rank": 29,
-          "points": 600
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 1,
-          "points": 331
-        },
-        "ODI": {
-          "rank": 2,
-          "points": 288
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "harry-tector",
-    "name": "Harry Tector",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 770,
-    "formatModifiers": {
-      "T20": -31,
-      "ODI": 30,
-      "Test": -105
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/5705.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 20,
-          "points": 602
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 41,
-          "points": 104
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "shreyas-iyer",
-    "name": "Shreyas Iyer",
+    "id": "classic-shubman-gill-standard",
+    "mode": "Classic",
+    "name": "Shubman Gill",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 839,
-    "formatModifiers": {
-      "T20": 50,
-      "ODI": -50,
-      "Test": -85
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/2813.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 7,
-          "points": 777
-        },
-        "ODI": {
-          "rank": null,
-          "points": 589
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "azmatullah-omarzai",
-    "name": "Azmatullah Omarzai",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 931,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 24,
-      "Test": -111
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/343.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 589
-        }
-      },
-      "bowling": {
-        "T20": {
-          "rank": 48,
-          "points": 549
-        },
-        "ODI": {
-          "rank": null,
-          "points": 610
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 3,
-          "points": 279
-        },
-        "ODI": {
-          "rank": 1,
-          "points": 359
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "charith-asalanka",
-    "name": "Charith Asalanka",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 789,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/21945.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 589
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": 24,
-          "points": 155
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "matthew-breetzke",
-    "name": "Matthew Breetzke",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 784,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/6071.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 25,
-          "points": 583
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "will-young",
-    "name": "Will Young",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 773,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/4631.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 571
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "tanzid-hasan",
-    "name": "Tanzid Hasan",
-    "country": "BAN",
-    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
     "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 788,
-    "formatModifiers": {
-      "T20": 17,
-      "ODI": -17,
-      "Test": -118
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 920,
+      "TP": 895,
+      "MD1": 830,
+      "MD2": 780,
+      "WK": 520,
+      "AR1": 640,
+      "AR2": 580,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 390
     },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/8427.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 14,
-          "points": 653
-        },
-        "ODI": {
-          "rank": null,
-          "points": 568
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/3362.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "paul-stirling",
-    "name": "Paul Stirling",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 768,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/360.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 33,
-          "points": 565
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "curtis-campher",
-    "name": "Curtis Campher",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 791,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/16326.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 35,
-          "points": 554
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 195
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "fakhar-zaman",
-    "name": "Fakhar Zaman",
-    "country": "PAK",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 754,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/6.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 36,
-          "points": 548
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "scott-edwards",
-    "name": "Scott Edwards",
-    "country": "NED",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 750,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/5693.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 38,
-          "points": 544
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nl.png"
-  },
-  {
-    "id": "mitchell-marsh",
-    "name": "Mitchell Marsh",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 828,
-    "formatModifiers": {
-      "T20": 79,
-      "ODI": -80,
-      "Test": -56
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/31.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 5,
-          "points": 804
-        },
-        "ODI": {
-          "rank": 39,
-          "points": 541
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 48,
-          "points": 90
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "josh-inglis",
-    "name": "Josh Inglis",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Finisher",
-      "Middle Order"
-    ],
-    "baseRating": 738,
-    "formatModifiers": {
-      "T20": -6,
-      "ODI": 5,
-      "Test": -130
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/623.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 42,
-          "points": 545
-        },
-        "ODI": {
-          "rank": 41,
-          "points": 536
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "david-miller",
-    "name": "David Miller",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 733,
-    "formatModifiers": {
-      "T20": -133,
-      "ODI": 0,
-      "Test": -133
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/79.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 45,
-          "points": 524
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "will-jacks",
-    "name": "Will Jacks",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 826,
-    "formatModifiers": {
-      "T20": 42,
-      "ODI": -43,
-      "Test": -93
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/3806.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 46,
-          "points": 521
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 7,
-          "points": 239
-        },
-        "ODI": {
-          "rank": 14,
-          "points": 187
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "gerhard-erasmus",
-    "name": "Gerhard Erasmus",
-    "country": "NAM",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 805,
-    "formatModifiers": {
-      "T20": 38,
-      "ODI": -39,
-      "Test": -97
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/8697.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 518
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 8,
-          "points": 213
-        },
-        "ODI": {
-          "rank": 19,
-          "points": 170
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/na.png"
-  },
-  {
-    "id": "milind-kumar",
-    "name": "Milind Kumar",
-    "country": "USA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 787,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/4937.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": null,
-          "points": 518
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": 12,
-          "points": 191
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "jos-buttler",
-    "name": "Jos Buttler",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 798,
-    "formatModifiers": {
-      "T20": 73,
-      "ODI": -73,
-      "Test": -62
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/143.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 9,
-          "points": 750
-        },
-        "ODI": {
-          "rank": 49,
-          "points": 515
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "hashmatullah-shahidi",
-    "name": "Hashmatullah Shahidi",
-    "country": "AFG",
-    "handedness": "LHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 720,
-    "formatModifiers": {
-      "T20": -120,
-      "ODI": 0,
-      "Test": -120
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/301.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "ODI": {
-          "rank": 50,
-          "points": 509
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "abhishek-sharma",
-    "name": "Abhishek Sharma",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 965,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/3338.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 1,
-          "points": 889
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 18,
-          "points": 164
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "sahibzada-farhan",
-    "name": "Sahibzada Farhan",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 961,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/270.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 2,
-          "points": 883
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "ishan-kishan",
-    "name": "Ishan Kishan",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 947,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/3122.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 3,
-          "points": 862
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "dewald-brevis",
-    "name": "Dewald Brevis",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 922,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/35309.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 4,
-          "points": 826
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "phil-salt",
-    "name": "Phil Salt",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 865,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/3431.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 10,
-          "points": 741
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "tilak-varma",
-    "name": "Tilak Varma",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 844,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/8370.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 12,
-          "points": 710
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "tim-seifert",
-    "name": "Tim Seifert",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 837,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/208.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 13,
-          "points": 701
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "sherfane-rutherford",
-    "name": "Sherfane Rutherford",
-    "country": "WI",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 792,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/128.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 18,
-          "points": 634
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "george-munsey",
-    "name": "George Munsey",
-    "country": "SCO",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 791,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/2519.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 19,
-          "points": 633
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/scotland.png"
-  },
-  {
-    "id": "finn-allen",
-    "name": "Finn Allen",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 781,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/10623.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 24,
-          "points": 618
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "sanju-samson",
-    "name": "Sanju Samson",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 778,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/2900.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 25,
-          "points": 613
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "tim-david",
-    "name": "Tim David",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 767,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/617.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 28,
-          "points": 597
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "saif-hassan",
-    "name": "Saif Hassan",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 757,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/9330.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 30,
-          "points": 583
-        }
-      },
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 45,
-          "points": 99
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "shimron-hetmyer",
-    "name": "Shimron Hetmyer",
-    "country": "WI",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 744,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/108.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 34,
-          "points": 563
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "rovman-powell",
-    "name": "Rovman Powell",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 739,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/118.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": null,
-          "points": 556
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "suryakumar-yadav",
-    "name": "Suryakumar Yadav",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "Top Order"
-    ],
-    "baseRating": 739,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2879.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": null,
-          "points": 556
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "kamil-mishara",
-    "name": "Kamil Mishara",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 737,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/8307.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 37,
-          "points": 553
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "muhammad-waseem",
-    "name": "Muhammad Waseem",
-    "country": "UAE",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 736,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/15810.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 39,
-          "points": 551
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/ae.png"
-  },
-  {
-    "id": "richie-berrington",
-    "name": "Richie Berrington",
-    "country": "SCO",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 721,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -121,
-      "Test": -121
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2303.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {
-        "T20": {
-          "rank": 48,
-          "points": 530
-        }
-      },
-      "bowling": {},
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/scotland.png"
-  },
-  {
-    "id": "mitchell-starc",
-    "name": "Mitchell Starc",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 965,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/36.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 1,
-          "points": 876
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 6,
-          "points": 249
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "marco-jansen",
-    "name": "Marco Jansen",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 824,
-    "formatModifiers": {
-      "T20": -79,
-      "ODI": -54,
-      "Test": 132
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/6478.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 2,
-          "points": 859
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 38,
-          "points": 110
-        },
-        "ODI": {
-          "rank": 17,
-          "points": 174
-        },
-        "Test": {
-          "rank": 1,
-          "points": 464
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "ollie-robinson",
-    "name": "Ollie Robinson",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 954,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/3428.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 3,
-          "points": 856
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 191
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "jasprit-bumrah",
+    "id": "classic-jasprit-bumrah-rare",
+    "mode": "Classic",
     "name": "Jasprit Bumrah",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
     "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 825,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": -87,
-      "Test": 123
+    "positionRatings": {
+      "OP1": 400,
+      "OP2": 395,
+      "TP": 420,
+      "MD1": 430,
+      "MD2": 440,
+      "WK": 380,
+      "AR1": 640,
+      "AR2": 690,
+      "BOWL1": 965,
+      "BOWL2": 945,
+      "BOWL3": 890
     },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/284.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 593
-        },
-        "ODI": {
-          "rank": 43,
-          "points": 511
-        },
-        "Test": {
-          "rank": 4,
-          "points": 845
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 87
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "kagiso-rabada",
-    "name": "Kagiso Rabada",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 947,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/70.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 5,
-          "points": 843
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 10,
-          "points": 221
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "simon-harmer",
-    "name": "Simon Harmer",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 939,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/664.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 6,
-          "points": 828
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 5,
-          "points": 258
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "matt-henry",
-    "name": "Matt Henry",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 821,
-    "formatModifiers": {
-      "T20": -101,
-      "ODI": -10,
-      "Test": 110
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/214.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 50,
-          "points": 538
-        },
-        "ODI": {
-          "rank": null,
-          "points": 591
-        },
-        "Test": {
-          "rank": 7,
-          "points": 813
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 22,
-          "points": 155
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "scott-boland",
-    "name": "Scott Boland",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 928,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/458.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 8,
-          "points": 808
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 39,
-          "points": 109
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "josh-hazlewood",
-    "name": "Josh Hazlewood",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 815,
-    "formatModifiers": {
-      "T20": -72,
-      "ODI": -25,
-      "Test": 97
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/191.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 45,
-          "points": 556
-        },
-        "ODI": {
-          "rank": 13,
-          "points": 568
-        },
-        "Test": {
-          "rank": 9,
-          "points": 777
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 21,
-          "points": 157
-        },
-        "Test": {
-          "rank": null,
-          "points": 108
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "pat-cummins",
-    "name": "Pat Cummins",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 909,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/190.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 10,
-          "points": 773
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 7,
-          "points": 241
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "mohammad-abbas",
-    "name": "Mohammad Abbas",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 893,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/15.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 12,
-          "points": 743
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 44,
-          "points": 98
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "josh-tongue",
-    "name": "Josh Tongue",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 892,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/4145.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 13,
-          "points": 741
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "asitha-fernando",
-    "name": "Asitha Fernando",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 831,
-    "formatModifiers": {
-      "T20": -77,
-      "ODI": -58,
-      "Test": 58
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/6161.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": null,
-          "points": 549
-        },
-        "Test": {
-          "rank": 14,
-          "points": 735
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 131
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "nathan-lyon",
-    "name": "Nathan Lyon",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 872,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/30.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 15,
-          "points": 703
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 18,
-          "points": 179
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "blessing-muzarabani",
-    "name": "Blessing Muzarabani",
-    "country": "ZIM",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 799,
-    "formatModifiers": {
-      "T20": -24,
-      "ODI": -45,
-      "Test": 69
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/2537.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 581
-        },
-        "ODI": {
-          "rank": 36,
-          "points": 528
-        },
-        "Test": {
-          "rank": 17,
-          "points": 696
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 123
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "mohammed-siraj",
-    "name": "Mohammed Siraj",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 800,
-    "formatModifiers": {
-      "T20": -75,
-      "ODI": -60,
-      "Test": 60
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/59.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 42,
-          "points": 513
-        },
-        "Test": {
-          "rank": 18,
-          "points": 682
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "jomel-warrican",
-    "name": "Jomel Warrican",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 851,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/114.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": null,
-          "points": 665
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 31,
-          "points": 131
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "kyle-jamieson",
-    "name": "Kyle Jamieson",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 790,
-    "formatModifiers": {
-      "T20": -75,
-      "ODI": -61,
-      "Test": 60
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/4712.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": null,
-          "points": 501
-        },
-        "Test": {
-          "rank": 22,
-          "points": 663
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 191
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "kemar-roach",
-    "name": "Kemar Roach",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 843,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/113.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 23,
-          "points": 649
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 127
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "kuldeep-yadav",
-    "name": "Kuldeep Yadav",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 812,
-    "formatModifiers": {
-      "T20": -111,
-      "ODI": -24,
-      "Test": 24
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/56.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 15,
-          "points": 566
-        },
-        "Test": {
-          "rank": null,
-          "points": 637
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 131
-        },
-        "Test": {
-          "rank": null,
-          "points": 87
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "prabath-jayasuriya",
-    "name": "Prabath Jayasuriya",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 836,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/183.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": null,
-          "points": 637
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "gus-atkinson",
-    "name": "Gus Atkinson",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 803,
-    "formatModifiers": {
-      "T20": -102,
-      "ODI": -34,
-      "Test": 33
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/5177.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 26,
-          "points": 545
-        },
-        "Test": {
-          "rank": null,
-          "points": 637
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 26,
-          "points": 148
-        },
-        "Test": {
-          "rank": 11,
-          "points": 219
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "keshav-maharaj",
-    "name": "Keshav Maharaj",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 847,
-    "formatModifiers": {
-      "T20": -116,
-      "ODI": 19,
-      "Test": -19
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/646.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 2,
-          "points": 651
-        },
-        "Test": {
-          "rank": null,
-          "points": 622
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 25,
-          "points": 149
-        },
-        "Test": {
-          "rank": 20,
-          "points": 168
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "jayden-seales",
-    "name": "Jayden Seales",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 820,
-    "formatModifiers": {
-      "T20": -127,
-      "ODI": -9,
-      "Test": 8
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/9657.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": null,
-          "points": 591
-        },
-        "Test": {
-          "rank": null,
-          "points": 622
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "mehidy-hasan-miraz",
-    "name": "Mehidy Hasan Miraz",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 839,
-    "formatModifiers": {
-      "T20": -134,
-      "ODI": 1,
-      "Test": -1
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/235.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 14,
-          "points": 567
-        },
-        "Test": {
-          "rank": 29,
-          "points": 619
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 5,
-          "points": 244
-        },
-        "Test": {
-          "rank": 4,
-          "points": 271
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "hasan-mahmud",
-    "name": "Hasan Mahmud",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 823,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/9372.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 30,
-          "points": 613
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "taijul-islam",
-    "name": "Taijul Islam",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 823,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/259.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": null,
-          "points": 612
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 108
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "brydon-carse",
-    "name": "Brydon Carse",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 809,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/4061.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 33,
-          "points": 586
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 29,
-          "points": 139
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "ajaz-patel",
-    "name": "Ajaz Patel",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 807,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/802.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 34,
-          "points": 584
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "shaheen-afridi",
-    "name": "Shaheen Afridi",
-    "country": "PAK",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 802,
-    "formatModifiers": {
-      "T20": -39,
-      "ODI": 36,
-      "Test": 4
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/271.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 40,
-          "points": 572
-        },
-        "ODI": {
-          "rank": 4,
-          "points": 621
-        },
-        "Test": {
-          "rank": 35,
-          "points": 581
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 16,
-          "points": 175
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "anrich-nortje",
-    "name": "Anrich Nortje",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 800,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/636.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 37,
-          "points": 570
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "alzarri-joseph",
-    "name": "Alzarri Joseph",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 764,
-    "formatModifiers": {
-      "T20": -115,
-      "ODI": -20,
-      "Test": 20
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/115.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 40,
-          "points": 517
-        },
-        "Test": {
-          "rank": 38,
-          "points": 540
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 135
-        },
-        "Test": {
-          "rank": 37,
-          "points": 113
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "jofra-archer",
-    "name": "Jofra Archer",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 798,
-    "formatModifiers": {
-      "T20": 8,
-      "ODI": 13,
-      "Test": -20
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/424.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 26,
-          "points": 606
-        },
-        "ODI": {
-          "rank": null,
-          "points": 591
-        },
-        "Test": {
-          "rank": 39,
-          "points": 530
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 131
-        },
-        "Test": {
-          "rank": 43,
-          "points": 105
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "nathan-smith",
-    "name": "Nathan Smith",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 778,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/4907.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 40,
-          "points": 529
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 30,
-          "points": 135
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "lahiru-kumara",
-    "name": "Lahiru Kumara",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 775,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/174.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 41,
-          "points": 524
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "mitchell-santner",
-    "name": "Mitchell Santner",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 836,
-    "formatModifiers": {
-      "T20": 59,
-      "ODI": 1,
-      "Test": -59
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/227.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 6,
-          "points": 676
-        },
-        "ODI": {
-          "rank": null,
-          "points": 610
-        },
-        "Test": {
-          "rank": 42,
-          "points": 478
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 10,
-          "points": 200
-        },
-        "ODI": {
-          "rank": 6,
-          "points": 241
-        },
-        "Test": {
-          "rank": 19,
-          "points": 171
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "manav-suthar",
-    "name": "Manav Suthar",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 749,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/9456.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 43,
-          "points": 475
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "hasan-ali",
-    "name": "Hasan Ali",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 747,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/16.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 44,
-          "points": 472
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "nayeem-hasan",
-    "name": "Nayeem Hasan",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 737,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/1001.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 45,
-          "points": 453
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "washington-sundar",
-    "name": "Washington Sundar",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 817,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/1211.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 47,
-          "points": 443
-        }
-      },
-      "allrounder": {
-        "Test": {
-          "rank": 8,
-          "points": 238
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "prasidh-krishna",
-    "name": "Prasidh Krishna",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 726,
-    "formatModifiers": {
-      "T20": -126,
-      "ODI": -126,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/3374.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 48,
-          "points": 434
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "axar-patel",
-    "name": "Axar Patel",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 815,
-    "formatModifiers": {
-      "T20": 23,
-      "ODI": 8,
-      "Test": -32
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/815.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 12,
-          "points": 631
-        },
-        "ODI": {
-          "rank": null,
-          "points": 561
-        },
-        "Test": {
-          "rank": 49,
-          "points": 423
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 142
-        },
-        "ODI": {
-          "rank": 9,
-          "points": 227
-        },
-        "Test": {
-          "rank": 16,
-          "points": 182
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "michael-neser",
-    "name": "Michael Neser",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 720,
-    "formatModifiers": {
-      "T20": -120,
-      "ODI": -120,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/33.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "Test": {
-          "rank": 50,
-          "points": 422
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "rashid-khan",
-    "name": "Rashid Khan",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
     "baseRating": 965,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/306.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 1,
-          "points": 731
-        },
-        "ODI": {
-          "rank": 1,
-          "points": 760
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 9,
-          "points": 201
-        },
-        "ODI": {
-          "rank": 4,
-          "points": 245
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "bernard-scholtz",
-    "name": "Bernard Scholtz",
-    "country": "NAM",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 817,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/8715.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 7,
-          "points": 598
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 130
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/na.png"
-  },
-  {
-    "id": "maheesh-theekshana",
-    "name": "Maheesh Theekshana",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 809,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/21942.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 25,
-          "points": 608
-        },
-        "ODI": {
-          "rank": 11,
-          "points": 589
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 32,
-          "points": 142
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "taskin-ahmed",
-    "name": "Taskin Ahmed",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 786,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/250.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 16,
-          "points": 564
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "nathan-ellis",
-    "name": "Nathan Ellis",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 818,
-    "formatModifiers": {
-      "T20": 34,
-      "ODI": -35,
-      "Test": -101
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/9906.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 9,
-          "points": 642
-        },
-        "ODI": {
-          "rank": 19,
-          "points": 560
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "arshdeep-singh",
-    "name": "Arshdeep Singh",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 805,
-    "formatModifiers": {
-      "T20": 24,
-      "ODI": -24,
-      "Test": -111
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/4880.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 624
-        },
-        "ODI": {
-          "rank": 20,
-          "points": 558
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "jj-smit",
-    "name": "JJ Smit",
-    "country": "NAM",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 771,
-    "formatModifiers": {
-      "T20": -4,
-      "ODI": 4,
-      "Test": -131
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/7290.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 21,
-          "points": 551
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 133
-        },
-        "ODI": {
-          "rank": 18,
-          "points": 171
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/na.png"
-  },
-  {
-    "id": "sandeep-lamichhane",
-    "name": "Sandeep Lamichhane",
-    "country": "NEP",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 763,
-    "formatModifiers": {
-      "T20": -11,
-      "ODI": 10,
-      "Test": -125
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/372.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 43,
-          "points": 563
-        },
-        "ODI": {
-          "rank": null,
-          "points": 549
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/np.png"
-  },
-  {
-    "id": "dunith-wellalage",
-    "name": "Dunith Wellalage",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 785,
-    "formatModifiers": {
-      "T20": 12,
-      "ODI": -12,
-      "Test": -123
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/34703.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 30,
-          "points": 599
-        },
-        "ODI": {
-          "rank": null,
-          "points": 549
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 40,
-          "points": 108
-        },
-        "ODI": {
-          "rank": 20,
-          "points": 165
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "wanindu-hasaranga",
-    "name": "Wanindu Hasaranga",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 801,
-    "formatModifiers": {
-      "T20": 28,
-      "ODI": -29,
-      "Test": -107
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/4916.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 624
-        },
-        "ODI": {
-          "rank": 25,
-          "points": 547
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 20,
-          "points": 153
-        },
-        "ODI": {
-          "rank": 15,
-          "points": 176
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "shoriful-islam",
-    "name": "Shoriful Islam",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 766,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/9045.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 27,
-          "points": 542
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "haris-rauf",
-    "name": "Haris Rauf",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 765,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/4328.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 28,
-          "points": 540
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "mohammad-nabi",
-    "name": "Mohammad Nabi",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 832,
-    "formatModifiers": {
-      "T20": -16,
-      "ODI": 15,
-      "Test": -120
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/303.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 29,
-          "points": 538
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 12,
-          "points": 185
-        },
-        "ODI": {
-          "rank": 3,
-          "points": 251
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "mark-adair",
-    "name": "Mark Adair",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 759,
-    "formatModifiers": {
-      "T20": -6,
-      "ODI": 2,
-      "Test": 5
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/6502.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 31,
-          "points": 536
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 34,
-          "points": 118
-        },
-        "ODI": {
-          "rank": null,
-          "points": 144
-        },
-        "Test": {
-          "rank": 23,
-          "points": 150
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "adil-rashid",
-    "name": "Adil Rashid",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 856,
-    "formatModifiers": {
-      "T20": 96,
-      "ODI": -96,
-      "Test": -39
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/157.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 2,
-          "points": 721
-        },
-        "ODI": {
-          "rank": null,
-          "points": 535
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 33,
-          "points": 139
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "shakeel-ahmed",
-    "name": "Shakeel Ahmed",
-    "country": "OMA",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 760,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/2459.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": null,
-          "points": 535
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/om.png"
-  },
-  {
-    "id": "adam-zampa",
-    "name": "Adam Zampa",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 834,
-    "formatModifiers": {
-      "T20": 75,
-      "ODI": -76,
-      "Test": -60
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/44.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 4,
-          "points": 687
-        },
-        "ODI": {
-          "rank": 34,
-          "points": 533
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "dilshan-madushanka",
-    "name": "Dilshan Madushanka",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 756,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/8310.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 35,
-          "points": 530
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 135
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "saurabh-netravalkar",
-    "name": "Saurabh Netravalkar",
-    "country": "USA",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 753,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/5228.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 37,
-          "points": 527
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/us.png"
-  },
-  {
-    "id": "aryan-dutt",
-    "name": "Aryan Dutt",
-    "country": "NED",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 762,
-    "formatModifiers": {
-      "T20": 13,
-      "ODI": -14,
-      "Test": -122
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/19617.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 581
-        },
-        "ODI": {
-          "rank": 38,
-          "points": 522
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nl.png"
-  },
-  {
-    "id": "liam-dawson",
-    "name": "Liam Dawson",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 814,
-    "formatModifiers": {
-      "T20": 66,
-      "ODI": -67,
-      "Test": -69
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/144.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 8,
-          "points": 664
-        },
-        "ODI": {
-          "rank": 39,
-          "points": 521
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 47,
-          "points": 96
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "richard-ngarava",
-    "name": "Richard Ngarava",
-    "country": "ZIM",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 743,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/92.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 41,
-          "points": 516
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 131
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "tanvir-islam",
-    "name": "Tanvir Islam",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 737,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": 0,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/989.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 44,
-          "points": 510
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "michael-bracewell",
-    "name": "Michael Bracewell",
-    "country": "NZ",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 788,
-    "formatModifiers": {
-      "T20": -41,
-      "ODI": 41,
-      "Test": -94
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/4814.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 45,
-          "points": 506
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 37,
-          "points": 112
-        },
-        "ODI": {
-          "rank": 8,
-          "points": 233
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "mustafizur-rahman",
-    "name": "Mustafizur Rahman",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 772,
-    "formatModifiers": {
-      "T20": 43,
-      "ODI": -43,
-      "Test": -92
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/237.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 613
-        },
-        "ODI": {
-          "rank": null,
-          "points": 501
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "lalit-rajbanshi",
-    "name": "Lalit Rajbanshi",
-    "country": "NEP",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 723,
-    "formatModifiers": {
-      "T20": -123,
-      "ODI": 0,
-      "Test": -123
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/5552.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "ODI": {
-          "rank": 48,
-          "points": 494
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/np.png"
-  },
-  {
-    "id": "jacob-duffy",
-    "name": "Jacob Duffy",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 766,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": -45,
-      "Test": -90
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/4799.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 23,
-          "points": 610
-        },
-        "ODI": {
-          "rank": 49,
-          "points": 492
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png"
-  },
-  {
-    "id": "lungi-ngidi",
-    "name": "Lungi Ngidi",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 729,
-    "formatModifiers": {
-      "T20": 9,
-      "ODI": -9,
-      "Test": -126
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/68.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 46,
-          "points": 552
-        },
-        "ODI": {
-          "rank": 50,
-          "points": 491
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "nasum-ahmed",
-    "name": "Nasum Ahmed",
-    "country": "BAN",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 904,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/9363.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 5,
-          "points": 683
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "jamie-overton",
-    "name": "Jamie Overton",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 815,
-    "formatModifiers": {
-      "T20": 74,
-      "ODI": -75,
-      "Test": -61
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/3491.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 7,
-          "points": 671
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 144
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "mahedi-hasan",
-    "name": "Mahedi Hasan",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 843,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/234.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 635
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 102
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "mohammad-nawaz",
-    "name": "Mohammad Nawaz",
-    "country": "PAK",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 832,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/269.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 13,
-          "points": 626
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 13,
-          "points": 184
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "mujeeb-ur-rahman",
-    "name": "Mujeeb Ur Rahman",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 830,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/294.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 14,
-          "points": 625
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "brad-evans",
-    "name": "Brad Evans",
-    "country": "ZIM",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 824,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/38012.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 17,
-          "points": 620
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 133
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "corbin-bosch",
-    "name": "Corbin Bosch",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 773,
-    "formatModifiers": {
-      "T20": 49,
-      "ODI": -34,
-      "Test": -14
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/4337.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 19,
-          "points": 618
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 143
-        },
-        "Test": {
-          "rank": null,
-          "points": 142
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "roston-chase",
-    "name": "Roston Chase",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 799,
-    "formatModifiers": {
-      "T20": 87,
-      "ODI": -47,
-      "Test": -39
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/104.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": null,
-          "points": 613
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 4,
-          "points": 258
-        },
-        "ODI": {
-          "rank": null,
-          "points": 156
-        },
-        "Test": {
-          "rank": 25,
-          "points": 143
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "rishad-hossain",
-    "name": "Rishad Hossain",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 814,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/9384.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 22,
-          "points": 612
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png"
-  },
-  {
-    "id": "akeal-hosein",
-    "name": "Akeal Hosein",
-    "country": "WI",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 804,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/7083.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 27,
-          "points": 604
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "sam-curran",
-    "name": "Sam Curran",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 804,
-    "formatModifiers": {
-      "T20": 73,
-      "ODI": -73,
-      "Test": -62
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/134.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 31,
-          "points": 596
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 6,
-          "points": 249
-        },
-        "ODI": {
-          "rank": null,
-          "points": 135
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png"
-  },
-  {
-    "id": "harmeet-singh",
-    "name": "Harmeet Singh",
-    "country": "USA",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 760,
-    "formatModifiers": {
-      "T20": 29,
-      "ODI": -30,
-      "Test": -106
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/10854.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 34,
-          "points": 592
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 89
-        },
-        "ODI": {
-          "rank": 39,
-          "points": 134
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "varun-chakaravarthy",
-    "name": "Varun Chakaravarthy",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 783,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/4877.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 35,
-          "points": 588
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "jason-holder",
-    "name": "Jason Holder",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 820,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/100.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 38,
-          "points": 580
-        }
-      },
-      "allrounder": {
-        "T20": {
-          "rank": 11,
-          "points": 189
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "fazalhaq-farooqi",
-    "name": "Fazalhaq Farooqi",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 770,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/376.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 39,
-          "points": 577
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "mark-watt",
-    "name": "Mark Watt",
-    "country": "SCO",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 745,
-    "formatModifiers": {
-      "T20": 12,
-      "ODI": -13,
-      "Test": -123
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/2522.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 41,
-          "points": 567
-        }
-      },
-      "allrounder": {
-        "ODI": {
-          "rank": 34,
-          "points": 136
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/scotland.png"
-  },
-  {
-    "id": "nuwan-thushara",
-    "name": "Nuwan Thushara",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 744,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/21924.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 44,
-          "points": 557
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "noor-ahmad",
-    "name": "Noor Ahmad",
-    "country": "AFG",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 737,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/8490.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 47,
-          "points": 551
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png"
-  },
-  {
-    "id": "xavier-bartlett",
-    "name": "Xavier Bartlett",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 721,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -121,
-      "Test": -121
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/947.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {
-        "T20": {
-          "rank": 49,
-          "points": 539
-        }
-      },
-      "allrounder": {}
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "senuran-muthusamy",
-    "name": "Senuran Muthusamy",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 762,
-    "formatModifiers": {
-      "T20": -135,
-      "ODI": -135,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/6038.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": 24,
-          "points": 147
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "andy-mcbrine",
-    "name": "Andy McBrine",
-    "country": "IRE",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 742,
-    "formatModifiers": {
-      "T20": -119,
-      "ODI": -17,
-      "Test": 16
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/1187.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 129
-        },
-        "Test": {
-          "rank": 28,
-          "points": 140
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "graeme-cremer",
-    "name": "Graeme Cremer",
-    "country": "ZIM",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 731,
-    "formatModifiers": {
-      "T20": -131,
-      "ODI": -131,
-      "Test": 0
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/2165.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "Test": {
-          "rank": null,
-          "points": 96
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png"
-  },
-  {
-    "id": "brandon-mcmullen",
-    "name": "Brandon McMullen",
-    "country": "SCO",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 794,
-    "formatModifiers": {
-      "T20": -40,
-      "ODI": 40,
-      "Test": -95
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/42689.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 119
-        },
-        "ODI": {
-          "rank": 7,
-          "points": 238
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/scotland.png"
-  },
-  {
-    "id": "dipendra-singh-airee",
-    "name": "Dipendra Singh Airee",
-    "country": "NEP",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 818,
-    "formatModifiers": {
-      "T20": 65,
-      "ODI": -66,
-      "Test": -70
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/5537.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 5,
-          "points": 255
-        },
-        "ODI": {
-          "rank": null,
-          "points": 156
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/np.png"
-  },
-  {
-    "id": "harsh-thaker",
-    "name": "Harsh Thaker",
-    "country": "CAN",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 731,
-    "formatModifiers": {
-      "T20": -131,
-      "ODI": 0,
-      "Test": -131
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/7164.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 135
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/ca.png"
-  },
-  {
-    "id": "naseem-shah",
-    "name": "Naseem Shah",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 728,
-    "formatModifiers": {
-      "T20": -128,
-      "ODI": 0,
-      "Test": -128
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/4301.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": 41,
-          "points": 132
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "matt-renshaw",
-    "name": "Matt Renshaw",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 726,
-    "formatModifiers": {
-      "T20": -126,
-      "ODI": 0,
-      "Test": -126
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/34.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "ODI": {
-          "rank": null,
-          "points": 130
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "dasun-shanaka",
-    "name": "Dasun Shanaka",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 813,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/178.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 14,
-          "points": 182
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "hardik-pandya",
-    "name": "Hardik Pandya",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 809,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/281.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 15,
-          "points": 177
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "romario-shepherd",
-    "name": "Romario Shepherd",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 804,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/5222.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 172
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "benjamin-manenti",
-    "name": "Benjamin Manenti",
-    "country": "ITA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 804,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/4952.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 172
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "kushal-bhurtel",
-    "name": "Kushal Bhurtel",
-    "country": "NEP",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 792,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/5735.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 19,
-          "points": 160
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/np.png"
-  },
-  {
-    "id": "marcus-stoinis",
-    "name": "Marcus Stoinis",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 782,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/199.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 21,
-          "points": 149
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "gareth-delany",
-    "name": "Gareth Delany",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 777,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/7200.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 22,
-          "points": 144
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "bas-de-leede",
-    "name": "Bas de Leede",
-    "country": "NED",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 776,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/7137.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 23,
-          "points": 143
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nl.png"
-  },
-  {
-    "id": "shadab-khan",
-    "name": "Shadab Khan",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 775,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/13.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 142
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "shivam-dube",
-    "name": "Shivam Dube",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 770,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/4940.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 26,
-          "points": 136
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "michael-leask",
-    "name": "Michael Leask",
-    "country": "SCO",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 769,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/2321.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 27,
-          "points": 135
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/scotland.png"
-  },
-  {
-    "id": "george-linde",
-    "name": "George Linde",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 767,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/639.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 133
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "glenn-maxwell",
-    "name": "Glenn Maxwell",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 755,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/40.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": 31,
-          "points": 121
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "nitish-kumar-reddy",
-    "name": "Nitish Kumar Reddy",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2",
-      "Finisher"
-    ],
-    "baseRating": 754,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -135,
-      "Test": -135
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/22134.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 119
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "george-dockrell",
-    "name": "George Dockrell",
-    "country": "IRE",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Spinner",
-      "All-Rounder 1",
-      "Middle Order"
-    ],
-    "baseRating": 725,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": -125,
-      "Test": -125
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/1181.png",
-    "source": "iccrankings.in",
-    "iccRatings": {
-      "batting": {},
-      "bowling": {},
-      "allrounder": {
-        "T20": {
-          "rank": null,
-          "points": 89
-        }
-      }
-    },
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/.png"
-  },
-  {
-    "id": "virender-sehwag",
-    "name": "Virender Sehwag",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 930,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 15,
-      "Test": 35
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/1751.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "matthew-hayden",
-    "name": "Matthew Hayden",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2"
-    ],
-    "baseRating": 925,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 15,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/1511.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "sachin-tendulkar",
-    "name": "Sachin Tendulkar",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order",
-      "Middle Order"
-    ],
-    "baseRating": 985,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": 5,
-      "Test": 5
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/1757.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "sanath-jayasuriya",
-    "name": "Sanath Jayasuriya",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "All-Rounder 2"
-    ],
-    "baseRating": 900,
-    "formatModifiers": {
-      "T20": 15,
-      "ODI": 25,
-      "Test": -30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/1775.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "ricky-ponting",
-    "name": "Ricky Ponting",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order"
-    ],
-    "baseRating": 960,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": 15,
-      "Test": 25
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/1496.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "kumar-sangakkara",
-    "name": "Kumar Sangakkara",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Wicket Keeper",
-      "Middle Order"
-    ],
-    "baseRating": 945,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 20,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/1358.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
-  },
-  {
-    "id": "ab-de-villiers",
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/284.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Boom Boom Bumrah",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-ab-de-villiers-rare",
+    "mode": "Classic",
     "name": "AB de Villiers",
     "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
     "handedness": "RHB",
+    "primaryRoleCode": "MD1",
     "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Finisher",
-      "Wicket Keeper",
-      "Top Order"
-    ],
-    "baseRating": 970,
-    "formatModifiers": {
-      "T20": 20,
-      "ODI": 20,
-      "Test": -10
+    "positionRatings": {
+      "OP1": 910,
+      "OP2": 900,
+      "TP": 940,
+      "MD1": 965,
+      "MD2": 955,
+      "WK": 895,
+      "AR1": 790,
+      "AR2": 720,
+      "BOWL1": 440,
+      "BOWL2": 420,
+      "BOWL3": 450
     },
-    "era": "legend",
+    "baseRating": 965,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/614.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Mr. 360",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "brian-lara",
-    "name": "Brian Lara",
-    "country": "WI",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order"
-    ],
-    "baseRating": 955,
-    "formatModifiers": {
-      "T20": -40,
-      "ODI": 5,
-      "Test": 35
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/2021.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png"
-  },
-  {
-    "id": "rahul-dravid",
-    "name": "Rahul Dravid",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Wicket Keeper"
-    ],
-    "baseRating": 925,
-    "formatModifiers": {
-      "T20": -60,
-      "ODI": 5,
-      "Test": 45
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/1724.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "jacques-kallis",
-    "name": "Jacques Kallis",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Top Order",
-      "Middle Order",
-      "All-Rounder 2"
-    ],
-    "baseRating": 970,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": 10,
-      "Test": 25
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1625.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "imran-khan",
-    "name": "Imran Khan",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "Fast Bowler 2",
-      "All-Rounder 2"
-    ],
-    "baseRating": 945,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": 10,
-      "Test": 35
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/1328.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png"
-  },
-  {
-    "id": "shaun-pollock",
-    "name": "Shaun Pollock",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "Fast Bowler 1",
-      "Fast Bowler 2"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 20,
-      "Test": 20
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/1643.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
-  },
-  {
-    "id": "yuvraj-singh",
-    "name": "Yuvraj Singh",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order",
-      "All-Rounder 2"
-    ],
-    "baseRating": 905,
-    "formatModifiers": {
-      "T20": 25,
-      "ODI": 30,
-      "Test": -55
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/1727.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
-  },
-  {
-    "id": "michael-bevan",
-    "name": "Michael Bevan",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order"
-    ],
-    "baseRating": 880,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 45,
-      "Test": -60
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/10776.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "ms-dhoni",
+    "id": "classic-ms-dhoni-rare",
+    "mode": "Classic",
     "name": "MS Dhoni",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
+    "primaryRoleCode": "WK",
     "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Finisher",
-      "Middle Order"
-    ],
+    "positionRatings": {
+      "OP1": 760,
+      "OP2": 750,
+      "TP": 840,
+      "MD1": 900,
+      "MD2": 935,
+      "WK": 960,
+      "AR1": 820,
+      "AR2": 740,
+      "BOWL1": 410,
+      "BOWL2": 390,
+      "BOWL3": 400
+    },
     "baseRating": 960,
-    "formatModifiers": {
-      "T20": 10,
-      "ODI": 25,
-      "Test": -35
-    },
-    "era": "legend",
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/274.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Captain Cool",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "adam-gilchrist",
-    "name": "Adam Gilchrist",
-    "country": "AUS",
-    "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Opener 1",
-      "Opener 2",
-      "Finisher"
-    ],
-    "baseRating": 955,
-    "formatModifiers": {
-      "T20": 5,
-      "ODI": 20,
-      "Test": 25
+    "id": "classic-ben-stokes-rare",
+    "mode": "Classic",
+    "name": "Ben Stokes",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 730,
+      "TP": 820,
+      "MD1": 880,
+      "MD2": 905,
+      "WK": 580,
+      "AR1": 945,
+      "AR2": 920,
+      "BOWL1": 840,
+      "BOWL2": 825,
+      "BOWL3": 740
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/1508.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/158.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Big Match Player",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "shane-warne",
+    "id": "classic-ravindra-jadeja-standard",
+    "mode": "Classic",
+    "name": "Ravindra Jadeja",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 680,
+      "OP2": 675,
+      "TP": 760,
+      "MD1": 835,
+      "MD2": 880,
+      "WK": 560,
+      "AR1": 940,
+      "AR2": 935,
+      "BOWL1": 830,
+      "BOWL2": 810,
+      "BOWL3": 895
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/55.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mitchell-starc-standard",
+    "mode": "Classic",
+    "name": "Mitchell Starc",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 440,
+      "OP2": 430,
+      "TP": 480,
+      "MD1": 510,
+      "MD2": 540,
+      "WK": 390,
+      "AR1": 710,
+      "AR2": 760,
+      "BOWL1": 950,
+      "BOWL2": 940,
+      "BOWL3": 840
+    },
+    "baseRating": 950,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/36.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-rashid-khan-rare",
+    "mode": "Classic",
+    "name": "Rashid Khan",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 520,
+      "OP2": 510,
+      "TP": 560,
+      "MD1": 620,
+      "MD2": 670,
+      "WK": 400,
+      "AR1": 820,
+      "AR2": 860,
+      "BOWL1": 875,
+      "BOWL2": 850,
+      "BOWL3": 960
+    },
+    "baseRating": 960,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/306.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Mystery Spinner",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-joe-root-standard",
+    "mode": "Classic",
+    "name": "Joe Root",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 815,
+      "OP2": 810,
+      "TP": 920,
+      "MD1": 945,
+      "MD2": 900,
+      "WK": 550,
+      "AR1": 790,
+      "AR2": 720,
+      "BOWL1": 520,
+      "BOWL2": 480,
+      "BOWL3": 640
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/138.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-kane-williamson-standard",
+    "mode": "Classic",
+    "name": "Kane Williamson",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 820,
+      "TP": 945,
+      "MD1": 920,
+      "MD2": 865,
+      "WK": 540,
+      "AR1": 710,
+      "AR2": 630,
+      "BOWL1": 430,
+      "BOWL2": 410,
+      "BOWL3": 490
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/220.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-steve-smith-standard",
+    "mode": "Classic",
+    "name": "Steve Smith",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 805,
+      "OP2": 800,
+      "TP": 925,
+      "MD1": 955,
+      "MD2": 910,
+      "WK": 550,
+      "AR1": 730,
+      "AR2": 650,
+      "BOWL1": 460,
+      "BOWL2": 430,
+      "BOWL3": 520
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/768.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-travis-head-standard",
+    "mode": "Classic",
+    "name": "Travis Head",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 935,
+      "TP": 885,
+      "MD1": 865,
+      "MD2": 830,
+      "WK": 520,
+      "AR1": 740,
+      "AR2": 670,
+      "BOWL1": 490,
+      "BOWL2": 470,
+      "BOWL3": 550
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/26.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-pat-cummins-standard",
+    "mode": "Classic",
+    "name": "Pat Cummins",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 470,
+      "OP2": 460,
+      "TP": 510,
+      "MD1": 560,
+      "MD2": 590,
+      "WK": 410,
+      "AR1": 760,
+      "AR2": 815,
+      "BOWL1": 935,
+      "BOWL2": 945,
+      "BOWL3": 830
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/190.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-kagiso-rabada-standard",
+    "mode": "Classic",
+    "name": "Kagiso Rabada",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 415,
+      "OP2": 410,
+      "TP": 450,
+      "MD1": 480,
+      "MD2": 510,
+      "WK": 390,
+      "AR1": 680,
+      "AR2": 720,
+      "BOWL1": 930,
+      "BOWL2": 940,
+      "BOWL3": 820
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/70.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-rishabh-pant-standard",
+    "mode": "Classic",
+    "name": "Rishabh Pant",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 790,
+      "OP2": 785,
+      "TP": 845,
+      "MD1": 895,
+      "MD2": 915,
+      "WK": 935,
+      "AR1": 760,
+      "AR2": 680,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/53.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-babar-azam-standard",
+    "mode": "Classic",
+    "name": "Babar Azam",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 895,
+      "OP2": 900,
+      "TP": 915,
+      "MD1": 875,
+      "MD2": 815,
+      "WK": 530,
+      "AR1": 630,
+      "AR2": 570,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/8.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-shaheen-afridi-standard",
+    "mode": "Classic",
+    "name": "Shaheen Afridi",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 430,
+      "OP2": 420,
+      "TP": 460,
+      "MD1": 490,
+      "MD2": 520,
+      "WK": 390,
+      "AR1": 685,
+      "AR2": 735,
+      "BOWL1": 935,
+      "BOWL2": 915,
+      "BOWL3": 815
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/271.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-marco-jansen-standard",
+    "mode": "Classic",
+    "name": "Marco Jansen",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 580,
+      "OP2": 570,
+      "TP": 640,
+      "MD1": 700,
+      "MD2": 760,
+      "WK": 420,
+      "AR1": 895,
+      "AR2": 920,
+      "BOWL1": 890,
+      "BOWL2": 875,
+      "BOWL3": 770
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/6478.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-hardik-pandya-standard",
+    "mode": "Classic",
+    "name": "Hardik Pandya",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 710,
+      "TP": 790,
+      "MD1": 860,
+      "MD2": 900,
+      "WK": 540,
+      "AR1": 925,
+      "AR2": 890,
+      "BOWL1": 820,
+      "BOWL2": 810,
+      "BOWL3": 730
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/281.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-jos-buttler-standard",
+    "mode": "Classic",
+    "name": "Jos Buttler",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 905,
+      "TP": 865,
+      "MD1": 845,
+      "MD2": 880,
+      "WK": 930,
+      "AR1": 740,
+      "AR2": 660,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/143.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-harry-brook-standard",
+    "mode": "Classic",
+    "name": "Harry Brook",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 810,
+      "OP2": 805,
+      "TP": 885,
+      "MD1": 930,
+      "MD2": 935,
+      "WK": 530,
+      "AR1": 720,
+      "AR2": 650,
+      "BOWL1": 440,
+      "BOWL2": 420,
+      "BOWL3": 450
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/3734.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-david-warner-standard",
+    "mode": "Classic",
+    "name": "David Warner",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 940,
+      "OP2": 935,
+      "TP": 855,
+      "MD1": 795,
+      "MD2": 750,
+      "WK": 500,
+      "AR1": 640,
+      "AR2": 560,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/738.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-abhishek-sharma-standard",
+    "mode": "Rising Stars",
+    "name": "Abhishek Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 900,
+      "TP": 845,
+      "MD1": 780,
+      "MD2": 730,
+      "WK": 500,
+      "AR1": 760,
+      "AR2": 710,
+      "BOWL1": 560,
+      "BOWL2": 540,
+      "BOWL3": 630
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/3338.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-yashasvi-jaiswal-standard",
+    "mode": "Rising Stars",
+    "name": "Yashasvi Jaiswal",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 920,
+      "OP2": 910,
+      "TP": 865,
+      "MD1": 805,
+      "MD2": 755,
+      "WK": 510,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 410,
+      "BOWL2": 400,
+      "BOWL3": 440
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/6820.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-vaibhav-sooryavanshi-standard",
+    "mode": "Rising Stars",
+    "name": "Vaibhav Sooryavanshi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 875,
+      "OP2": 880,
+      "TP": 820,
+      "MD1": 760,
+      "MD2": 710,
+      "WK": 480,
+      "AR1": 600,
+      "AR2": 540,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 880,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-dewald-brevis-standard",
+    "mode": "Rising Stars",
+    "name": "Dewald Brevis",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 825,
+      "OP2": 820,
+      "TP": 860,
+      "MD1": 875,
+      "MD2": 845,
+      "WK": 520,
+      "AR1": 710,
+      "AR2": 650,
+      "BOWL1": 490,
+      "BOWL2": 470,
+      "BOWL3": 560
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/35309.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-rachin-ravindra-standard",
+    "mode": "Rising Stars",
+    "name": "Rachin Ravindra",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 850,
+      "TP": 895,
+      "MD1": 870,
+      "MD2": 820,
+      "WK": 510,
+      "AR1": 840,
+      "AR2": 790,
+      "BOWL1": 640,
+      "BOWL2": 610,
+      "BOWL3": 700
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/5594.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-tristan-stubbs-standard",
+    "mode": "Rising Stars",
+    "name": "Tristan Stubbs",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 780,
+      "OP2": 775,
+      "TP": 820,
+      "MD1": 865,
+      "MD2": 885,
+      "WK": 790,
+      "AR1": 740,
+      "AR2": 680,
+      "BOWL1": 480,
+      "BOWL2": 460,
+      "BOWL3": 540
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/25797.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-jake-fraser-mcgurk-standard",
+    "mode": "Rising Stars",
+    "name": "Jake Fraser-McGurk",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 865,
+      "OP2": 860,
+      "TP": 815,
+      "MD1": 750,
+      "MD2": 700,
+      "WK": 470,
+      "AR1": 590,
+      "AR2": 530,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 865,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/4949.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-saim-ayub-standard",
+    "mode": "Rising Stars",
+    "name": "Saim Ayub",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 850,
+      "OP2": 855,
+      "TP": 810,
+      "MD1": 760,
+      "MD2": 720,
+      "WK": 480,
+      "AR1": 740,
+      "AR2": 690,
+      "BOWL1": 550,
+      "BOWL2": 530,
+      "BOWL3": 620
+    },
+    "baseRating": 855,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-nitish-kumar-reddy-standard",
+    "mode": "Rising Stars",
+    "name": "Nitish Kumar Reddy",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 680,
+      "OP2": 675,
+      "TP": 760,
+      "MD1": 815,
+      "MD2": 835,
+      "WK": 510,
+      "AR1": 870,
+      "AR2": 845,
+      "BOWL1": 760,
+      "BOWL2": 745,
+      "BOWL3": 660
+    },
+    "baseRating": 870,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/22134.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-matheesha-pathirana-standard",
+    "mode": "Rising Stars",
+    "name": "Matheesha Pathirana",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 400,
+      "MD2": 420,
+      "WK": 350,
+      "AR1": 580,
+      "AR2": 620,
+      "BOWL1": 885,
+      "BOWL2": 860,
+      "BOWL3": 810
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/10395.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-prince-yadav-standard",
+    "mode": "Rising Stars",
+    "name": "Prince Yadav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 420,
+      "MD1": 450,
+      "MD2": 470,
+      "WK": 370,
+      "AR1": 610,
+      "AR2": 650,
+      "BOWL1": 825,
+      "BOWL2": 835,
+      "BOWL3": 750
+    },
+    "baseRating": 835,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-gurnoor-brar-standard",
+    "mode": "Rising Stars",
+    "name": "Gurnoor Brar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 380,
+      "OP2": 375,
+      "TP": 410,
+      "MD1": 440,
+      "MD2": 460,
+      "WK": 360,
+      "AR1": 590,
+      "AR2": 635,
+      "BOWL1": 810,
+      "BOWL2": 820,
+      "BOWL3": 735
+    },
+    "baseRating": 820,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-tilak-varma-standard",
+    "mode": "Rising Stars",
+    "name": "Tilak Varma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 805,
+      "OP2": 800,
+      "TP": 865,
+      "MD1": 880,
+      "MD2": 855,
+      "WK": 520,
+      "AR1": 710,
+      "AR2": 640,
+      "BOWL1": 450,
+      "BOWL2": 430,
+      "BOWL3": 520
+    },
+    "baseRating": 880,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/8370.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-dhruv-jurel-standard",
+    "mode": "Rising Stars",
+    "name": "Dhruv Jurel",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 715,
+      "TP": 780,
+      "MD1": 820,
+      "MD2": 840,
+      "WK": 865,
+      "AR1": 680,
+      "AR2": 610,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 865,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/8391.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-noor-ahmad-standard",
+    "mode": "Rising Stars",
+    "name": "Noor Ahmad",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 410,
+      "OP2": 400,
+      "TP": 440,
+      "MD1": 480,
+      "MD2": 510,
+      "WK": 370,
+      "AR1": 650,
+      "AR2": 700,
+      "BOWL1": 825,
+      "BOWL2": 805,
+      "BOWL3": 885
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/8490.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-jacob-bethell-standard",
+    "mode": "Rising Stars",
+    "name": "Jacob Bethell",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 735,
+      "TP": 795,
+      "MD1": 810,
+      "MD2": 790,
+      "WK": 490,
+      "AR1": 825,
+      "AR2": 815,
+      "BOWL1": 680,
+      "BOWL2": 660,
+      "BOWL3": 710
+    },
+    "baseRating": 815,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-sachin-tendulkar-rare",
+    "mode": "Legends",
+    "name": "Sachin Tendulkar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 985,
+      "OP2": 975,
+      "TP": 955,
+      "MD1": 970,
+      "MD2": 910,
+      "WK": 560,
+      "AR1": 780,
+      "AR2": 700,
+      "BOWL1": 540,
+      "BOWL2": 510,
+      "BOWL3": 620
+    },
+    "baseRating": 985,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/1757.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Master Blaster",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-brian-lara-standard",
+    "mode": "Legends",
+    "name": "Brian Lara",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 890,
+      "OP2": 885,
+      "TP": 955,
+      "MD1": 980,
+      "MD2": 945,
+      "WK": 540,
+      "AR1": 690,
+      "AR2": 610,
+      "BOWL1": 410,
+      "BOWL2": 400,
+      "BOWL3": 430
+    },
+    "baseRating": 980,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/2021.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-ricky-ponting-standard",
+    "mode": "Legends",
+    "name": "Ricky Ponting",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 905,
+      "OP2": 895,
+      "TP": 980,
+      "MD1": 950,
+      "MD2": 900,
+      "WK": 560,
+      "AR1": 720,
+      "AR2": 640,
+      "BOWL1": 430,
+      "BOWL2": 415,
+      "BOWL3": 440
+    },
+    "baseRating": 980,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/1496.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-shane-warne-rare",
+    "mode": "Legends",
     "name": "Shane Warne",
     "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
     "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
     "primaryRole": "Spinner",
-    "secondaryRoles": [],
-    "baseRating": 980,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 0,
-      "Test": 15
+    "positionRatings": {
+      "OP1": 430,
+      "OP2": 420,
+      "TP": 470,
+      "MD1": 520,
+      "MD2": 560,
+      "WK": 390,
+      "AR1": 730,
+      "AR2": 790,
+      "BOWL1": 920,
+      "BOWL2": 895,
+      "BOWL3": 985
     },
-    "era": "legend",
+    "baseRating": 985,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/11058.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "King of Spin",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "muttiah-muralitharan",
-    "name": "M. Muralitharan",
+    "id": "legends-muttiah-muralitharan-rare",
+    "mode": "Legends",
+    "name": "Muttiah Muralitharan",
     "country": "SL",
-    "handedness": "RHB",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
     "primaryRole": "Spinner",
-    "secondaryRoles": [],
-    "baseRating": 980,
-    "formatModifiers": {
-      "T20": -20,
-      "ODI": 10,
-      "Test": 15
+    "positionRatings": {
+      "OP1": 380,
+      "OP2": 375,
+      "TP": 400,
+      "MD1": 430,
+      "MD2": 460,
+      "WK": 350,
+      "AR1": 650,
+      "AR2": 710,
+      "BOWL1": 925,
+      "BOWL2": 900,
+      "BOWL3": 990
     },
-    "era": "legend",
+    "baseRating": 990,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/1784.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "The Wizard",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "anil-kumble",
-    "name": "Anil Kumble",
-    "country": "IND",
+    "id": "legends-jacques-kallis-rare",
+    "mode": "Legends",
+    "name": "Jacques Kallis",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
     "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [],
-    "baseRating": 910,
-    "formatModifiers": {
-      "T20": -35,
-      "ODI": 5,
-      "Test": 40
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 945,
+      "MD1": 940,
+      "MD2": 910,
+      "WK": 560,
+      "AR1": 985,
+      "AR2": 960,
+      "BOWL1": 875,
+      "BOWL2": 860,
+      "BOWL3": 770
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/1742.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png"
+    "baseRating": 985,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1625.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "King Kallis",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "glenn-mcgrath",
+    "id": "legends-don-bradman-rare",
+    "mode": "Legends",
+    "name": "Don Bradman",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 940,
+      "OP2": 935,
+      "TP": 995,
+      "MD1": 975,
+      "MD2": 920,
+      "WK": 580,
+      "AR1": 740,
+      "AR2": 660,
+      "BOWL1": 430,
+      "BOWL2": 410,
+      "BOWL3": 450
+    },
+    "baseRating": 995,
+    "imageUrl": null,
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "The Don",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-adam-gilchrist-rare",
+    "mode": "Legends",
+    "name": "Adam Gilchrist",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 960,
+      "OP2": 950,
+      "TP": 895,
+      "MD1": 855,
+      "MD2": 840,
+      "WK": 980,
+      "AR1": 790,
+      "AR2": 700,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 980,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/1508.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Gilly",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-wasim-akram-standard",
+    "mode": "Legends",
+    "name": "Wasim Akram",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 490,
+      "OP2": 480,
+      "TP": 540,
+      "MD1": 600,
+      "MD2": 650,
+      "WK": 410,
+      "AR1": 825,
+      "AR2": 880,
+      "BOWL1": 980,
+      "BOWL2": 965,
+      "BOWL3": 890
+    },
+    "baseRating": 980,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-glenn-mcgrath-rare",
+    "mode": "Legends",
     "name": "Glenn McGrath",
     "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
     "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 965,
-    "formatModifiers": {
-      "T20": -30,
-      "ODI": 15,
-      "Test": 25
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 390,
+      "MD1": 415,
+      "MD2": 440,
+      "WK": 350,
+      "AR1": 610,
+      "AR2": 660,
+      "BOWL1": 970,
+      "BOWL2": 980,
+      "BOWL3": 865
     },
-    "era": "legend",
+    "baseRating": 980,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/1514.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "The Pigeon",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "dale-steyn",
+    "id": "legends-kumar-sangakkara-standard",
+    "mode": "Legends",
+    "name": "Kumar Sangakkara",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 890,
+      "OP2": 885,
+      "TP": 960,
+      "MD1": 945,
+      "MD2": 900,
+      "WK": 970,
+      "AR1": 760,
+      "AR2": 670,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 970,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/1358.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-dale-steyn-rare",
+    "mode": "Legends",
     "name": "Dale Steyn",
     "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
     "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 960,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": 10,
-      "Test": 30
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 410,
+      "OP2": 405,
+      "TP": 440,
+      "MD1": 470,
+      "MD2": 500,
+      "WK": 370,
+      "AR1": 670,
+      "AR2": 725,
+      "BOWL1": 980,
+      "BOWL2": 965,
+      "BOWL3": 865
     },
-    "era": "legend",
+    "baseRating": 980,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/72.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Steyn Gun",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "brett-lee",
-    "name": "Brett Lee",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 890,
-    "formatModifiers": {
-      "T20": 10,
-      "ODI": 30,
-      "Test": -10
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/2084.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png"
-  },
-  {
-    "id": "suresh-raina",
-    "name": "Suresh Raina",
-    "country": "IND",
-    "handedness": "LHB",
+    "id": "legends-viv-richards-standard",
+    "mode": "Legends",
+    "name": "Viv Richards",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
     "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 860,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": 20,
-      "Test": -85
+    "positionRatings": {
+      "OP1": 925,
+      "OP2": 915,
+      "TP": 965,
+      "MD1": 980,
+      "MD2": 955,
+      "WK": 560,
+      "AR1": 800,
+      "AR2": 730,
+      "BOWL1": 550,
+      "BOWL2": 520,
+      "BOWL3": 610
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/277.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
+    "baseRating": 980,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "gautam-gambhir",
-    "name": "Gautam Gambhir",
-    "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Opener 2",
-    "secondaryRoles": [
-      "Opener 1",
-      "Top Order"
-    ],
-    "baseRating": 880,
-    "formatModifiers": {
-      "T20": 20,
-      "ODI": 15,
-      "Test": 20
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/2267.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "harbhajan-singh",
-    "name": "Harbhajan Singh",
-    "country": "IND",
+    "id": "legends-imran-khan-standard",
+    "mode": "Legends",
+    "name": "Imran Khan",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
     "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 890,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 10,
-      "Test": 25
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 690,
+      "OP2": 680,
+      "TP": 760,
+      "MD1": 830,
+      "MD2": 870,
+      "WK": 520,
+      "AR1": 955,
+      "AR2": 970,
+      "BOWL1": 940,
+      "BOWL2": 925,
+      "BOWL3": 830
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/1736.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
+    "baseRating": 970,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/5207.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "zaheer-khan",
-    "name": "Zaheer Khan",
+    "id": "legends-virender-sehwag-standard",
+    "mode": "Legends",
+    "name": "Virender Sehwag",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 905,
-    "formatModifiers": {
-      "T20": -15,
-      "ODI": 15,
-      "Test": 20
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/1739.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "shikhar-dhawan",
-    "name": "Shikhar Dhawan",
-    "country": "IND",
-    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
     "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 35,
-      "Test": -20
+    "positionRatings": {
+      "OP1": 965,
+      "OP2": 955,
+      "TP": 885,
+      "MD1": 830,
+      "MD2": 780,
+      "WK": 520,
+      "AR1": 740,
+      "AR2": 660,
+      "BOWL1": 520,
+      "BOWL2": 490,
+      "BOWL3": 590
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/285.png",
+    "baseRating": 965,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/1751.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-curtly-ambrose-standard",
+    "mode": "Legends",
+    "name": "Curtly Ambrose",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 360,
+      "AR1": 640,
+      "AR2": 695,
+      "BOWL1": 965,
+      "BOWL2": 975,
+      "BOWL3": 855
+    },
+    "baseRating": 975,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-suryakumar-yadav-standard",
+    "mode": "IPL",
+    "name": "Suryakumar Yadav",
+    "country": "IND",
     "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "lasith-malinga",
-    "name": "Lasith Malinga",
-    "country": "SL",
     "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 935,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": 20,
-      "Test": -90
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 865,
+      "OP2": 860,
+      "TP": 945,
+      "MD1": 960,
+      "MD2": 935,
+      "WK": 540,
+      "AR1": 710,
+      "AR2": 630,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/175.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
-    "source": "sportmonks-csv"
+    "baseRating": 960,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2879.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "chris-gayle",
+    "id": "ipl-chris-gayle-rare",
+    "mode": "IPL",
     "name": "Chris Gayle",
     "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
     "handedness": "LHB",
+    "primaryRoleCode": "OP1",
     "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 930,
-    "formatModifiers": {
-      "T20": 55,
-      "ODI": 10,
-      "Test": -25
+    "positionRatings": {
+      "OP1": 965,
+      "OP2": 955,
+      "TP": 895,
+      "MD1": 835,
+      "MD2": 780,
+      "WK": 500,
+      "AR1": 740,
+      "AR2": 670,
+      "BOWL1": 510,
+      "BOWL2": 480,
+      "BOWL3": 550
     },
-    "era": "legend",
+    "baseRating": 965,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/383.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Universe Boss",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "kieron-pollard",
-    "name": "Kieron Pollard",
-    "country": "WI",
+    "id": "ipl-lasith-malinga-rare",
+    "mode": "IPL",
+    "name": "Lasith Malinga",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
     "handedness": "RHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": 50,
-      "ODI": 10,
-      "Test": -100
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 395,
+      "MD1": 420,
+      "MD2": 450,
+      "WK": 350,
+      "AR1": 610,
+      "AR2": 665,
+      "BOWL1": 970,
+      "BOWL2": 950,
+      "BOWL3": 915
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/125.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
+    "baseRating": 970,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/175.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Slinga Malinga",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "dwayne-bravo",
-    "name": "Dwayne Bravo",
-    "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "All-Rounder 2",
-      "Fast Bowler 2",
-      "Finisher"
-    ],
-    "baseRating": 885,
-    "formatModifiers": {
-      "T20": 50,
-      "ODI": 10,
-      "Test": -70
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/439.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "sunil-narine",
-    "name": "Sunil Narine",
-    "country": "WI",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 890,
-    "formatModifiers": {
-      "T20": 60,
-      "ODI": 0,
-      "Test": -80
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/758.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "andre-russell",
+    "id": "ipl-andre-russell-rare",
+    "mode": "IPL",
     "name": "Andre Russell",
     "country": "WI",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "All-Rounder 2",
-      "Fast Bowler 2",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": 65,
-      "ODI": -10,
-      "Test": -90
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/127.png",
     "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "brendon-mccullum",
-    "name": "Brendon McCullum",
-    "country": "NZ",
     "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 905,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": 15,
-      "Test": 10
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/357.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "ross-taylor",
-    "name": "Ross Taylor",
-    "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 25,
-      "Test": 20
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/209.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "kevin-pietersen",
-    "name": "Kevin Pietersen",
-    "country": "ENG",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 910,
-    "formatModifiers": {
-      "T20": 25,
-      "ODI": 15,
-      "Test": 25
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1337.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "james-anderson",
-    "name": "James Anderson",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 930,
-    "formatModifiers": {
-      "T20": -85,
-      "ODI": -10,
-      "Test": 60
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/141.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "stuart-broad",
-    "name": "Stuart Broad",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 900,
-    "formatModifiers": {
-      "T20": -40,
-      "ODI": -15,
-      "Test": 45
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/133.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "eoin-morgan",
-    "name": "Eoin Morgan",
-    "country": "ENG",
-    "handedness": "LHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": 25,
-      "ODI": 35,
-      "Test": -85
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/146.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "michael-clarke",
-    "name": "Michael Clarke",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -45,
-      "ODI": 20,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/1505.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "shane-watson",
-    "name": "Shane Watson",
-    "country": "AUS",
-    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
     "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "All-Rounder 2",
-      "Fast Bowler 2",
-      "Finisher"
-    ],
-    "baseRating": 905,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": 25,
-      "Test": -20
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 710,
+      "TP": 800,
+      "MD1": 880,
+      "MD2": 945,
+      "WK": 520,
+      "AR1": 965,
+      "AR2": 935,
+      "BOWL1": 865,
+      "BOWL2": 845,
+      "BOWL3": 770
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/787.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
-    "source": "sportmonks-csv"
+    "baseRating": 965,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/127.png",
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Dre Russ",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "mitchell-johnson",
-    "name": "Mitchell Johnson",
-    "country": "AUS",
+    "id": "ipl-sunil-narine-standard",
+    "mode": "IPL",
+    "name": "Sunil Narine",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
     "handedness": "LHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 915,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 20,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/627.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "aaron-finch",
-    "name": "Aaron Finch",
-    "country": "AUS",
-    "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 870,
-    "formatModifiers": {
-      "T20": 40,
-      "ODI": 20,
-      "Test": -75
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/25.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "hashim-amla",
-    "name": "Hashim Amla",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 925,
-    "formatModifiers": {
-      "T20": -20,
-      "ODI": 35,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/613.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "graeme-smith",
-    "name": "Graeme Smith",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 900,
-    "formatModifiers": {
-      "T20": -50,
-      "ODI": 10,
-      "Test": 40
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/1610.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "faf-du-plessis",
-    "name": "Faf du Plessis",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Top Order",
-    "secondaryRoles": [
-      "Middle Order",
-      "Opener 2"
-    ],
-    "baseRating": 890,
-    "formatModifiers": {
-      "T20": 25,
-      "ODI": 20,
-      "Test": 5
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/75.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "morne-morkel",
-    "name": "Morne Morkel",
-    "country": "SA",
-    "handedness": "LHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -20,
-      "ODI": 15,
-      "Test": 25
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/790.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "imran-tahir",
-    "name": "Imran Tahir",
-    "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 890,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": 25,
-      "Test": -70
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/63.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "shahid-afridi",
-    "name": "Shahid Afridi",
-    "country": "PAK",
-    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
     "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "All-Rounder 1",
-      "Spinner",
-      "Middle Order"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": 15,
-      "Test": -60
+    "positionRatings": {
+      "OP1": 895,
+      "OP2": 890,
+      "TP": 820,
+      "MD1": 760,
+      "MD2": 720,
+      "WK": 480,
+      "AR1": 935,
+      "AR2": 945,
+      "BOWL1": 890,
+      "BOWL2": 865,
+      "BOWL3": 960
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/347.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/758.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "shoaib-malik",
-    "name": "Shoaib Malik",
-    "country": "PAK",
+    "id": "ipl-kieron-pollard-standard",
+    "mode": "IPL",
+    "name": "Kieron Pollard",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
     "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 845,
-    "formatModifiers": {
-      "T20": 30,
-      "ODI": 20,
-      "Test": -65
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 700,
+      "OP2": 695,
+      "TP": 780,
+      "MD1": 875,
+      "MD2": 945,
+      "WK": 510,
+      "AR1": 915,
+      "AR2": 880,
+      "BOWL1": 760,
+      "BOWL2": 740,
+      "BOWL3": 680
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/264.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/125.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "younis-khan",
-    "name": "Younis Khan",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -45,
-      "ODI": 5,
-      "Test": 55
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2015.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "misbah-ul-haq",
-    "name": "Misbah-ul-Haq",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": -20,
-      "ODI": 15,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/1220.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "saeed-ajmal",
-    "name": "Saeed Ajmal",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 900,
-    "formatModifiers": {
-      "T20": 20,
-      "ODI": 30,
-      "Test": 15
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1241.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "mohammad-hafeez",
-    "name": "Mohammad Hafeez",
-    "country": "PAK",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 2",
-    "secondaryRoles": [
-      "All-Rounder 1",
-      "Spinner",
-      "Middle Order"
-    ],
-    "baseRating": 855,
-    "formatModifiers": {
-      "T20": 25,
-      "ODI": 20,
-      "Test": -35
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/21.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "mahela-jayawardene",
-    "name": "Mahela Jayawardene",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Middle Order",
-    "secondaryRoles": [
-      "Top Order",
-      "Finisher"
-    ],
-    "baseRating": 915,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 20,
-      "Test": 30
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1433.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "tillakaratne-dilshan",
-    "name": "Tillakaratne Dilshan",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": 20,
-      "ODI": 30,
-      "Test": -10
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/1268.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "rangana-herath",
-    "name": "Rangana Herath",
-    "country": "SL",
-    "handedness": "LHB",
-    "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": -60,
-      "ODI": -10,
-      "Test": 55
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/163.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "angelo-mathews",
-    "name": "Angelo Mathews",
-    "country": "SL",
-    "handedness": "RHB",
-    "primaryRole": "All-Rounder 1",
-    "secondaryRoles": [
-      "All-Rounder 2",
-      "Fast Bowler 2",
-      "Finisher"
-    ],
-    "baseRating": 855,
-    "formatModifiers": {
-      "T20": -25,
-      "ODI": 15,
-      "Test": 25
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/185.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "bhuvneshwar-kumar",
-    "name": "Bhuvneshwar Kumar",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 865,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": 15,
-      "Test": -25
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/280.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "yuzvendra-chahal",
+    "id": "ipl-yuzvendra-chahal-standard",
+    "mode": "IPL",
     "name": "Yuzvendra Chahal",
     "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
     "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
     "primaryRole": "Spinner",
-    "secondaryRoles": [
-      "All-Rounder 2"
-    ],
-    "baseRating": 870,
-    "formatModifiers": {
-      "T20": 35,
-      "ODI": 15,
-      "Test": -90
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 400,
+      "MD2": 430,
+      "WK": 340,
+      "AR1": 590,
+      "AR2": 640,
+      "BOWL1": 845,
+      "BOWL2": 820,
+      "BOWL3": 945
     },
-    "era": "modern",
+    "baseRating": 945,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/273.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "mohammed-shami",
-    "name": "Mohammed Shami",
-    "country": "IND",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 1",
-    "secondaryRoles": [
-      "Fast Bowler 2"
-    ],
-    "baseRating": 910,
-    "formatModifiers": {
-      "T20": -15,
-      "ODI": 35,
-      "Test": 25
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/57.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "rinku-singh",
+    "id": "ipl-rinku-singh-standard",
+    "mode": "IPL",
     "name": "Rinku Singh",
     "country": "IND",
-    "handedness": "LHB",
-    "primaryRole": "Finisher",
-    "secondaryRoles": [
-      "Middle Order"
-    ],
-    "baseRating": 840,
-    "formatModifiers": {
-      "T20": 60,
-      "ODI": -25,
-      "Test": -110
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/3215.png",
     "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "nicholas-pooran",
-    "name": "Nicholas Pooran",
-    "country": "WI",
     "handedness": "LHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Middle Order",
-      "Finisher"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": 55,
-      "ODI": 5,
-      "Test": -95
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 750,
+      "OP2": 745,
+      "TP": 820,
+      "MD1": 870,
+      "MD2": 930,
+      "WK": 500,
+      "AR1": 720,
+      "AR2": 640,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
     },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/736.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
-    "source": "sportmonks-csv"
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/3215.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "heinrich-klaasen",
+    "id": "ipl-heinrich-klaasen-standard",
+    "mode": "IPL",
     "name": "Heinrich Klaasen",
     "country": "SA",
-    "handedness": "RHB",
-    "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Middle Order",
-      "Finisher"
-    ],
-    "baseRating": 895,
-    "formatModifiers": {
-      "T20": 45,
-      "ODI": 30,
-      "Test": -65
-    },
-    "era": "modern",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/65.png",
     "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
-    "source": "sportmonks-csv"
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 815,
+      "OP2": 810,
+      "TP": 880,
+      "MD1": 925,
+      "MD2": 945,
+      "WK": 950,
+      "AR1": 770,
+      "AR2": 690,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 950,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/65.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "tim-southee",
+    "id": "ipl-suresh-raina-standard",
+    "mode": "IPL",
+    "name": "Suresh Raina",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 850,
+      "TP": 950,
+      "MD1": 915,
+      "MD2": 875,
+      "WK": 540,
+      "AR1": 760,
+      "AR2": 690,
+      "BOWL1": 500,
+      "BOWL2": 475,
+      "BOWL3": 560
+    },
+    "baseRating": 950,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/277.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-bhuvneshwar-kumar-standard",
+    "mode": "IPL",
+    "name": "Bhuvneshwar Kumar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 420,
+      "OP2": 415,
+      "TP": 455,
+      "MD1": 490,
+      "MD2": 525,
+      "WK": 380,
+      "AR1": 695,
+      "AR2": 745,
+      "BOWL1": 915,
+      "BOWL2": 935,
+      "BOWL3": 845
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/280.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-dwayne-bravo-standard",
+    "mode": "IPL",
+    "name": "Dwayne Bravo",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 620,
+      "OP2": 610,
+      "TP": 690,
+      "MD1": 760,
+      "MD2": 825,
+      "WK": 490,
+      "AR1": 920,
+      "AR2": 935,
+      "BOWL1": 885,
+      "BOWL2": 870,
+      "BOWL3": 815
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/439.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-kl-rahul-standard",
+    "mode": "IPL",
+    "name": "KL Rahul",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 925,
+      "OP2": 930,
+      "TP": 895,
+      "MD1": 855,
+      "MD2": 810,
+      "WK": 885,
+      "AR1": 710,
+      "AR2": 630,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/47.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-trent-boult-standard",
+    "mode": "IPL",
+    "name": "Trent Boult",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 395,
+      "OP2": 390,
+      "TP": 425,
+      "MD1": 455,
+      "MD2": 485,
+      "WK": 360,
+      "AR1": 650,
+      "AR2": 705,
+      "BOWL1": 945,
+      "BOWL2": 925,
+      "BOWL3": 830
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/221.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-sanju-samson-standard",
+    "mode": "IPL",
+    "name": "Sanju Samson",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 910,
+      "MD1": 875,
+      "MD2": 835,
+      "WK": 920,
+      "AR1": 700,
+      "AR2": 620,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/2900.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-nicholas-pooran-standard",
+    "mode": "IPL",
+    "name": "Nicholas Pooran",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 885,
+      "MD1": 920,
+      "MD2": 940,
+      "WK": 915,
+      "AR1": 730,
+      "AR2": 650,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/736.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-chris-martin-standard",
+    "mode": "Worst XI",
+    "name": "Chris Martin",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 310,
+      "OP2": 305,
+      "TP": 320,
+      "MD1": 330,
+      "MD2": 340,
+      "WK": 290,
+      "AR1": 390,
+      "AR2": 420,
+      "BOWL1": 610,
+      "BOWL2": 635,
+      "BOWL3": 560
+    },
+    "baseRating": 635,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/1952.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ashok-dinda-standard",
+    "mode": "Worst XI",
+    "name": "Ashok Dinda",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 380,
+      "MD1": 395,
+      "MD2": 410,
+      "WK": 320,
+      "AR1": 470,
+      "AR2": 500,
+      "BOWL1": 595,
+      "BOWL2": 610,
+      "BOWL3": 540
+    },
+    "baseRating": 595,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/2696.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-danny-morrison-standard",
+    "mode": "Worst XI",
+    "name": "Danny Morrison",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 320,
+      "OP2": 315,
+      "TP": 330,
+      "MD1": 340,
+      "MD2": 355,
+      "WK": 300,
+      "AR1": 410,
+      "AR2": 440,
+      "BOWL1": 620,
+      "BOWL2": 635,
+      "BOWL3": 565
+    },
+    "baseRating": 635,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-courtney-walsh-bat-standard",
+    "mode": "Worst XI",
+    "name": "Courtney Walsh (Bat)",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 315,
+      "OP2": 310,
+      "TP": 325,
+      "MD1": 335,
+      "MD2": 350,
+      "WK": 295,
+      "AR1": 420,
+      "AR2": 450,
+      "BOWL1": 655,
+      "BOWL2": 665,
+      "BOWL3": 590
+    },
+    "baseRating": 655,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-glenn-mcgrath-bat-standard",
+    "mode": "Worst XI",
+    "name": "Glenn McGrath (Bat)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 325,
+      "OP2": 320,
+      "TP": 335,
+      "MD1": 345,
+      "MD2": 360,
+      "WK": 305,
+      "AR1": 430,
+      "AR2": 460,
+      "BOWL1": 645,
+      "BOWL2": 660,
+      "BOWL3": 585
+    },
+    "baseRating": 585,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/1514.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-kamran-akmal-wk-standard",
+    "mode": "Worst XI",
+    "name": "Kamran Akmal (WK)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 560,
+      "OP2": 555,
+      "TP": 580,
+      "MD1": 570,
+      "MD2": 545,
+      "WK": 420,
+      "AR1": 490,
+      "AR2": 440,
+      "BOWL1": 310,
+      "BOWL2": 300,
+      "BOWL3": 310
+    },
+    "baseRating": 420,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/769.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-umar-akmal-standard",
+    "mode": "Worst XI",
+    "name": "Umar Akmal",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 520,
+      "OP2": 515,
+      "TP": 545,
+      "MD1": 560,
+      "MD2": 535,
+      "WK": 430,
+      "AR1": 460,
+      "AR2": 420,
+      "BOWL1": 310,
+      "BOWL2": 300,
+      "BOWL3": 310
+    },
+    "baseRating": 560,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/757.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-basil-thampi-standard",
+    "mode": "Worst XI",
+    "name": "Basil Thampi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 375,
+      "MD1": 390,
+      "MD2": 405,
+      "WK": 315,
+      "AR1": 455,
+      "AR2": 485,
+      "BOWL1": 580,
+      "BOWL2": 595,
+      "BOWL3": 520
+    },
+    "baseRating": 580,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/3227.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ben-stokes-final-over-standard",
+    "mode": "Worst XI",
+    "name": "Ben Stokes (Final Over)",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 540,
+      "OP2": 535,
+      "TP": 560,
+      "MD1": 575,
+      "MD2": 585,
+      "WK": 400,
+      "AR1": 550,
+      "AR2": 520,
+      "BOWL1": 480,
+      "BOWL2": 470,
+      "BOWL3": 410
+    },
+    "baseRating": 550,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/158.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-kedar-jadhav-standard",
+    "mode": "Worst XI",
+    "name": "Kedar Jadhav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 510,
+      "OP2": 505,
+      "TP": 540,
+      "MD1": 565,
+      "MD2": 555,
+      "WK": 410,
+      "AR1": 525,
+      "AR2": 500,
+      "BOWL1": 430,
+      "BOWL2": 420,
+      "BOWL3": 460
+    },
+    "baseRating": 500,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/286.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-vijay-shankar-standard",
+    "mode": "Worst XI",
+    "name": "Vijay Shankar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 530,
+      "OP2": 525,
+      "TP": 560,
+      "MD1": 580,
+      "MD2": 565,
+      "WK": 410,
+      "AR1": 545,
+      "AR2": 515,
+      "BOWL1": 465,
+      "BOWL2": 455,
+      "BOWL3": 400
+    },
+    "baseRating": 545,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/3107.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-riyan-parag-2020-23-standard",
+    "mode": "Worst XI",
+    "name": "Riyan Parag (2020-23)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 495,
+      "OP2": 490,
+      "TP": 520,
+      "MD1": 545,
+      "MD2": 560,
+      "WK": 390,
+      "AR1": 495,
+      "AR2": 465,
+      "BOWL1": 410,
+      "BOWL2": 400,
+      "BOWL3": 430
+    },
+    "baseRating": 560,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/4922.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-daniel-sams-standard",
+    "mode": "Worst XI",
+    "name": "Daniel Sams",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 430,
+      "OP2": 425,
+      "TP": 455,
+      "MD1": 475,
+      "MD2": 490,
+      "WK": 340,
+      "AR1": 515,
+      "AR2": 530,
+      "BOWL1": 545,
+      "BOWL2": 535,
+      "BOWL3": 470
+    },
+    "baseRating": 530,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/902.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-tymal-mills-standard",
+    "mode": "Worst XI",
+    "name": "Tymal Mills",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 345,
+      "OP2": 340,
+      "TP": 360,
+      "MD1": 375,
+      "MD2": 390,
+      "WK": 305,
+      "AR1": 435,
+      "AR2": 465,
+      "BOWL1": 585,
+      "BOWL2": 595,
+      "BOWL3": 510
+    },
+    "baseRating": 585,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/361.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-prasidh-krishna-t20-standard",
+    "mode": "Worst XI",
+    "name": "Prasidh Krishna (T20)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 355,
+      "OP2": 350,
+      "TP": 370,
+      "MD1": 385,
+      "MD2": 400,
+      "WK": 310,
+      "AR1": 445,
+      "AR2": 475,
+      "BOWL1": 575,
+      "BOWL2": 590,
+      "BOWL3": 515
+    },
+    "baseRating": 590,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/3374.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-shoaib-malik-wc-2019-standard",
+    "mode": "Worst XI",
+    "name": "Shoaib Malik (WC 2019)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 485,
+      "OP2": 480,
+      "TP": 515,
+      "MD1": 530,
+      "MD2": 520,
+      "WK": 390,
+      "AR1": 505,
+      "AR2": 480,
+      "BOWL1": 425,
+      "BOWL2": 415,
+      "BOWL3": 450
+    },
+    "baseRating": 520,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/264.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-quinton-de-kock-standard",
+    "mode": "Classic",
+    "name": "Quinton de Kock",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 910,
+      "TP": 865,
+      "MD1": 835,
+      "MD2": 800,
+      "WK": 930,
+      "AR1": 680,
+      "AR2": 610,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/77.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-faf-du-plessis-standard",
+    "mode": "Classic",
+    "name": "Faf du Plessis",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 895,
+      "OP2": 890,
+      "TP": 920,
+      "MD1": 895,
+      "MD2": 850,
+      "WK": 520,
+      "AR1": 670,
+      "AR2": 600,
+      "BOWL1": 410,
+      "BOWL2": 400,
+      "BOWL3": 430
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/75.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-glenn-maxwell-standard",
+    "mode": "Classic",
+    "name": "Glenn Maxwell",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 810,
+      "OP2": 805,
+      "TP": 860,
+      "MD1": 905,
+      "MD2": 925,
+      "WK": 510,
+      "AR1": 915,
+      "AR2": 880,
+      "BOWL1": 650,
+      "BOWL2": 620,
+      "BOWL3": 740
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/40.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-shakib-al-hasan-standard",
+    "mode": "Classic",
+    "name": "Shakib Al Hasan",
+    "country": "BAN",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 710,
+      "TP": 825,
+      "MD1": 875,
+      "MD2": 865,
+      "WK": 530,
+      "AR1": 940,
+      "AR2": 930,
+      "BOWL1": 810,
+      "BOWL2": 795,
+      "BOWL3": 885
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/239.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mitchell-marsh-standard",
+    "mode": "Classic",
+    "name": "Mitchell Marsh",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 885,
+      "MD1": 875,
+      "MD2": 860,
+      "WK": 500,
+      "AR1": 895,
+      "AR2": 865,
+      "BOWL1": 760,
+      "BOWL2": 745,
+      "BOWL3": 650
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/31.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-josh-hazlewood-standard",
+    "mode": "Classic",
+    "name": "Josh Hazlewood",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 380,
+      "OP2": 375,
+      "TP": 405,
+      "MD1": 430,
+      "MD2": 455,
+      "WK": 355,
+      "AR1": 625,
+      "AR2": 680,
+      "BOWL1": 935,
+      "BOWL2": 945,
+      "BOWL3": 825
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/191.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-ravichandran-ashwin-standard",
+    "mode": "Classic",
+    "name": "Ravichandran Ashwin",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 540,
+      "OP2": 530,
+      "TP": 610,
+      "MD1": 665,
+      "MD2": 710,
+      "WK": 410,
+      "AR1": 880,
+      "AR2": 910,
+      "BOWL1": 870,
+      "BOWL2": 850,
+      "BOWL3": 945
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/54.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mohammed-shami-standard",
+    "mode": "Classic",
+    "name": "Mohammed Shami",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 420,
+      "MD1": 450,
+      "MD2": 480,
+      "WK": 360,
+      "AR1": 645,
+      "AR2": 695,
+      "BOWL1": 935,
+      "BOWL2": 940,
+      "BOWL3": 820
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/57.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mohammad-rizwan-standard",
+    "mode": "Classic",
+    "name": "Mohammad Rizwan",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 890,
+      "OP2": 895,
+      "TP": 875,
+      "MD1": 840,
+      "MD2": 810,
+      "WK": 925,
+      "AR1": 670,
+      "AR2": 600,
+      "BOWL1": 375,
+      "BOWL2": 365,
+      "BOWL3": 385
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/20.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-shadab-khan-standard",
+    "mode": "Classic",
+    "name": "Shadab Khan",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 640,
+      "OP2": 635,
+      "TP": 710,
+      "MD1": 765,
+      "MD2": 790,
+      "WK": 480,
+      "AR1": 855,
+      "AR2": 870,
+      "BOWL1": 770,
+      "BOWL2": 750,
+      "BOWL3": 835
+    },
+    "baseRating": 870,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/13.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-wanindu-hasaranga-standard",
+    "mode": "Classic",
+    "name": "Wanindu Hasaranga",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 580,
+      "OP2": 575,
+      "TP": 640,
+      "MD1": 690,
+      "MD2": 735,
+      "WK": 440,
+      "AR1": 850,
+      "AR2": 885,
+      "BOWL1": 840,
+      "BOWL2": 820,
+      "BOWL3": 920
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/4916.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-sam-curran-standard",
+    "mode": "Classic",
+    "name": "Sam Curran",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 650,
+      "OP2": 645,
+      "TP": 710,
+      "MD1": 755,
+      "MD2": 800,
+      "WK": 470,
+      "AR1": 865,
+      "AR2": 885,
+      "BOWL1": 825,
+      "BOWL2": 815,
+      "BOWL3": 735
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/134.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-jonny-bairstow-standard",
+    "mode": "Classic",
+    "name": "Jonny Bairstow",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 905,
+      "OP2": 900,
+      "TP": 865,
+      "MD1": 850,
+      "MD2": 825,
+      "WK": 915,
+      "AR1": 680,
+      "AR2": 610,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/151.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-shreyas-iyer-standard",
+    "mode": "Classic",
+    "name": "Shreyas Iyer",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 810,
+      "OP2": 805,
+      "TP": 895,
+      "MD1": 925,
+      "MD2": 885,
+      "WK": 510,
+      "AR1": 665,
+      "AR2": 595,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/2813.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-shikhar-dhawan-standard",
+    "mode": "Classic",
+    "name": "Shikhar Dhawan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 910,
+      "TP": 865,
+      "MD1": 810,
+      "MD2": 760,
+      "WK": 490,
+      "AR1": 635,
+      "AR2": 565,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 405
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/285.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-yuvraj-singh-standard",
+    "mode": "Classic",
+    "name": "Yuvraj Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 790,
+      "OP2": 780,
+      "TP": 865,
+      "MD1": 925,
+      "MD2": 945,
+      "WK": 510,
+      "AR1": 910,
+      "AR2": 855,
+      "BOWL1": 670,
+      "BOWL2": 640,
+      "BOWL3": 755
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/1727.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-zaheer-khan-standard",
+    "mode": "Classic",
+    "name": "Zaheer Khan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 410,
+      "OP2": 405,
+      "TP": 445,
+      "MD1": 480,
+      "MD2": 515,
+      "WK": 375,
+      "AR1": 675,
+      "AR2": 725,
+      "BOWL1": 930,
+      "BOWL2": 920,
+      "BOWL3": 820
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/1739.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-ross-taylor-standard",
+    "mode": "Classic",
+    "name": "Ross Taylor",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 795,
+      "OP2": 790,
+      "TP": 880,
+      "MD1": 920,
+      "MD2": 895,
+      "WK": 510,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/209.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-hashim-amla-standard",
+    "mode": "Classic",
+    "name": "Hashim Amla",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 925,
+      "OP2": 930,
+      "TP": 910,
+      "MD1": 860,
+      "MD2": 805,
+      "WK": 500,
+      "AR1": 640,
+      "AR2": 570,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/613.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-fakhar-zaman-standard",
+    "mode": "Classic",
+    "name": "Fakhar Zaman",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 885,
+      "OP2": 880,
+      "TP": 835,
+      "MD1": 785,
+      "MD2": 740,
+      "WK": 480,
+      "AR1": 630,
+      "AR2": 565,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 410
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/6.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mark-wood-standard",
+    "mode": "Classic",
+    "name": "Mark Wood",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 420,
+      "MD1": 450,
+      "MD2": 485,
+      "WK": 360,
+      "AR1": 645,
+      "AR2": 695,
+      "BOWL1": 920,
+      "BOWL2": 910,
+      "BOWL3": 795
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/160.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-kusal-mendis-standard",
+    "mode": "Classic",
+    "name": "Kusal Mendis",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 865,
+      "MD1": 845,
+      "MD2": 810,
+      "WK": 885,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/166.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-jason-holder-standard",
+    "mode": "Classic",
+    "name": "Jason Holder",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 590,
+      "OP2": 585,
+      "TP": 655,
+      "MD1": 710,
+      "MD2": 765,
+      "WK": 450,
+      "AR1": 875,
+      "AR2": 895,
+      "BOWL1": 860,
+      "BOWL2": 850,
+      "BOWL3": 765
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/100.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-tim-southee-standard",
+    "mode": "Classic",
     "name": "Tim Southee",
     "country": "NZ",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 875,
-    "formatModifiers": {
-      "T20": 15,
-      "ODI": 10,
-      "Test": 20
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/228.png",
     "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
-    "source": "sportmonks-csv"
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 420,
+      "OP2": 415,
+      "TP": 455,
+      "MD1": 495,
+      "MD2": 535,
+      "WK": 375,
+      "AR1": 695,
+      "AR2": 745,
+      "BOWL1": 910,
+      "BOWL2": 920,
+      "BOWL3": 810
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/228.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "tamim-iqbal",
+    "id": "rising-stars-sai-sudharsan-standard",
+    "mode": "Rising Stars",
+    "name": "Sai Sudharsan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 885,
+      "OP2": 890,
+      "TP": 875,
+      "MD1": 835,
+      "MD2": 785,
+      "WK": 500,
+      "AR1": 650,
+      "AR2": 585,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/28955.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-riyan-parag-standard",
+    "mode": "Rising Stars",
+    "name": "Riyan Parag",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 790,
+      "OP2": 785,
+      "TP": 840,
+      "MD1": 875,
+      "MD2": 865,
+      "WK": 500,
+      "AR1": 810,
+      "AR2": 760,
+      "BOWL1": 590,
+      "BOWL2": 570,
+      "BOWL3": 660
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/4922.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-harshit-rana-standard",
+    "mode": "Rising Stars",
+    "name": "Harshit Rana",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 415,
+      "OP2": 410,
+      "TP": 445,
+      "MD1": 480,
+      "MD2": 510,
+      "WK": 375,
+      "AR1": 640,
+      "AR2": 685,
+      "BOWL1": 845,
+      "BOWL2": 855,
+      "BOWL3": 760
+    },
+    "baseRating": 855,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-mayank-yadav-standard",
+    "mode": "Rising Stars",
+    "name": "Mayank Yadav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 385,
+      "MD1": 410,
+      "MD2": 435,
+      "WK": 345,
+      "AR1": 575,
+      "AR2": 620,
+      "BOWL1": 865,
+      "BOWL2": 850,
+      "BOWL3": 765
+    },
+    "baseRating": 865,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-arshdeep-singh-standard",
+    "mode": "Rising Stars",
+    "name": "Arshdeep Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 420,
+      "MD1": 450,
+      "MD2": 480,
+      "WK": 360,
+      "AR1": 625,
+      "AR2": 675,
+      "BOWL1": 895,
+      "BOWL2": 875,
+      "BOWL3": 815
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/4880.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-ravi-bishnoi-standard",
+    "mode": "Rising Stars",
+    "name": "Ravi Bishnoi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 615,
+      "AR2": 665,
+      "BOWL1": 825,
+      "BOWL2": 805,
+      "BOWL3": 890
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/9459.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-shashank-singh-standard",
+    "mode": "Rising Stars",
+    "name": "Shashank Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 735,
+      "TP": 805,
+      "MD1": 855,
+      "MD2": 880,
+      "WK": 485,
+      "AR1": 760,
+      "AR2": 700,
+      "BOWL1": 470,
+      "BOWL2": 450,
+      "BOWL3": 510
+    },
+    "baseRating": 880,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/3167.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-ashutosh-sharma-standard",
+    "mode": "Rising Stars",
+    "name": "Ashutosh Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 715,
+      "TP": 780,
+      "MD1": 830,
+      "MD2": 870,
+      "WK": 475,
+      "AR1": 710,
+      "AR2": 645,
+      "BOWL1": 410,
+      "BOWL2": 395,
+      "BOWL3": 430
+    },
+    "baseRating": 870,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-angkrish-raghuvanshi-standard",
+    "mode": "Rising Stars",
+    "name": "Angkrish Raghuvanshi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 825,
+      "OP2": 820,
+      "TP": 845,
+      "MD1": 810,
+      "MD2": 765,
+      "WK": 480,
+      "AR1": 645,
+      "AR2": 585,
+      "BOWL1": 415,
+      "BOWL2": 405,
+      "BOWL3": 440
+    },
+    "baseRating": 845,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-sam-konstas-standard",
+    "mode": "Rising Stars",
+    "name": "Sam Konstas",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 845,
+      "OP2": 840,
+      "TP": 815,
+      "MD1": 775,
+      "MD2": 725,
+      "WK": 470,
+      "AR1": 610,
+      "AR2": 550,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 405
+    },
+    "baseRating": 845,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-cooper-connolly-standard",
+    "mode": "Rising Stars",
+    "name": "Cooper Connolly",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 710,
+      "OP2": 705,
+      "TP": 765,
+      "MD1": 795,
+      "MD2": 785,
+      "WK": 480,
+      "AR1": 830,
+      "AR2": 810,
+      "BOWL1": 675,
+      "BOWL2": 655,
+      "BOWL3": 720
+    },
+    "baseRating": 830,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-jamie-smith-standard",
+    "mode": "Rising Stars",
+    "name": "Jamie Smith",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 790,
+      "OP2": 785,
+      "TP": 830,
+      "MD1": 860,
+      "MD2": 845,
+      "WK": 880,
+      "AR1": 680,
+      "AR2": 615,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 395
+    },
+    "baseRating": 880,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/3815.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-gus-atkinson-standard",
+    "mode": "Rising Stars",
+    "name": "Gus Atkinson",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 450,
+      "OP2": 445,
+      "TP": 490,
+      "MD1": 535,
+      "MD2": 570,
+      "WK": 390,
+      "AR1": 715,
+      "AR2": 755,
+      "BOWL1": 860,
+      "BOWL2": 870,
+      "BOWL3": 780
+    },
+    "baseRating": 870,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/5177.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-william-o-rourke-standard",
+    "mode": "Rising Stars",
+    "name": "William O'Rourke",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 395,
+      "MD1": 425,
+      "MD2": 455,
+      "WK": 350,
+      "AR1": 600,
+      "AR2": 645,
+      "BOWL1": 855,
+      "BOWL2": 845,
+      "BOWL3": 755
+    },
+    "baseRating": 855,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-gerald-coetzee-standard",
+    "mode": "Rising Stars",
+    "name": "Gerald Coetzee",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 470,
+      "MD1": 510,
+      "MD2": 545,
+      "WK": 380,
+      "AR1": 685,
+      "AR2": 730,
+      "BOWL1": 850,
+      "BOWL2": 855,
+      "BOWL3": 770
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/6463.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-kwena-maphaka-standard",
+    "mode": "Rising Stars",
+    "name": "Kwena Maphaka",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 385,
+      "MD1": 410,
+      "MD2": 435,
+      "WK": 345,
+      "AR1": 585,
+      "AR2": 630,
+      "BOWL1": 825,
+      "BOWL2": 815,
+      "BOWL3": 740
+    },
+    "baseRating": 825,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-dunith-wellalage-standard",
+    "mode": "Rising Stars",
+    "name": "Dunith Wellalage",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 640,
+      "OP2": 635,
+      "TP": 705,
+      "MD1": 755,
+      "MD2": 770,
+      "WK": 465,
+      "AR1": 835,
+      "AR2": 855,
+      "BOWL1": 775,
+      "BOWL2": 755,
+      "BOWL3": 840
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/34703.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-pathum-nissanka-standard",
+    "mode": "Rising Stars",
+    "name": "Pathum Nissanka",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 835,
+      "MD1": 790,
+      "MD2": 745,
+      "WK": 485,
+      "AR1": 620,
+      "AR2": 555,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 870,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/6403.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-ibrahim-zadran-standard",
+    "mode": "Rising Stars",
+    "name": "Ibrahim Zadran",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 860,
+      "TP": 830,
+      "MD1": 785,
+      "MD2": 740,
+      "WK": 480,
+      "AR1": 615,
+      "AR2": 550,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 860,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/375.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-rahmanullah-gurbaz-standard",
+    "mode": "Rising Stars",
+    "name": "Rahmanullah Gurbaz",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 865,
+      "OP2": 860,
+      "TP": 825,
+      "MD1": 790,
+      "MD2": 760,
+      "WK": 875,
+      "AR1": 640,
+      "AR2": 575,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/344.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-naseem-shah-standard",
+    "mode": "Rising Stars",
+    "name": "Naseem Shah",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 400,
+      "OP2": 395,
+      "TP": 430,
+      "MD1": 465,
+      "MD2": 495,
+      "WK": 365,
+      "AR1": 640,
+      "AR2": 690,
+      "BOWL1": 865,
+      "BOWL2": 855,
+      "BOWL3": 765
+    },
+    "baseRating": 865,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/4301.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-shamar-joseph-standard",
+    "mode": "Rising Stars",
+    "name": "Shamar Joseph",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 620,
+      "AR2": 670,
+      "BOWL1": 850,
+      "BOWL2": 840,
+      "BOWL3": 750
+    },
+    "baseRating": 850,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-rishad-hossain-standard",
+    "mode": "Rising Stars",
+    "name": "Rishad Hossain",
+    "country": "BAN",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 440,
+      "OP2": 435,
+      "TP": 480,
+      "MD1": 525,
+      "MD2": 560,
+      "WK": 380,
+      "AR1": 690,
+      "AR2": 735,
+      "BOWL1": 800,
+      "BOWL2": 785,
+      "BOWL3": 855
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/9384.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-musheer-khan-standard",
+    "mode": "Rising Stars",
+    "name": "Musheer Khan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 730,
+      "OP2": 725,
+      "TP": 785,
+      "MD1": 815,
+      "MD2": 795,
+      "WK": 480,
+      "AR1": 825,
+      "AR2": 800,
+      "BOWL1": 650,
+      "BOWL2": 630,
+      "BOWL3": 710
+    },
+    "baseRating": 825,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-rahul-dravid-standard",
+    "mode": "Legends",
+    "name": "Rahul Dravid",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 895,
+      "OP2": 890,
+      "TP": 975,
+      "MD1": 955,
+      "MD2": 910,
+      "WK": 825,
+      "AR1": 700,
+      "AR2": 620,
+      "BOWL1": 410,
+      "BOWL2": 395,
+      "BOWL3": 425
+    },
+    "baseRating": 975,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/1724.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-sourav-ganguly-standard",
+    "mode": "Legends",
+    "name": "Sourav Ganguly",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 945,
+      "OP2": 950,
+      "TP": 915,
+      "MD1": 875,
+      "MD2": 830,
+      "WK": 520,
+      "AR1": 760,
+      "AR2": 695,
+      "BOWL1": 535,
+      "BOWL2": 515,
+      "BOWL3": 560
+    },
+    "baseRating": 950,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/1733.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-vvs-laxman-standard",
+    "mode": "Legends",
+    "name": "VVS Laxman",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 815,
+      "OP2": 810,
+      "TP": 895,
+      "MD1": 945,
+      "MD2": 965,
+      "WK": 510,
+      "AR1": 690,
+      "AR2": 620,
+      "BOWL1": 405,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-anil-kumble-standard",
+    "mode": "Legends",
+    "name": "Anil Kumble",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 475,
+      "MD1": 520,
+      "MD2": 560,
+      "WK": 385,
+      "AR1": 710,
+      "AR2": 765,
+      "BOWL1": 920,
+      "BOWL2": 895,
+      "BOWL3": 970
+    },
+    "baseRating": 970,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/1742.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-kapil-dev-standard",
+    "mode": "Legends",
+    "name": "Kapil Dev",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 675,
+      "OP2": 670,
+      "TP": 765,
+      "MD1": 840,
+      "MD2": 895,
+      "WK": 505,
+      "AR1": 970,
+      "AR2": 960,
+      "BOWL1": 925,
+      "BOWL2": 910,
+      "BOWL3": 820
+    },
+    "baseRating": 970,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-sunil-gavaskar-standard",
+    "mode": "Legends",
+    "name": "Sunil Gavaskar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 975,
+      "OP2": 965,
+      "TP": 920,
+      "MD1": 865,
+      "MD2": 810,
+      "WK": 515,
+      "AR1": 665,
+      "AR2": 590,
+      "BOWL1": 410,
+      "BOWL2": 395,
+      "BOWL3": 420
+    },
+    "baseRating": 975,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-brett-lee-standard",
+    "mode": "Legends",
+    "name": "Brett Lee",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 470,
+      "MD1": 505,
+      "MD2": 540,
+      "WK": 385,
+      "AR1": 705,
+      "AR2": 755,
+      "BOWL1": 955,
+      "BOWL2": 945,
+      "BOWL3": 845
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/2084.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-matthew-hayden-standard",
+    "mode": "Legends",
+    "name": "Matthew Hayden",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 965,
+      "OP2": 960,
+      "TP": 895,
+      "MD1": 840,
+      "MD2": 790,
+      "WK": 505,
+      "AR1": 660,
+      "AR2": 585,
+      "BOWL1": 410,
+      "BOWL2": 395,
+      "BOWL3": 425
+    },
+    "baseRating": 965,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/1511.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-steve-waugh-standard",
+    "mode": "Legends",
+    "name": "Steve Waugh",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 825,
+      "OP2": 820,
+      "TP": 910,
+      "MD1": 950,
+      "MD2": 965,
+      "WK": 515,
+      "AR1": 815,
+      "AR2": 765,
+      "BOWL1": 580,
+      "BOWL2": 560,
+      "BOWL3": 540
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-michael-clarke-standard",
+    "mode": "Legends",
+    "name": "Michael Clarke",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 905,
+      "MD1": 945,
+      "MD2": 930,
+      "WK": 510,
+      "AR1": 745,
+      "AR2": 685,
+      "BOWL1": 495,
+      "BOWL2": 470,
+      "BOWL3": 585
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/1505.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-shoaib-akhtar-standard",
+    "mode": "Legends",
+    "name": "Shoaib Akhtar",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 635,
+      "AR2": 685,
+      "BOWL1": 960,
+      "BOWL2": 945,
+      "BOWL3": 840
+    },
+    "baseRating": 960,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/2144.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-waqar-younis-standard",
+    "mode": "Legends",
+    "name": "Waqar Younis",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 410,
+      "MD1": 440,
+      "MD2": 470,
+      "WK": 355,
+      "AR1": 630,
+      "AR2": 680,
+      "BOWL1": 965,
+      "BOWL2": 975,
+      "BOWL3": 865
+    },
+    "baseRating": 975,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-inzamam-ul-haq-standard",
+    "mode": "Legends",
+    "name": "Inzamam-ul-Haq",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 820,
+      "OP2": 815,
+      "TP": 905,
+      "MD1": 955,
+      "MD2": 940,
+      "WK": 505,
+      "AR1": 665,
+      "AR2": 590,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/1997.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-mahela-jayawardene-standard",
+    "mode": "Legends",
+    "name": "Mahela Jayawardene",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 850,
+      "TP": 935,
+      "MD1": 960,
+      "MD2": 925,
+      "WK": 515,
+      "AR1": 690,
+      "AR2": 615,
+      "BOWL1": 405,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 960,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1433.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-sanath-jayasuriya-standard",
+    "mode": "Legends",
+    "name": "Sanath Jayasuriya",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 955,
+      "OP2": 950,
+      "TP": 885,
+      "MD1": 830,
+      "MD2": 785,
+      "WK": 500,
+      "AR1": 865,
+      "AR2": 810,
+      "BOWL1": 680,
+      "BOWL2": 650,
+      "BOWL3": 775
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/1775.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-shaun-pollock-standard",
+    "mode": "Legends",
+    "name": "Shaun Pollock",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 560,
+      "OP2": 555,
+      "TP": 625,
+      "MD1": 690,
+      "MD2": 745,
+      "WK": 445,
+      "AR1": 895,
+      "AR2": 930,
+      "BOWL1": 945,
+      "BOWL2": 950,
+      "BOWL3": 840
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/1643.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-graeme-smith-standard",
+    "mode": "Legends",
+    "name": "Graeme Smith",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 940,
+      "OP2": 935,
+      "TP": 885,
+      "MD1": 835,
+      "MD2": 785,
+      "WK": 500,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 415,
+      "BOWL2": 400,
+      "BOWL3": 435
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/1610.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-allan-donald-standard",
+    "mode": "Legends",
+    "name": "Allan Donald",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 635,
+      "AR2": 685,
+      "BOWL1": 965,
+      "BOWL2": 955,
+      "BOWL3": 850
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-garfield-sobers-rare",
+    "mode": "Legends",
+    "name": "Garfield Sobers",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 945,
+      "MD1": 965,
+      "MD2": 940,
+      "WK": 550,
+      "AR1": 990,
+      "AR2": 975,
+      "BOWL1": 910,
+      "BOWL2": 895,
+      "BOWL3": 865
+    },
+    "baseRating": 990,
+    "imageUrl": null,
+    "cardType": "rare",
+    "isRare": true,
+    "rareTitle": "Sir Gary",
+    "rarityBadge": "RARE",
+    "rarityMultiplier": 1.15,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-malcolm-marshall-standard",
+    "mode": "Legends",
+    "name": "Malcolm Marshall",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 475,
+      "MD1": 520,
+      "MD2": 560,
+      "WK": 385,
+      "AR1": 735,
+      "AR2": 785,
+      "BOWL1": 985,
+      "BOWL2": 975,
+      "BOWL3": 880
+    },
+    "baseRating": 985,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-ian-botham-standard",
+    "mode": "Legends",
+    "name": "Ian Botham",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 670,
+      "OP2": 665,
+      "TP": 760,
+      "MD1": 840,
+      "MD2": 885,
+      "WK": 500,
+      "AR1": 960,
+      "AR2": 950,
+      "BOWL1": 915,
+      "BOWL2": 900,
+      "BOWL3": 815
+    },
+    "baseRating": 960,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-kevin-pietersen-standard",
+    "mode": "Legends",
+    "name": "Kevin Pietersen",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 850,
+      "TP": 920,
+      "MD1": 950,
+      "MD2": 920,
+      "WK": 510,
+      "AR1": 710,
+      "AR2": 640,
+      "BOWL1": 460,
+      "BOWL2": 440,
+      "BOWL3": 515
+    },
+    "baseRating": 950,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1337.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-james-anderson-standard",
+    "mode": "Legends",
+    "name": "James Anderson",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 400,
+      "MD1": 425,
+      "MD2": 450,
+      "WK": 350,
+      "AR1": 615,
+      "AR2": 665,
+      "BOWL1": 960,
+      "BOWL2": 975,
+      "BOWL3": 855
+    },
+    "baseRating": 975,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/141.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-brendon-mccullum-standard",
+    "mode": "Legends",
+    "name": "Brendon McCullum",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 925,
+      "TP": 875,
+      "MD1": 835,
+      "MD2": 815,
+      "WK": 915,
+      "AR1": 710,
+      "AR2": 635,
+      "BOWL1": 395,
+      "BOWL2": 380,
+      "BOWL3": 405
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/357.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-shane-watson-standard",
+    "mode": "IPL",
+    "name": "Shane Watson",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 925,
+      "TP": 895,
+      "MD1": 860,
+      "MD2": 825,
+      "WK": 510,
+      "AR1": 945,
+      "AR2": 910,
+      "BOWL1": 825,
+      "BOWL2": 810,
+      "BOWL3": 725
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/787.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-brendon-mccullum-ipl-standard",
+    "mode": "IPL",
+    "name": "Brendon McCullum (IPL)",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 920,
+      "OP2": 915,
+      "TP": 865,
+      "MD1": 815,
+      "MD2": 770,
+      "WK": 885,
+      "AR1": 680,
+      "AR2": 605,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 395
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/357.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-gautam-gambhir-standard",
+    "mode": "IPL",
+    "name": "Gautam Gambhir",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 910,
+      "TP": 880,
+      "MD1": 830,
+      "MD2": 780,
+      "WK": 495,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/2267.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-harbhajan-singh-standard",
+    "mode": "IPL",
+    "name": "Harbhajan Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 470,
+      "OP2": 465,
+      "TP": 515,
+      "MD1": 560,
+      "MD2": 600,
+      "WK": 390,
+      "AR1": 745,
+      "AR2": 785,
+      "BOWL1": 865,
+      "BOWL2": 845,
+      "BOWL3": 930
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/1736.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-amit-mishra-standard",
+    "mode": "IPL",
+    "name": "Amit Mishra",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 385,
+      "MD1": 410,
+      "MD2": 435,
+      "WK": 345,
+      "AR1": 600,
+      "AR2": 650,
+      "BOWL1": 835,
+      "BOWL2": 815,
+      "BOWL3": 925
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/2672.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-deepak-chahar-standard",
+    "mode": "IPL",
+    "name": "Deepak Chahar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 440,
+      "OP2": 435,
+      "TP": 475,
+      "MD1": 515,
+      "MD2": 550,
+      "WK": 380,
+      "AR1": 715,
+      "AR2": 755,
+      "BOWL1": 880,
+      "BOWL2": 895,
+      "BOWL3": 795
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/279.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-axar-patel-standard",
+    "mode": "IPL",
+    "name": "Axar Patel",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 620,
+      "OP2": 615,
+      "TP": 695,
+      "MD1": 765,
+      "MD2": 815,
+      "WK": 465,
+      "AR1": 905,
+      "AR2": 925,
+      "BOWL1": 840,
+      "BOWL2": 820,
+      "BOWL3": 910
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/815.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-varun-chakravarthy-standard",
+    "mode": "IPL",
+    "name": "Varun Chakravarthy",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 405,
+      "MD2": 430,
+      "WK": 340,
+      "AR1": 585,
+      "AR2": 635,
+      "BOWL1": 855,
+      "BOWL2": 835,
+      "BOWL3": 935
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/4877.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-kuldeep-yadav-standard",
+    "mode": "IPL",
+    "name": "Kuldeep Yadav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 390,
+      "MD1": 415,
+      "MD2": 445,
+      "WK": 345,
+      "AR1": 605,
+      "AR2": 655,
+      "BOWL1": 850,
+      "BOWL2": 830,
+      "BOWL3": 935
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/56.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-ruturaj-gaikwad-standard",
+    "mode": "IPL",
+    "name": "Ruturaj Gaikwad",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 910,
+      "TP": 885,
+      "MD1": 840,
+      "MD2": 790,
+      "WK": 495,
+      "AR1": 645,
+      "AR2": 580,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/4856.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-phil-salt-standard",
+    "mode": "IPL",
+    "name": "Phil Salt",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 910,
+      "OP2": 905,
+      "TP": 855,
+      "MD1": 815,
+      "MD2": 775,
+      "WK": 905,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/3431.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-liam-livingstone-standard",
+    "mode": "IPL",
+    "name": "Liam Livingstone",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 770,
+      "OP2": 765,
+      "TP": 830,
+      "MD1": 875,
+      "MD2": 905,
+      "WK": 495,
+      "AR1": 895,
+      "AR2": 865,
+      "BOWL1": 715,
+      "BOWL2": 690,
+      "BOWL3": 775
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/780.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-tim-david-standard",
+    "mode": "IPL",
+    "name": "Tim David",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 685,
+      "OP2": 680,
+      "TP": 765,
+      "MD1": 845,
+      "MD2": 915,
+      "WK": 480,
+      "AR1": 795,
+      "AR2": 735,
+      "BOWL1": 460,
+      "BOWL2": 440,
+      "BOWL3": 480
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/617.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-marcus-stoinis-standard",
+    "mode": "IPL",
+    "name": "Marcus Stoinis",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 785,
+      "OP2": 780,
+      "TP": 835,
+      "MD1": 870,
+      "MD2": 895,
+      "WK": 490,
+      "AR1": 900,
+      "AR2": 870,
+      "BOWL1": 775,
+      "BOWL2": 760,
+      "BOWL3": 675
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/199.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-krunal-pandya-standard",
+    "mode": "IPL",
+    "name": "Krunal Pandya",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 640,
+      "OP2": 635,
+      "TP": 710,
+      "MD1": 770,
+      "MD2": 815,
+      "WK": 470,
+      "AR1": 875,
+      "AR2": 885,
+      "BOWL1": 795,
+      "BOWL2": 780,
+      "BOWL3": 850
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2687.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-mohit-sharma-standard",
+    "mode": "IPL",
+    "name": "Mohit Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 395,
+      "MD1": 420,
+      "MD2": 450,
+      "WK": 350,
+      "AR1": 615,
+      "AR2": 665,
+      "BOWL1": 885,
+      "BOWL2": 900,
+      "BOWL3": 815
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/2348.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-t-natarajan-standard",
+    "mode": "IPL",
+    "name": "T Natarajan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 385,
+      "MD1": 410,
+      "MD2": 435,
+      "WK": 345,
+      "AR1": 595,
+      "AR2": 645,
+      "BOWL1": 895,
+      "BOWL2": 875,
+      "BOWL3": 825
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/3218.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-mohammed-siraj-standard",
+    "mode": "IPL",
+    "name": "Mohammed Siraj",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 410,
+      "MD1": 440,
+      "MD2": 470,
+      "WK": 355,
+      "AR1": 625,
+      "AR2": 675,
+      "BOWL1": 905,
+      "BOWL2": 895,
+      "BOWL3": 800
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/59.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-ishan-kishan-standard",
+    "mode": "IPL",
+    "name": "Ishan Kishan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 885,
+      "OP2": 880,
+      "TP": 845,
+      "MD1": 805,
+      "MD2": 765,
+      "WK": 895,
+      "AR1": 640,
+      "AR2": 575,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/3122.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-devon-conway-standard",
+    "mode": "IPL",
+    "name": "Devon Conway",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 900,
+      "OP2": 905,
+      "TP": 875,
+      "MD1": 830,
+      "MD2": 780,
+      "WK": 865,
+      "AR1": 645,
+      "AR2": 580,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/4817.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-ambati-rayudu-standard",
+    "mode": "IPL",
+    "name": "Ambati Rayudu",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 815,
+      "OP2": 810,
+      "TP": 875,
+      "MD1": 905,
+      "MD2": 885,
+      "WK": 820,
+      "AR1": 665,
+      "AR2": 595,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/282.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-michael-hussey-standard",
+    "mode": "IPL",
+    "name": "Michael Hussey",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 915,
+      "OP2": 920,
+      "TP": 895,
+      "MD1": 855,
+      "MD2": 810,
+      "WK": 500,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/1520.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-robin-uthappa-standard",
+    "mode": "IPL",
+    "name": "Robin Uthappa",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 890,
+      "OP2": 885,
+      "TP": 875,
+      "MD1": 840,
+      "MD2": 795,
+      "WK": 845,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/1760.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-imran-tahir-standard",
+    "mode": "IPL",
+    "name": "Imran Tahir",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 405,
+      "MD2": 430,
+      "WK": 340,
+      "AR1": 590,
+      "AR2": 640,
+      "BOWL1": 850,
+      "BOWL2": 825,
+      "BOWL3": 940
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/63.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ramesh-powar-pace-standard",
+    "mode": "Worst XI",
+    "name": "Ramesh Powar (Pace)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 410,
+      "OP2": 405,
+      "TP": 430,
+      "MD1": 450,
+      "MD2": 465,
+      "WK": 330,
+      "AR1": 495,
+      "AR2": 515,
+      "BOWL1": 420,
+      "BOWL2": 405,
+      "BOWL3": 540
+    },
+    "baseRating": 540,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-sreesanth-bat-standard",
+    "mode": "Worst XI",
+    "name": "Sreesanth (Bat)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 345,
+      "OP2": 340,
+      "TP": 360,
+      "MD1": 375,
+      "MD2": 390,
+      "WK": 300,
+      "AR1": 435,
+      "AR2": 465,
+      "BOWL1": 610,
+      "BOWL2": 595,
+      "BOWL3": 520
+    },
+    "baseRating": 610,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/1754.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ishant-sharma-t20-standard",
+    "mode": "Worst XI",
+    "name": "Ishant Sharma (T20)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 375,
+      "MD1": 390,
+      "MD2": 405,
+      "WK": 310,
+      "AR1": 450,
+      "AR2": 480,
+      "BOWL1": 585,
+      "BOWL2": 600,
+      "BOWL3": 525
+    },
+    "baseRating": 585,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/288.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-jaydev-unadkat-ipl-standard",
+    "mode": "Worst XI",
+    "name": "Jaydev Unadkat (IPL)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 395,
+      "MD1": 415,
+      "MD2": 430,
+      "WK": 320,
+      "AR1": 470,
+      "AR2": 495,
+      "BOWL1": 595,
+      "BOWL2": 605,
+      "BOWL3": 535
+    },
+    "baseRating": 605,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/2795.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-varun-aaron-standard",
+    "mode": "Worst XI",
+    "name": "Varun Aaron",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 350,
+      "OP2": 345,
+      "TP": 365,
+      "MD1": 380,
+      "MD2": 395,
+      "WK": 305,
+      "AR1": 440,
+      "AR2": 470,
+      "BOWL1": 575,
+      "BOWL2": 585,
+      "BOWL3": 510
+    },
+    "baseRating": 575,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/2669.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-munaf-patel-field-standard",
+    "mode": "Worst XI",
+    "name": "Munaf Patel (Field)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 380,
+      "MD1": 395,
+      "MD2": 410,
+      "WK": 315,
+      "AR1": 460,
+      "AR2": 485,
+      "BOWL1": 605,
+      "BOWL2": 615,
+      "BOWL3": 540
+    },
+    "baseRating": 615,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/1745.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ajit-agarkar-aus-99-standard",
+    "mode": "Worst XI",
+    "name": "Ajit Agarkar (Aus 99)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 340,
+      "OP2": 335,
+      "TP": 355,
+      "MD1": 370,
+      "MD2": 385,
+      "WK": 300,
+      "AR1": 450,
+      "AR2": 480,
+      "BOWL1": 590,
+      "BOWL2": 600,
+      "BOWL3": 530
+    },
+    "baseRating": 480,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/1730.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-parthiv-patel-drop-standard",
+    "mode": "Worst XI",
+    "name": "Parthiv Patel (Drop)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 535,
+      "OP2": 530,
+      "TP": 550,
+      "MD1": 540,
+      "MD2": 515,
+      "WK": 415,
+      "AR1": 465,
+      "AR2": 420,
+      "BOWL1": 310,
+      "BOWL2": 300,
+      "BOWL3": 310
+    },
+    "baseRating": 415,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/2873.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-deepak-hooda-standard",
+    "mode": "Worst XI",
+    "name": "Deepak Hooda",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 490,
+      "OP2": 485,
+      "TP": 520,
+      "MD1": 545,
+      "MD2": 535,
+      "WK": 395,
+      "AR1": 515,
+      "AR2": 490,
+      "BOWL1": 430,
+      "BOWL2": 420,
+      "BOWL3": 445
+    },
+    "baseRating": 515,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/2915.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-manish-pandey-sr-standard",
+    "mode": "Worst XI",
+    "name": "Manish Pandey (SR)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 510,
+      "OP2": 505,
+      "TP": 540,
+      "MD1": 560,
+      "MD2": 530,
+      "WK": 400,
+      "AR1": 485,
+      "AR2": 445,
+      "BOWL1": 330,
+      "BOWL2": 320,
+      "BOWL3": 335
+    },
+    "baseRating": 560,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/276.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-prithvi-shaw-2024-standard",
+    "mode": "Worst XI",
+    "name": "Prithvi Shaw (2024)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 515,
+      "OP2": 510,
+      "TP": 530,
+      "MD1": 510,
+      "MD2": 485,
+      "WK": 385,
+      "AR1": 450,
+      "AR2": 410,
+      "BOWL1": 310,
+      "BOWL2": 300,
+      "BOWL3": 315
+    },
+    "baseRating": 515,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/48.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-sarfaraz-khan-t20-standard",
+    "mode": "Worst XI",
+    "name": "Sarfaraz Khan (T20)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 480,
+      "OP2": 475,
+      "TP": 515,
+      "MD1": 540,
+      "MD2": 555,
+      "WK": 410,
+      "AR1": 475,
+      "AR2": 435,
+      "BOWL1": 325,
+      "BOWL2": 315,
+      "BOWL3": 330
+    },
+    "baseRating": 555,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/2774.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-mandeep-singh-standard",
+    "mode": "Worst XI",
+    "name": "Mandeep Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 505,
+      "OP2": 500,
+      "TP": 525,
+      "MD1": 540,
+      "MD2": 515,
+      "WK": 395,
+      "AR1": 470,
+      "AR2": 435,
+      "BOWL1": 330,
+      "BOWL2": 320,
+      "BOWL3": 335
+    },
+    "baseRating": 500,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/18429.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-shahid-afridi-duck-standard",
+    "mode": "Worst XI",
+    "name": "Shahid Afridi (Duck)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 460,
+      "OP2": 455,
+      "TP": 490,
+      "MD1": 515,
+      "MD2": 525,
+      "WK": 375,
+      "AR1": 545,
+      "AR2": 560,
+      "BOWL1": 535,
+      "BOWL2": 520,
+      "BOWL3": 565
+    },
+    "baseRating": 545,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/347.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-mohammad-irfan-bat-standard",
+    "mode": "Worst XI",
+    "name": "Mohammad Irfan (Bat)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 305,
+      "OP2": 300,
+      "TP": 315,
+      "MD1": 325,
+      "MD2": 335,
+      "WK": 285,
+      "AR1": 390,
+      "AR2": 420,
+      "BOWL1": 610,
+      "BOWL2": 620,
+      "BOWL3": 545
+    },
+    "baseRating": 610,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/749.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-wahab-riaz-no-ball-standard",
+    "mode": "Worst XI",
+    "name": "Wahab Riaz (No Ball)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 380,
+      "MD1": 395,
+      "MD2": 410,
+      "WK": 315,
+      "AR1": 465,
+      "AR2": 495,
+      "BOWL1": 590,
+      "BOWL2": 600,
+      "BOWL3": 530
+    },
+    "baseRating": 590,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/17.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-saeed-ajmal-bat-standard",
+    "mode": "Worst XI",
+    "name": "Saeed Ajmal (Bat)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 335,
+      "OP2": 330,
+      "TP": 350,
+      "MD1": 365,
+      "MD2": 380,
+      "WK": 300,
+      "AR1": 430,
+      "AR2": 460,
+      "BOWL1": 580,
+      "BOWL2": 565,
+      "BOWL3": 625
+    },
+    "baseRating": 625,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1241.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-aaron-finch-2022-standard",
+    "mode": "Worst XI",
+    "name": "Aaron Finch (2022)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 495,
+      "OP2": 490,
+      "TP": 520,
+      "MD1": 535,
+      "MD2": 510,
+      "WK": 385,
+      "AR1": 465,
+      "AR2": 430,
+      "BOWL1": 335,
+      "BOWL2": 325,
+      "BOWL3": 345
+    },
+    "baseRating": 495,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/25.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-chris-jordan-death-standard",
+    "mode": "Worst XI",
+    "name": "Chris Jordan (Death)",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 410,
+      "MD1": 435,
+      "MD2": 455,
+      "WK": 330,
+      "AR1": 510,
+      "AR2": 535,
+      "BOWL1": 565,
+      "BOWL2": 575,
+      "BOWL3": 515
+    },
+    "baseRating": 565,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/17/145.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-stuart-broad-6-sixes-standard",
+    "mode": "Worst XI",
+    "name": "Stuart Broad (6 Sixes)",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 415,
+      "OP2": 410,
+      "TP": 440,
+      "MD1": 465,
+      "MD2": 485,
+      "WK": 345,
+      "AR1": 525,
+      "AR2": 550,
+      "BOWL1": 585,
+      "BOWL2": 595,
+      "BOWL3": 525
+    },
+    "baseRating": 595,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/133.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-jason-roy-ipl-2023-standard",
+    "mode": "Worst XI",
+    "name": "Jason Roy (IPL 2023)",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 525,
+      "OP2": 520,
+      "TP": 540,
+      "MD1": 525,
+      "MD2": 495,
+      "WK": 390,
+      "AR1": 455,
+      "AR2": 415,
+      "BOWL1": 315,
+      "BOWL2": 305,
+      "BOWL3": 320
+    },
+    "baseRating": 525,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/148.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-lockie-ferguson-rr-standard",
+    "mode": "Worst XI",
+    "name": "Lockie Ferguson (RR)",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 355,
+      "OP2": 350,
+      "TP": 370,
+      "MD1": 385,
+      "MD2": 400,
+      "WK": 310,
+      "AR1": 450,
+      "AR2": 480,
+      "BOWL1": 570,
+      "BOWL2": 580,
+      "BOWL3": 515
+    },
+    "baseRating": 570,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/223.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-daryl-tuffey-14-ball-standard",
+    "mode": "Worst XI",
+    "name": "Daryl Tuffey (14-Ball)",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 340,
+      "OP2": 335,
+      "TP": 355,
+      "MD1": 370,
+      "MD2": 385,
+      "WK": 300,
+      "AR1": 435,
+      "AR2": 465,
+      "BOWL1": 565,
+      "BOWL2": 575,
+      "BOWL3": 505
+    },
+    "baseRating": 575,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/1943.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-anrich-nortje-ipl-24-standard",
+    "mode": "Worst XI",
+    "name": "Anrich Nortje (IPL 24)",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 345,
+      "OP2": 340,
+      "TP": 360,
+      "MD1": 375,
+      "MD2": 390,
+      "WK": 305,
+      "AR1": 440,
+      "AR2": 470,
+      "BOWL1": 560,
+      "BOWL2": 570,
+      "BOWL3": 505
+    },
+    "baseRating": 560,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/636.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-dinesh-karthik-standard",
+    "mode": "Classic",
+    "name": "Dinesh Karthik",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 760,
+      "OP2": 750,
+      "TP": 815,
+      "MD1": 860,
+      "MD2": 895,
+      "WK": 905,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 395
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/275.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-ajinkya-rahane-standard",
+    "mode": "Classic",
+    "name": "Ajinkya Rahane",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 845,
+      "OP2": 840,
+      "TP": 890,
+      "MD1": 915,
+      "MD2": 880,
+      "WK": 505,
+      "AR1": 640,
+      "AR2": 575,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 410
+    },
+    "baseRating": 915,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/51.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-cheteshwar-pujara-standard",
+    "mode": "Classic",
+    "name": "Cheteshwar Pujara",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 935,
+      "MD1": 890,
+      "MD2": 830,
+      "WK": 490,
+      "AR1": 620,
+      "AR2": 550,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 405
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/50.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-murali-vijay-standard",
+    "mode": "Classic",
+    "name": "Murali Vijay",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 890,
+      "OP2": 885,
+      "TP": 830,
+      "MD1": 775,
+      "MD2": 725,
+      "WK": 480,
+      "AR1": 615,
+      "AR2": 550,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 410
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/283.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-ishant-sharma-standard",
+    "mode": "Classic",
+    "name": "Ishant Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 380,
+      "OP2": 375,
+      "TP": 410,
+      "MD1": 440,
+      "MD2": 470,
+      "WK": 355,
+      "AR1": 625,
+      "AR2": 675,
+      "BOWL1": 905,
+      "BOWL2": 920,
+      "BOWL3": 800
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/288.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-umesh-yadav-standard",
+    "mode": "Classic",
+    "name": "Umesh Yadav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 420,
+      "MD1": 455,
+      "MD2": 485,
+      "WK": 360,
+      "AR1": 640,
+      "AR2": 685,
+      "BOWL1": 895,
+      "BOWL2": 910,
+      "BOWL3": 795
+    },
+    "baseRating": 910,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/58.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-wriddhiman-saha-standard",
+    "mode": "Classic",
+    "name": "Wriddhiman Saha",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 735,
+      "TP": 790,
+      "MD1": 825,
+      "MD2": 835,
+      "WK": 900,
+      "AR1": 620,
+      "AR2": 550,
+      "BOWL1": 375,
+      "BOWL2": 365,
+      "BOWL3": 385
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/2981.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-aaron-finch-standard",
+    "mode": "Classic",
+    "name": "Aaron Finch",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 910,
+      "OP2": 905,
+      "TP": 855,
+      "MD1": 805,
+      "MD2": 760,
+      "WK": 490,
+      "AR1": 645,
+      "AR2": 575,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 910,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/25.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-nathan-lyon-standard",
+    "mode": "Classic",
+    "name": "Nathan Lyon",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 450,
+      "MD2": 485,
+      "WK": 355,
+      "AR1": 630,
+      "AR2": 680,
+      "BOWL1": 865,
+      "BOWL2": 845,
+      "BOWL3": 945
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/30.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-usman-khawaja-standard",
+    "mode": "Classic",
+    "name": "Usman Khawaja",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 920,
+      "OP2": 915,
+      "TP": 885,
+      "MD1": 835,
+      "MD2": 785,
+      "WK": 495,
+      "AR1": 635,
+      "AR2": 565,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/28.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-marnus-labuschagne-standard",
+    "mode": "Classic",
+    "name": "Marnus Labuschagne",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 825,
+      "OP2": 820,
+      "TP": 930,
+      "MD1": 905,
+      "MD2": 860,
+      "WK": 505,
+      "AR1": 690,
+      "AR2": 625,
+      "BOWL1": 480,
+      "BOWL2": 455,
+      "BOWL3": 540
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/29.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-alex-carey-standard",
+    "mode": "Classic",
+    "name": "Alex Carey",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 760,
+      "OP2": 755,
+      "TP": 820,
+      "MD1": 855,
+      "MD2": 875,
+      "WK": 905,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/37.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-adam-zampa-standard",
+    "mode": "Classic",
+    "name": "Adam Zampa",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 385,
+      "MD1": 410,
+      "MD2": 440,
+      "WK": 345,
+      "AR1": 600,
+      "AR2": 650,
+      "BOWL1": 855,
+      "BOWL2": 835,
+      "BOWL3": 935
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/44.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-eoin-morgan-standard",
+    "mode": "Classic",
+    "name": "Eoin Morgan",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 805,
+      "OP2": 800,
+      "TP": 870,
+      "MD1": 915,
+      "MD2": 930,
+      "WK": 505,
+      "AR1": 665,
+      "AR2": 595,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/146.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-alastair-cook-standard",
+    "mode": "Classic",
+    "name": "Alastair Cook",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 945,
+      "OP2": 940,
+      "TP": 885,
+      "MD1": 830,
+      "MD2": 780,
+      "WK": 500,
+      "AR1": 635,
+      "AR2": 565,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 405
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/153.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-stuart-broad-standard",
+    "mode": "Classic",
+    "name": "Stuart Broad",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 425,
+      "OP2": 420,
+      "TP": 465,
+      "MD1": 505,
+      "MD2": 545,
+      "WK": 380,
+      "AR1": 705,
+      "AR2": 755,
+      "BOWL1": 925,
+      "BOWL2": 940,
+      "BOWL3": 825
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/133.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-moeen-ali-standard",
+    "mode": "Classic",
+    "name": "Moeen Ali",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 715,
+      "TP": 780,
+      "MD1": 835,
+      "MD2": 855,
+      "WK": 480,
+      "AR1": 890,
+      "AR2": 870,
+      "BOWL1": 765,
+      "BOWL2": 745,
+      "BOWL3": 835
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/131.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-chris-woakes-standard",
+    "mode": "Classic",
+    "name": "Chris Woakes",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 590,
+      "OP2": 585,
+      "TP": 660,
+      "MD1": 725,
+      "MD2": 775,
+      "WK": 455,
+      "AR1": 885,
+      "AR2": 910,
+      "BOWL1": 880,
+      "BOWL2": 875,
+      "BOWL3": 785
+    },
+    "baseRating": 910,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/150.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-adil-rashid-standard",
+    "mode": "Classic",
+    "name": "Adil Rashid",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 415,
+      "OP2": 410,
+      "TP": 450,
+      "MD1": 490,
+      "MD2": 525,
+      "WK": 365,
+      "AR1": 665,
+      "AR2": 715,
+      "BOWL1": 850,
+      "BOWL2": 830,
+      "BOWL3": 930
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/157.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-david-miller-standard",
+    "mode": "Classic",
+    "name": "David Miller",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 790,
+      "OP2": 785,
+      "TP": 860,
+      "MD1": 910,
+      "MD2": 935,
+      "WK": 500,
+      "AR1": 675,
+      "AR2": 605,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/79.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-imran-tahir-classic-standard",
+    "mode": "Classic",
+    "name": "Imran Tahir (Classic)",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 405,
+      "MD2": 430,
+      "WK": 340,
+      "AR1": 590,
+      "AR2": 640,
+      "BOWL1": 855,
+      "BOWL2": 830,
+      "BOWL3": 935
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/63.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-morne-morkel-standard",
+    "mode": "Classic",
+    "name": "Morne Morkel",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 630,
+      "AR2": 680,
+      "BOWL1": 920,
+      "BOWL2": 935,
+      "BOWL3": 815
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/790.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-vernon-philander-standard",
+    "mode": "Classic",
+    "name": "Vernon Philander",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 460,
+      "OP2": 455,
+      "TP": 510,
+      "MD1": 560,
+      "MD2": 600,
+      "WK": 395,
+      "AR1": 750,
+      "AR2": 795,
+      "BOWL1": 915,
+      "BOWL2": 935,
+      "BOWL3": 820
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/649.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-mitchell-santner-standard",
+    "mode": "Classic",
+    "name": "Mitchell Santner",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 610,
+      "OP2": 605,
+      "TP": 680,
+      "MD1": 745,
+      "MD2": 790,
+      "WK": 460,
+      "AR1": 885,
+      "AR2": 905,
+      "BOWL1": 830,
+      "BOWL2": 810,
+      "BOWL3": 905
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/227.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-tom-latham-standard",
+    "mode": "Classic",
+    "name": "Tom Latham",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 850,
+      "MD1": 825,
+      "MD2": 795,
+      "WK": 885,
+      "AR1": 640,
+      "AR2": 575,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/205.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-matt-henry-standard",
+    "mode": "Classic",
+    "name": "Matt Henry",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 405,
+      "OP2": 400,
+      "TP": 440,
+      "MD1": 475,
+      "MD2": 510,
+      "WK": 365,
+      "AR1": 660,
+      "AR2": 710,
+      "BOWL1": 905,
+      "BOWL2": 920,
+      "BOWL3": 805
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/214.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-angelo-mathews-standard",
+    "mode": "Classic",
+    "name": "Angelo Mathews",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 710,
+      "OP2": 705,
+      "TP": 790,
+      "MD1": 860,
+      "MD2": 885,
+      "WK": 495,
+      "AR1": 895,
+      "AR2": 865,
+      "BOWL1": 770,
+      "BOWL2": 755,
+      "BOWL3": 680
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/185.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-tamim-iqbal-standard",
+    "mode": "Classic",
     "name": "Tamim Iqbal",
     "country": "BAN",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png",
     "handedness": "LHB",
+    "primaryRoleCode": "OP1",
     "primaryRole": "Opener 1",
-    "secondaryRoles": [
-      "Opener 2",
-      "Top Order"
-    ],
-    "baseRating": 865,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 30,
-      "Test": 10
+    "positionRatings": {
+      "OP1": 900,
+      "OP2": 895,
+      "TP": 855,
+      "MD1": 805,
+      "MD2": 755,
+      "WK": 485,
+      "AR1": 630,
+      "AR2": 565,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 405
     },
-    "era": "legend",
+    "baseRating": 900,
     "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/240.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png",
-    "source": "sportmonks-csv"
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
   },
   {
-    "id": "mashrafe-mortaza",
-    "name": "Mashrafe Mortaza",
-    "country": "BAN",
-    "handedness": "RHB",
-    "primaryRole": "Fast Bowler 2",
-    "secondaryRoles": [
-      "Fast Bowler 1"
-    ],
-    "baseRating": 820,
-    "formatModifiers": {
-      "T20": 0,
-      "ODI": 30,
-      "Test": -40
-    },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/254.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/bd.png",
-    "source": "sportmonks-csv"
-  },
-  {
-    "id": "brendan-taylor",
-    "name": "Brendan Taylor",
-    "country": "ZIM",
-    "handedness": "RHB",
+    "id": "rising-stars-prabhsimran-singh-standard",
+    "mode": "Rising Stars",
+    "name": "Prabhsimran Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
     "primaryRole": "Wicket Keeper",
-    "secondaryRoles": [
-      "Middle Order",
-      "Finisher"
-    ],
-    "baseRating": 840,
-    "formatModifiers": {
-      "T20": -10,
-      "ODI": 25,
-      "Test": 15
+    "positionRatings": {
+      "OP1": 845,
+      "OP2": 840,
+      "TP": 815,
+      "MD1": 775,
+      "MD2": 735,
+      "WK": 855,
+      "AR1": 620,
+      "AR2": 555,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
     },
-    "era": "legend",
-    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/86.png",
-    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/zw.png",
-    "source": "sportmonks-csv"
+    "baseRating": 855,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-jitesh-sharma-standard",
+    "mode": "Rising Stars",
+    "name": "Jitesh Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 750,
+      "OP2": 745,
+      "TP": 805,
+      "MD1": 840,
+      "MD2": 865,
+      "WK": 875,
+      "AR1": 660,
+      "AR2": 595,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/3092.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-nehal-wadhera-standard",
+    "mode": "Rising Stars",
+    "name": "Nehal Wadhera",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 765,
+      "OP2": 760,
+      "TP": 820,
+      "MD1": 845,
+      "MD2": 835,
+      "WK": 485,
+      "AR1": 665,
+      "AR2": 600,
+      "BOWL1": 420,
+      "BOWL2": 405,
+      "BOWL3": 445
+    },
+    "baseRating": 845,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/8373.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-abishek-porel-standard",
+    "mode": "Rising Stars",
+    "name": "Abishek Porel",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 815,
+      "OP2": 810,
+      "TP": 800,
+      "MD1": 770,
+      "MD2": 740,
+      "WK": 845,
+      "AR1": 615,
+      "AR2": 550,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 845,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-ramandeep-singh-standard",
+    "mode": "Rising Stars",
+    "name": "Ramandeep Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 685,
+      "OP2": 680,
+      "TP": 750,
+      "MD1": 805,
+      "MD2": 835,
+      "WK": 475,
+      "AR1": 845,
+      "AR2": 820,
+      "BOWL1": 725,
+      "BOWL2": 710,
+      "BOWL3": 630
+    },
+    "baseRating": 845,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/24822.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-akash-deep-standard",
+    "mode": "Rising Stars",
+    "name": "Akash Deep",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 395,
+      "OP2": 390,
+      "TP": 425,
+      "MD1": 460,
+      "MD2": 490,
+      "WK": 360,
+      "AR1": 625,
+      "AR2": 670,
+      "BOWL1": 845,
+      "BOWL2": 855,
+      "BOWL3": 760
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/23685.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-khaleel-ahmed-standard",
+    "mode": "Rising Stars",
+    "name": "Khaleel Ahmed",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 395,
+      "MD1": 420,
+      "MD2": 450,
+      "WK": 345,
+      "AR1": 590,
+      "AR2": 635,
+      "BOWL1": 840,
+      "BOWL2": 830,
+      "BOWL3": 750
+    },
+    "baseRating": 840,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/322.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-avesh-khan-standard",
+    "mode": "Rising Stars",
+    "name": "Avesh Khan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 400,
+      "MD1": 430,
+      "MD2": 460,
+      "WK": 350,
+      "AR1": 605,
+      "AR2": 650,
+      "BOWL1": 835,
+      "BOWL2": 845,
+      "BOWL3": 755
+    },
+    "baseRating": 845,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/3152.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-mukesh-kumar-standard",
+    "mode": "Rising Stars",
+    "name": "Mukesh Kumar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 390,
+      "MD1": 415,
+      "MD2": 445,
+      "WK": 345,
+      "AR1": 585,
+      "AR2": 630,
+      "BOWL1": 830,
+      "BOWL2": 840,
+      "BOWL3": 750
+    },
+    "baseRating": 840,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/23943.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-sarfaraz-khan-standard",
+    "mode": "Rising Stars",
+    "name": "Sarfaraz Khan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 755,
+      "OP2": 750,
+      "TP": 830,
+      "MD1": 875,
+      "MD2": 855,
+      "WK": 490,
+      "AR1": 645,
+      "AR2": 580,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/2774.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-devdutt-padikkal-standard",
+    "mode": "Rising Stars",
+    "name": "Devdutt Padikkal",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 850,
+      "OP2": 855,
+      "TP": 840,
+      "MD1": 805,
+      "MD2": 760,
+      "WK": 485,
+      "AR1": 625,
+      "AR2": 560,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/3/4931.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-rajat-patidar-standard",
+    "mode": "Rising Stars",
+    "name": "Rajat Patidar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 825,
+      "OP2": 820,
+      "TP": 885,
+      "MD1": 875,
+      "MD2": 840,
+      "WK": 495,
+      "AR1": 650,
+      "AR2": 585,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/26027.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-rinku-singh-rising-standard",
+    "mode": "Rising Stars",
+    "name": "Rinku Singh (Rising)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 735,
+      "TP": 815,
+      "MD1": 865,
+      "MD2": 905,
+      "WK": 490,
+      "AR1": 710,
+      "AR2": 635,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 405
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/3215.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-washington-sundar-standard",
+    "mode": "Rising Stars",
+    "name": "Washington Sundar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 670,
+      "OP2": 665,
+      "TP": 745,
+      "MD1": 795,
+      "MD2": 810,
+      "WK": 475,
+      "AR1": 865,
+      "AR2": 875,
+      "BOWL1": 790,
+      "BOWL2": 770,
+      "BOWL3": 860
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/1211.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-cameron-green-standard",
+    "mode": "Rising Stars",
+    "name": "Cameron Green",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 785,
+      "OP2": 780,
+      "TP": 845,
+      "MD1": 870,
+      "MD2": 860,
+      "WK": 495,
+      "AR1": 890,
+      "AR2": 865,
+      "BOWL1": 795,
+      "BOWL2": 780,
+      "BOWL3": 690
+    },
+    "baseRating": 890,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/630.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-spencer-johnson-standard",
+    "mode": "Rising Stars",
+    "name": "Spencer Johnson",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 400,
+      "MD1": 430,
+      "MD2": 460,
+      "WK": 350,
+      "AR1": 600,
+      "AR2": 645,
+      "BOWL1": 845,
+      "BOWL2": 835,
+      "BOWL3": 745
+    },
+    "baseRating": 845,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-matt-short-standard",
+    "mode": "Rising Stars",
+    "name": "Matt Short",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 835,
+      "OP2": 830,
+      "TP": 810,
+      "MD1": 775,
+      "MD2": 740,
+      "WK": 480,
+      "AR1": 820,
+      "AR2": 790,
+      "BOWL1": 665,
+      "BOWL2": 645,
+      "BOWL3": 715
+    },
+    "baseRating": 820,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/397.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-will-jacks-standard",
+    "mode": "Rising Stars",
+    "name": "Will Jacks",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 845,
+      "OP2": 840,
+      "TP": 855,
+      "MD1": 835,
+      "MD2": 800,
+      "WK": 490,
+      "AR1": 835,
+      "AR2": 805,
+      "BOWL1": 675,
+      "BOWL2": 655,
+      "BOWL3": 730
+    },
+    "baseRating": 835,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/3806.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-shoaib-bashir-standard",
+    "mode": "Rising Stars",
+    "name": "Shoaib Bashir",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 405,
+      "MD2": 430,
+      "WK": 340,
+      "AR1": 575,
+      "AR2": 620,
+      "BOWL1": 795,
+      "BOWL2": 775,
+      "BOWL3": 845
+    },
+    "baseRating": 845,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-brydon-carse-standard",
+    "mode": "Rising Stars",
+    "name": "Brydon Carse",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 455,
+      "OP2": 450,
+      "TP": 495,
+      "MD1": 540,
+      "MD2": 575,
+      "WK": 390,
+      "AR1": 710,
+      "AR2": 750,
+      "BOWL1": 840,
+      "BOWL2": 850,
+      "BOWL3": 765
+    },
+    "baseRating": 850,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/4061.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-ryan-rickelton-standard",
+    "mode": "Rising Stars",
+    "name": "Ryan Rickelton",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 855,
+      "OP2": 850,
+      "TP": 835,
+      "MD1": 810,
+      "MD2": 780,
+      "WK": 865,
+      "AR1": 635,
+      "AR2": 570,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 865,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/662.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-nandre-burger-standard",
+    "mode": "Rising Stars",
+    "name": "Nandre Burger",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 400,
+      "MD1": 430,
+      "MD2": 460,
+      "WK": 350,
+      "AR1": 600,
+      "AR2": 645,
+      "BOWL1": 845,
+      "BOWL2": 835,
+      "BOWL3": 750
+    },
+    "baseRating": 845,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/4346.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-kamindu-mendis-standard",
+    "mode": "Rising Stars",
+    "name": "Kamindu Mendis",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 795,
+      "OP2": 790,
+      "TP": 855,
+      "MD1": 880,
+      "MD2": 865,
+      "WK": 495,
+      "AR1": 815,
+      "AR2": 765,
+      "BOWL1": 610,
+      "BOWL2": 585,
+      "BOWL3": 665
+    },
+    "baseRating": 880,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/914.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "rising-stars-azmatullah-omarzai-standard",
+    "mode": "Rising Stars",
+    "name": "Azmatullah Omarzai",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 740,
+      "OP2": 735,
+      "TP": 800,
+      "MD1": 845,
+      "MD2": 855,
+      "WK": 490,
+      "AR1": 885,
+      "AR2": 865,
+      "BOWL1": 785,
+      "BOWL2": 770,
+      "BOWL3": 685
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/343.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-harbhajan-singh-leg-standard",
+    "mode": "Legends",
+    "name": "Harbhajan Singh (Leg)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 465,
+      "OP2": 460,
+      "TP": 510,
+      "MD1": 555,
+      "MD2": 595,
+      "WK": 390,
+      "AR1": 740,
+      "AR2": 780,
+      "BOWL1": 900,
+      "BOWL2": 880,
+      "BOWL3": 955
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/1736.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-gundappa-viswanath-standard",
+    "mode": "Legends",
+    "name": "Gundappa Viswanath",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 845,
+      "OP2": 840,
+      "TP": 915,
+      "MD1": 950,
+      "MD2": 925,
+      "WK": 505,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 950,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-mohammad-azharuddin-standard",
+    "mode": "Legends",
+    "name": "Mohammad Azharuddin",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 830,
+      "OP2": 825,
+      "TP": 905,
+      "MD1": 945,
+      "MD2": 930,
+      "WK": 505,
+      "AR1": 675,
+      "AR2": 605,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 415
+    },
+    "baseRating": 945,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-bishan-singh-bedi-standard",
+    "mode": "Legends",
+    "name": "Bishan Singh Bedi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 390,
+      "OP2": 385,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 635,
+      "AR2": 685,
+      "BOWL1": 885,
+      "BOWL2": 865,
+      "BOWL3": 960
+    },
+    "baseRating": 960,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-dennis-lillee-standard",
+    "mode": "Legends",
+    "name": "Dennis Lillee",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 405,
+      "OP2": 400,
+      "TP": 435,
+      "MD1": 470,
+      "MD2": 505,
+      "WK": 365,
+      "AR1": 665,
+      "AR2": 715,
+      "BOWL1": 975,
+      "BOWL2": 960,
+      "BOWL3": 860
+    },
+    "baseRating": 975,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-greg-chappell-standard",
+    "mode": "Legends",
+    "name": "Greg Chappell",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 870,
+      "OP2": 865,
+      "TP": 945,
+      "MD1": 965,
+      "MD2": 935,
+      "WK": 520,
+      "AR1": 795,
+      "AR2": 735,
+      "BOWL1": 580,
+      "BOWL2": 555,
+      "BOWL3": 540
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-allan-border-standard",
+    "mode": "Legends",
+    "name": "Allan Border",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 835,
+      "OP2": 830,
+      "TP": 910,
+      "MD1": 950,
+      "MD2": 960,
+      "WK": 515,
+      "AR1": 760,
+      "AR2": 695,
+      "BOWL1": 510,
+      "BOWL2": 485,
+      "BOWL3": 560
+    },
+    "baseRating": 960,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-mark-waugh-standard",
+    "mode": "Legends",
+    "name": "Mark Waugh",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 880,
+      "OP2": 875,
+      "TP": 920,
+      "MD1": 945,
+      "MD2": 920,
+      "WK": 510,
+      "AR1": 765,
+      "AR2": 705,
+      "BOWL1": 540,
+      "BOWL2": 515,
+      "BOWL3": 600
+    },
+    "baseRating": 945,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-javed-miandad-standard",
+    "mode": "Legends",
+    "name": "Javed Miandad",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 860,
+      "OP2": 855,
+      "TP": 940,
+      "MD1": 965,
+      "MD2": 945,
+      "WK": 515,
+      "AR1": 690,
+      "AR2": 620,
+      "BOWL1": 420,
+      "BOWL2": 405,
+      "BOWL3": 445
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-saeed-anwar-standard",
+    "mode": "Legends",
+    "name": "Saeed Anwar",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 950,
+      "OP2": 945,
+      "TP": 895,
+      "MD1": 845,
+      "MD2": 795,
+      "WK": 500,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 950,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-younis-khan-standard",
+    "mode": "Legends",
+    "name": "Younis Khan",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 865,
+      "OP2": 860,
+      "TP": 955,
+      "MD1": 940,
+      "MD2": 900,
+      "WK": 510,
+      "AR1": 675,
+      "AR2": 605,
+      "BOWL1": 405,
+      "BOWL2": 395,
+      "BOWL3": 425
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2015.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-aravinda-de-silva-standard",
+    "mode": "Legends",
+    "name": "Aravinda de Silva",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 860,
+      "OP2": 855,
+      "TP": 935,
+      "MD1": 960,
+      "MD2": 940,
+      "WK": 510,
+      "AR1": 760,
+      "AR2": 695,
+      "BOWL1": 510,
+      "BOWL2": 485,
+      "BOWL3": 575
+    },
+    "baseRating": 960,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-chaminda-vaas-standard",
+    "mode": "Legends",
+    "name": "Chaminda Vaas",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 450,
+      "OP2": 445,
+      "TP": 490,
+      "MD1": 535,
+      "MD2": 575,
+      "WK": 390,
+      "AR1": 735,
+      "AR2": 780,
+      "BOWL1": 945,
+      "BOWL2": 935,
+      "BOWL3": 835
+    },
+    "baseRating": 945,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/1790.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-lasith-malinga-leg-standard",
+    "mode": "Legends",
+    "name": "Lasith Malinga (Leg)",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 370,
+      "OP2": 365,
+      "TP": 395,
+      "MD1": 420,
+      "MD2": 450,
+      "WK": 350,
+      "AR1": 610,
+      "AR2": 665,
+      "BOWL1": 970,
+      "BOWL2": 950,
+      "BOWL3": 900
+    },
+    "baseRating": 970,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/175.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-mark-boucher-standard",
+    "mode": "Legends",
+    "name": "Mark Boucher",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 755,
+      "OP2": 750,
+      "TP": 820,
+      "MD1": 870,
+      "MD2": 900,
+      "WK": 955,
+      "AR1": 690,
+      "AR2": 615,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 395
+    },
+    "baseRating": 955,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/16/1616.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-herschelle-gibbs-standard",
+    "mode": "Legends",
+    "name": "Herschelle Gibbs",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 935,
+      "TP": 880,
+      "MD1": 835,
+      "MD2": 790,
+      "WK": 495,
+      "AR1": 660,
+      "AR2": 590,
+      "BOWL1": 400,
+      "BOWL2": 390,
+      "BOWL3": 420
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/19/1619.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-gary-kirsten-standard",
+    "mode": "Legends",
+    "name": "Gary Kirsten",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 935,
+      "OP2": 930,
+      "TP": 900,
+      "MD1": 850,
+      "MD2": 800,
+      "WK": 500,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 935,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-clive-lloyd-standard",
+    "mode": "Legends",
+    "name": "Clive Lloyd",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 840,
+      "OP2": 835,
+      "TP": 915,
+      "MD1": 955,
+      "MD2": 965,
+      "WK": 515,
+      "AR1": 725,
+      "AR2": 655,
+      "BOWL1": 460,
+      "BOWL2": 440,
+      "BOWL3": 470
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-joel-garner-standard",
+    "mode": "Legends",
+    "name": "Joel Garner",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 410,
+      "MD1": 440,
+      "MD2": 470,
+      "WK": 355,
+      "AR1": 625,
+      "AR2": 680,
+      "BOWL1": 970,
+      "BOWL2": 980,
+      "BOWL3": 875
+    },
+    "baseRating": 980,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-michael-holding-standard",
+    "mode": "Legends",
+    "name": "Michael Holding",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 405,
+      "OP2": 400,
+      "TP": 435,
+      "MD1": 470,
+      "MD2": 505,
+      "WK": 365,
+      "AR1": 660,
+      "AR2": 710,
+      "BOWL1": 975,
+      "BOWL2": 960,
+      "BOWL3": 860
+    },
+    "baseRating": 975,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-gordon-greenidge-standard",
+    "mode": "Legends",
+    "name": "Gordon Greenidge",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 960,
+      "OP2": 955,
+      "TP": 900,
+      "MD1": 850,
+      "MD2": 800,
+      "WK": 505,
+      "AR1": 660,
+      "AR2": 585,
+      "BOWL1": 405,
+      "BOWL2": 395,
+      "BOWL3": 420
+    },
+    "baseRating": 960,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-geoffrey-boycott-standard",
+    "mode": "Legends",
+    "name": "Geoffrey Boycott",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 940,
+      "OP2": 945,
+      "TP": 895,
+      "MD1": 845,
+      "MD2": 795,
+      "WK": 500,
+      "AR1": 650,
+      "AR2": 580,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 410
+    },
+    "baseRating": 945,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-richard-hadlee-standard",
+    "mode": "Legends",
+    "name": "Richard Hadlee",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 625,
+      "OP2": 620,
+      "TP": 705,
+      "MD1": 775,
+      "MD2": 830,
+      "WK": 485,
+      "AR1": 945,
+      "AR2": 970,
+      "BOWL1": 975,
+      "BOWL2": 965,
+      "BOWL3": 870
+    },
+    "baseRating": 970,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "legends-martin-crowe-standard",
+    "mode": "Legends",
+    "name": "Martin Crowe",
+    "country": "NZ",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/nz.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 860,
+      "OP2": 855,
+      "TP": 940,
+      "MD1": 965,
+      "MD2": 930,
+      "WK": 515,
+      "AR1": 705,
+      "AR2": 635,
+      "BOWL1": 450,
+      "BOWL2": 430,
+      "BOWL3": 480
+    },
+    "baseRating": 965,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-virender-sehwag-ipl-standard",
+    "mode": "IPL",
+    "name": "Virender Sehwag (IPL)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 940,
+      "OP2": 935,
+      "TP": 880,
+      "MD1": 825,
+      "MD2": 775,
+      "WK": 500,
+      "AR1": 690,
+      "AR2": 615,
+      "BOWL1": 430,
+      "BOWL2": 415,
+      "BOWL3": 460
+    },
+    "baseRating": 940,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/1751.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-parthiv-patel-standard",
+    "mode": "IPL",
+    "name": "Parthiv Patel",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 865,
+      "OP2": 860,
+      "TP": 830,
+      "MD1": 785,
+      "MD2": 745,
+      "WK": 875,
+      "AR1": 620,
+      "AR2": 555,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/2873.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-murali-vijay-ipl-standard",
+    "mode": "IPL",
+    "name": "Murali Vijay (IPL)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 895,
+      "OP2": 900,
+      "TP": 855,
+      "MD1": 805,
+      "MD2": 755,
+      "WK": 485,
+      "AR1": 620,
+      "AR2": 555,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/283.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-wriddhiman-saha-ipl-standard",
+    "mode": "IPL",
+    "name": "Wriddhiman Saha (IPL)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 860,
+      "OP2": 855,
+      "TP": 825,
+      "MD1": 780,
+      "MD2": 745,
+      "WK": 895,
+      "AR1": 625,
+      "AR2": 560,
+      "BOWL1": 380,
+      "BOWL2": 370,
+      "BOWL3": 390
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/2981.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-piyush-chawla-standard",
+    "mode": "IPL",
+    "name": "Piyush Chawla",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 410,
+      "OP2": 405,
+      "TP": 445,
+      "MD1": 485,
+      "MD2": 520,
+      "WK": 365,
+      "AR1": 675,
+      "AR2": 725,
+      "BOWL1": 855,
+      "BOWL2": 835,
+      "BOWL3": 930
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/2279.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-sandeep-sharma-standard",
+    "mode": "IPL",
+    "name": "Sandeep Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 365,
+      "OP2": 360,
+      "TP": 390,
+      "MD1": 415,
+      "MD2": 445,
+      "WK": 345,
+      "AR1": 590,
+      "AR2": 640,
+      "BOWL1": 885,
+      "BOWL2": 905,
+      "BOWL3": 810
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/2966.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-jaydev-unadkat-standard",
+    "mode": "IPL",
+    "name": "Jaydev Unadkat",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 620,
+      "AR2": 670,
+      "BOWL1": 845,
+      "BOWL2": 860,
+      "BOWL3": 765
+    },
+    "baseRating": 860,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/11/2795.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-shardul-thakur-standard",
+    "mode": "IPL",
+    "name": "Shardul Thakur",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 545,
+      "OP2": 540,
+      "TP": 610,
+      "MD1": 670,
+      "MD2": 725,
+      "WK": 435,
+      "AR1": 845,
+      "AR2": 875,
+      "BOWL1": 855,
+      "BOWL2": 845,
+      "BOWL3": 755
+    },
+    "baseRating": 875,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/60.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-shivam-dube-standard",
+    "mode": "IPL",
+    "name": "Shivam Dube",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 710,
+      "OP2": 705,
+      "TP": 790,
+      "MD1": 875,
+      "MD2": 920,
+      "WK": 485,
+      "AR1": 830,
+      "AR2": 775,
+      "BOWL1": 590,
+      "BOWL2": 570,
+      "BOWL3": 525
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/4940.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-venkatesh-iyer-standard",
+    "mode": "IPL",
+    "name": "Venkatesh Iyer",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 860,
+      "OP2": 855,
+      "TP": 895,
+      "MD1": 865,
+      "MD2": 825,
+      "WK": 495,
+      "AR1": 765,
+      "AR2": 705,
+      "BOWL1": 580,
+      "BOWL2": 560,
+      "BOWL3": 515
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/26042.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-nitish-rana-standard",
+    "mode": "IPL",
+    "name": "Nitish Rana",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 795,
+      "OP2": 790,
+      "TP": 860,
+      "MD1": 885,
+      "MD2": 855,
+      "WK": 495,
+      "AR1": 710,
+      "AR2": 645,
+      "BOWL1": 495,
+      "BOWL2": 475,
+      "BOWL3": 555
+    },
+    "baseRating": 885,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/10/2858.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-rahul-tewatia-standard",
+    "mode": "IPL",
+    "name": "Rahul Tewatia",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 675,
+      "OP2": 670,
+      "TP": 750,
+      "MD1": 820,
+      "MD2": 890,
+      "WK": 475,
+      "AR1": 855,
+      "AR2": 825,
+      "BOWL1": 675,
+      "BOWL2": 650,
+      "BOWL3": 740
+    },
+    "baseRating": 855,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/2927.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-yusuf-pathan-standard",
+    "mode": "IPL",
+    "name": "Yusuf Pathan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 745,
+      "OP2": 740,
+      "TP": 820,
+      "MD1": 885,
+      "MD2": 930,
+      "WK": 495,
+      "AR1": 895,
+      "AR2": 845,
+      "BOWL1": 680,
+      "BOWL2": 650,
+      "BOWL3": 745
+    },
+    "baseRating": 930,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/2270.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-irfan-pathan-standard",
+    "mode": "IPL",
+    "name": "Irfan Pathan",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 610,
+      "OP2": 605,
+      "TP": 680,
+      "MD1": 745,
+      "MD2": 800,
+      "WK": 465,
+      "AR1": 885,
+      "AR2": 910,
+      "BOWL1": 875,
+      "BOWL2": 865,
+      "BOWL3": 780
+    },
+    "baseRating": 910,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/20/1748.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-rp-singh-standard",
+    "mode": "IPL",
+    "name": "RP Singh",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 400,
+      "MD1": 430,
+      "MD2": 460,
+      "WK": 350,
+      "AR1": 605,
+      "AR2": 655,
+      "BOWL1": 895,
+      "BOWL2": 880,
+      "BOWL3": 795
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/3140.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-pragyan-ojha-standard",
+    "mode": "IPL",
+    "name": "Pragyan Ojha",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 355,
+      "OP2": 350,
+      "TP": 375,
+      "MD1": 400,
+      "MD2": 425,
+      "WK": 340,
+      "AR1": 580,
+      "AR2": 630,
+      "BOWL1": 835,
+      "BOWL2": 815,
+      "BOWL3": 920
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/1/2849.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-shaun-marsh-standard",
+    "mode": "IPL",
+    "name": "Shaun Marsh",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 925,
+      "OP2": 920,
+      "TP": 890,
+      "MD1": 845,
+      "MD2": 795,
+      "WK": 495,
+      "AR1": 645,
+      "AR2": 575,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 400
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/0/32.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-adam-gilchrist-ipl-standard",
+    "mode": "IPL",
+    "name": "Adam Gilchrist (IPL)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 930,
+      "OP2": 925,
+      "TP": 880,
+      "MD1": 835,
+      "MD2": 795,
+      "WK": 935,
+      "AR1": 690,
+      "AR2": 615,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 395
+    },
+    "baseRating": 935,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/1508.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-chris-morris-standard",
+    "mode": "IPL",
+    "name": "Chris Morris",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 585,
+      "OP2": 580,
+      "TP": 655,
+      "MD1": 725,
+      "MD2": 790,
+      "WK": 450,
+      "AR1": 885,
+      "AR2": 905,
+      "BOWL1": 875,
+      "BOWL2": 865,
+      "BOWL3": 775
+    },
+    "baseRating": 905,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/27/667.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-albie-morkel-standard",
+    "mode": "IPL",
+    "name": "Albie Morkel",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 670,
+      "OP2": 665,
+      "TP": 745,
+      "MD1": 815,
+      "MD2": 875,
+      "WK": 475,
+      "AR1": 895,
+      "AR2": 870,
+      "BOWL1": 810,
+      "BOWL2": 795,
+      "BOWL3": 705
+    },
+    "baseRating": 895,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/647.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-dwayne-smith-standard",
+    "mode": "IPL",
+    "name": "Dwayne Smith",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 900,
+      "OP2": 895,
+      "TP": 845,
+      "MD1": 795,
+      "MD2": 750,
+      "WK": 485,
+      "AR1": 745,
+      "AR2": 690,
+      "BOWL1": 585,
+      "BOWL2": 565,
+      "BOWL3": 520
+    },
+    "baseRating": 900,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/764.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-shimron-hetmyer-standard",
+    "mode": "IPL",
+    "name": "Shimron Hetmyer",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 720,
+      "OP2": 715,
+      "TP": 795,
+      "MD1": 860,
+      "MD2": 920,
+      "WK": 485,
+      "AR1": 680,
+      "AR2": 610,
+      "BOWL1": 390,
+      "BOWL2": 380,
+      "BOWL3": 400
+    },
+    "baseRating": 920,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/12/108.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-rovman-powell-standard",
+    "mode": "IPL",
+    "name": "Rovman Powell",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD2",
+    "primaryRole": "Finisher",
+    "positionRatings": {
+      "OP1": 710,
+      "OP2": 705,
+      "TP": 785,
+      "MD1": 850,
+      "MD2": 910,
+      "WK": 480,
+      "AR1": 735,
+      "AR2": 675,
+      "BOWL1": 515,
+      "BOWL2": 495,
+      "BOWL3": 465
+    },
+    "baseRating": 910,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/118.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "ipl-mujeeb-ur-rahman-standard",
+    "mode": "IPL",
+    "name": "Mujeeb Ur Rahman",
+    "country": "AFG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/af.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 385,
+      "OP2": 380,
+      "TP": 415,
+      "MD1": 445,
+      "MD2": 475,
+      "WK": 355,
+      "AR1": 615,
+      "AR2": 665,
+      "BOWL1": 845,
+      "BOWL2": 825,
+      "BOWL3": 925
+    },
+    "baseRating": 925,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/294.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-dinesh-mongia-standard",
+    "mode": "Worst XI",
+    "name": "Dinesh Mongia",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 495,
+      "OP2": 490,
+      "TP": 525,
+      "MD1": 540,
+      "MD2": 520,
+      "WK": 390,
+      "AR1": 485,
+      "AR2": 450,
+      "BOWL1": 395,
+      "BOWL2": 385,
+      "BOWL3": 415
+    },
+    "baseRating": 540,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-rohan-gavaskar-standard",
+    "mode": "Worst XI",
+    "name": "Rohan Gavaskar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 480,
+      "OP2": 475,
+      "TP": 510,
+      "MD1": 530,
+      "MD2": 510,
+      "WK": 385,
+      "AR1": 465,
+      "AR2": 430,
+      "BOWL1": 360,
+      "BOWL2": 350,
+      "BOWL3": 375
+    },
+    "baseRating": 530,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-joginder-sharma-standard",
+    "mode": "Worst XI",
+    "name": "Joginder Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 425,
+      "OP2": 420,
+      "TP": 455,
+      "MD1": 480,
+      "MD2": 495,
+      "WK": 345,
+      "AR1": 515,
+      "AR2": 535,
+      "BOWL1": 550,
+      "BOWL2": 540,
+      "BOWL3": 475
+    },
+    "baseRating": 535,
+    "imageUrl": null,
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-pavan-negi-standard",
+    "mode": "Worst XI",
+    "name": "Pavan Negi",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 465,
+      "MD1": 490,
+      "MD2": 505,
+      "WK": 350,
+      "AR1": 510,
+      "AR2": 525,
+      "BOWL1": 475,
+      "BOWL2": 460,
+      "BOWL3": 515
+    },
+    "baseRating": 525,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/2423.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-stuart-binny-bat-standard",
+    "mode": "Worst XI",
+    "name": "Stuart Binny (Bat)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 475,
+      "OP2": 470,
+      "TP": 505,
+      "MD1": 530,
+      "MD2": 520,
+      "WK": 385,
+      "AR1": 515,
+      "AR2": 495,
+      "BOWL1": 465,
+      "BOWL2": 455,
+      "BOWL3": 400
+    },
+    "baseRating": 515,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/2345.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-karn-sharma-econ-standard",
+    "mode": "Worst XI",
+    "name": "Karn Sharma (Econ)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 375,
+      "OP2": 370,
+      "TP": 395,
+      "MD1": 420,
+      "MD2": 445,
+      "WK": 320,
+      "AR1": 475,
+      "AR2": 505,
+      "BOWL1": 520,
+      "BOWL2": 505,
+      "BOWL3": 575
+    },
+    "baseRating": 575,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/23/2999.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-barinder-sran-standard",
+    "mode": "Worst XI",
+    "name": "Barinder Sran",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 340,
+      "OP2": 335,
+      "TP": 355,
+      "MD1": 370,
+      "MD2": 385,
+      "WK": 300,
+      "AR1": 430,
+      "AR2": 460,
+      "BOWL1": 565,
+      "BOWL2": 575,
+      "BOWL3": 505
+    },
+    "baseRating": 565,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/30/2942.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-siddarth-kaul-standard",
+    "mode": "Worst XI",
+    "name": "Siddarth Kaul",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 345,
+      "OP2": 340,
+      "TP": 360,
+      "MD1": 375,
+      "MD2": 390,
+      "WK": 305,
+      "AR1": 435,
+      "AR2": 465,
+      "BOWL1": 570,
+      "BOWL2": 580,
+      "BOWL3": 510
+    },
+    "baseRating": 580,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/869.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-shivam-mavi-ipl-standard",
+    "mode": "Worst XI",
+    "name": "Shivam Mavi (IPL)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL2",
+    "primaryRole": "Fast Bowler 2",
+    "positionRatings": {
+      "OP1": 360,
+      "OP2": 355,
+      "TP": 380,
+      "MD1": 400,
+      "MD2": 415,
+      "WK": 315,
+      "AR1": 460,
+      "AR2": 490,
+      "BOWL1": 575,
+      "BOWL2": 585,
+      "BOWL3": 515
+    },
+    "baseRating": 585,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/3368.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-kamlesh-nagarkoti-standard",
+    "mode": "Worst XI",
+    "name": "Kamlesh Nagarkoti",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 355,
+      "OP2": 350,
+      "TP": 375,
+      "MD1": 395,
+      "MD2": 410,
+      "WK": 310,
+      "AR1": 455,
+      "AR2": 485,
+      "BOWL1": 570,
+      "BOWL2": 580,
+      "BOWL3": 510
+    },
+    "baseRating": 570,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/4889.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-suresh-raina-short-ball-standard",
+    "mode": "Worst XI",
+    "name": "Suresh Raina (Short Ball)",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 520,
+      "OP2": 515,
+      "TP": 555,
+      "MD1": 540,
+      "MD2": 515,
+      "WK": 395,
+      "AR1": 485,
+      "AR2": 450,
+      "BOWL1": 385,
+      "BOWL2": 375,
+      "BOWL3": 415
+    },
+    "baseRating": 555,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/21/277.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ahmed-shehzad-standard",
+    "mode": "Worst XI",
+    "name": "Ahmed Shehzad",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 510,
+      "OP2": 505,
+      "TP": 530,
+      "MD1": 515,
+      "MD2": 490,
+      "WK": 390,
+      "AR1": 455,
+      "AR2": 415,
+      "BOWL1": 320,
+      "BOWL2": 310,
+      "BOWL3": 325
+    },
+    "baseRating": 510,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/2/2.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-imam-ul-haq-sr-standard",
+    "mode": "Worst XI",
+    "name": "Imam-ul-Haq (SR)",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "OP2",
+    "primaryRole": "Opener 2",
+    "positionRatings": {
+      "OP1": 525,
+      "OP2": 530,
+      "TP": 545,
+      "MD1": 525,
+      "MD2": 495,
+      "WK": 395,
+      "AR1": 460,
+      "AR2": 420,
+      "BOWL1": 315,
+      "BOWL2": 305,
+      "BOWL3": 320
+    },
+    "baseRating": 530,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/7/7.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-azam-khan-standard",
+    "mode": "Worst XI",
+    "name": "Azam Khan",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 475,
+      "OP2": 470,
+      "TP": 505,
+      "MD1": 530,
+      "MD2": 545,
+      "WK": 405,
+      "AR1": 455,
+      "AR2": 415,
+      "BOWL1": 305,
+      "BOWL2": 295,
+      "BOWL3": 305
+    },
+    "baseRating": 405,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/9/1481.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-dan-christian-2021-standard",
+    "mode": "Worst XI",
+    "name": "Dan Christian (2021)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 445,
+      "OP2": 440,
+      "TP": 475,
+      "MD1": 505,
+      "MD2": 520,
+      "WK": 360,
+      "AR1": 525,
+      "AR2": 510,
+      "BOWL1": 490,
+      "BOWL2": 480,
+      "BOWL3": 420
+    },
+    "baseRating": 525,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/26/442.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-ben-cutting-bat-standard",
+    "mode": "Worst XI",
+    "name": "Ben Cutting (Bat)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 455,
+      "OP2": 450,
+      "TP": 485,
+      "MD1": 510,
+      "MD2": 525,
+      "WK": 365,
+      "AR1": 520,
+      "AR2": 505,
+      "BOWL1": 495,
+      "BOWL2": 485,
+      "BOWL3": 425
+    },
+    "baseRating": 505,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/13/365.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-moises-henriques-t20-standard",
+    "mode": "Worst XI",
+    "name": "Moises Henriques (T20)",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 480,
+      "OP2": 475,
+      "TP": 515,
+      "MD1": 535,
+      "MD2": 520,
+      "WK": 380,
+      "AR1": 515,
+      "AR2": 495,
+      "BOWL1": 470,
+      "BOWL2": 460,
+      "BOWL3": 410
+    },
+    "baseRating": 515,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/765.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-luke-wright-standard",
+    "mode": "Worst XI",
+    "name": "Luke Wright",
+    "country": "ENG",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/gb.png",
+    "handedness": null,
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 495,
+      "OP2": 490,
+      "TP": 520,
+      "MD1": 530,
+      "MD2": 515,
+      "WK": 385,
+      "AR1": 505,
+      "AR2": 485,
+      "BOWL1": 455,
+      "BOWL2": 445,
+      "BOWL3": 395
+    },
+    "baseRating": 505,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/8/1352.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-odean-smith-standard",
+    "mode": "Worst XI",
+    "name": "Odean Smith",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "AR2",
+    "primaryRole": "All-Rounder 2",
+    "positionRatings": {
+      "OP1": 435,
+      "OP2": 430,
+      "TP": 465,
+      "MD1": 495,
+      "MD2": 515,
+      "WK": 350,
+      "AR1": 525,
+      "AR2": 510,
+      "BOWL1": 545,
+      "BOWL2": 535,
+      "BOWL3": 470
+    },
+    "baseRating": 510,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/4/5252.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "worst-xi-sheldon-cottrell-5-sixes-standard",
+    "mode": "Worst XI",
+    "name": "Sheldon Cottrell (5 Sixes)",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 345,
+      "OP2": 340,
+      "TP": 360,
+      "MD1": 375,
+      "MD2": 390,
+      "WK": 305,
+      "AR1": 440,
+      "AR2": 470,
+      "BOWL1": 560,
+      "BOWL2": 570,
+      "BOWL3": 500
+    },
+    "baseRating": 560,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/719.png",
+    "cardType": "standard",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": false,
+    "isTrap": false,
+    "rareTrapChance": 0
+  },
+  {
+    "id": "classic-virat-kohli-dummy",
+    "mode": "Classic",
+    "name": "Virat Kohli",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/14/46.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "classic-jasprit-bumrah-dummy",
+    "mode": "Classic",
+    "name": "Jasprit Bumrah",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/28/284.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "classic-ms-dhoni-dummy",
+    "mode": "Classic",
+    "name": "MS Dhoni",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "WK",
+    "primaryRole": "Wicket Keeper",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/274.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "classic-ab-de-villiers-dummy",
+    "mode": "Classic",
+    "name": "AB de Villiers",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/6/614.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "classic-rohit-sharma-dummy",
+    "mode": "Classic",
+    "name": "Rohit Sharma",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/22/278.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-sachin-tendulkar-dummy",
+    "mode": "Legends",
+    "name": "Sachin Tendulkar",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/29/1757.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-don-bradman-dummy",
+    "mode": "Legends",
+    "name": "Don Bradman",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": null,
+    "primaryRoleCode": "TP",
+    "primaryRole": "Top Order",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": null,
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-shane-warne-dummy",
+    "mode": "Legends",
+    "name": "Shane Warne",
+    "country": "AUS",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/au.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/18/11058.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-muttiah-muralitharan-dummy",
+    "mode": "Legends",
+    "name": "Muttiah Muralitharan",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL3",
+    "primaryRole": "Spinner",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/24/1784.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-jacques-kallis-dummy",
+    "mode": "Legends",
+    "name": "Jacques Kallis",
+    "country": "SA",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/za.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/25/1625.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-brian-lara-dummy",
+    "mode": "Legends",
+    "name": "Brian Lara",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/5/2021.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "legends-wasim-akram-dummy",
+    "mode": "Legends",
+    "name": "Wasim Akram",
+    "country": "PAK",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/pk.png",
+    "handedness": null,
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": null,
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "ipl-chris-gayle-dummy",
+    "mode": "IPL",
+    "name": "Chris Gayle",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "LHB",
+    "primaryRoleCode": "OP1",
+    "primaryRole": "Opener 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/383.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "ipl-lasith-malinga-dummy",
+    "mode": "IPL",
+    "name": "Lasith Malinga",
+    "country": "SL",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/lk.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "BOWL1",
+    "primaryRole": "Fast Bowler 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/15/175.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "ipl-andre-russell-dummy",
+    "mode": "IPL",
+    "name": "Andre Russell",
+    "country": "WI",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/westindies.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "AR1",
+    "primaryRole": "All-Rounder 1",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/127.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
+  },
+  {
+    "id": "ipl-suryakumar-yadav-dummy",
+    "mode": "IPL",
+    "name": "Suryakumar Yadav",
+    "country": "IND",
+    "countryImageUrl": "https://cdn.sportmonks.com/images/countries/png/short/in.png",
+    "handedness": "RHB",
+    "primaryRoleCode": "MD1",
+    "primaryRole": "Middle Order",
+    "positionRatings": {
+      "OP1": 9,
+      "OP2": 9,
+      "TP": 9,
+      "MD1": 9,
+      "MD2": 9,
+      "WK": 9,
+      "AR1": 9,
+      "AR2": 9,
+      "BOWL1": 9,
+      "BOWL2": 9,
+      "BOWL3": 9
+    },
+    "baseRating": 9,
+    "imageUrl": "https://cdn.sportmonks.com/images/cricket/players/31/2879.png",
+    "cardType": "dummy",
+    "isRare": false,
+    "rareTitle": null,
+    "rarityBadge": null,
+    "rarityMultiplier": 1,
+    "isDummy": true,
+    "isTrap": true,
+    "rareTrapChance": 0.1
   }
 ];

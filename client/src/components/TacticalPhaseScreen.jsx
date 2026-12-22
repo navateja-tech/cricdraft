@@ -1,21 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeftRight, Crown, Shield, CheckCircle2, Lock, Flag, Users } from 'lucide-react';
-import { SLOTS, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
-
-const SLOT_ACCENT = [
-  'bg-amber-400',   // Opener 1
-  'bg-amber-400',   // Opener 2
-  'bg-amber-300',   // Top Order
-  'bg-amber-300',   // Middle Order
-  'bg-emerald-400', // All-Rounder 1
-  'bg-emerald-400', // All-Rounder 2
-  'bg-orange-400',  // Finisher
-  'bg-cyan-400',    // Wicket Keeper
-  'bg-cyan-300',    // Spinner
-  'bg-rose-400',    // Fast Bowler 1
-  'bg-rose-400'     // Fast Bowler 2
-];
+import { SLOTS, SLOT_ACCENT, getRoleHint, getShortName, SPRING_CONFIG } from '../utils/constants';
 
 export default function TacticalPhaseScreen({
   roomState,

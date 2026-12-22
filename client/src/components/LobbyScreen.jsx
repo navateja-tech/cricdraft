@@ -22,7 +22,7 @@ import {
   Star,
   ArrowLeftRight
 } from 'lucide-react';
-import { FORMATS, PITCH_CONDITIONS, GAME_MODES, SPRING_CONFIG } from '../utils/constants';
+import { FORMATS, GAME_MODES, SPRING_CONFIG } from '../utils/constants';
 
 function CricketBatIcon({ className = 'w-4 h-4' }) {
   return (
@@ -39,24 +39,6 @@ function CricketBatIcon({ className = 'w-4 h-4' }) {
       <path d="M14.5 4.5l5 5-8.6 8.6a2.4 2.4 0 01-3.4 0l-1.6-1.6a2.4 2.4 0 010-3.4L14.5 4.5z" />
       <path d="M17 7l3-3" />
       <circle cx="7" cy="6.5" r="2" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function PitchIcon({ className = 'w-5 h-5' }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M5.5 16.5L14.8 7.2a1.4 1.4 0 012 0l1.6 1.6a1.4 1.4 0 010 2L9.1 20.1a2 2 0 01-2.8 0l-.8-.8a2 2 0 010-2.8z"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      <path d="M16.8 6.8l2.7-2.7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -175,8 +157,7 @@ export default function LobbyScreen({
   const nameInputRef = useRef(null);
   const [draftSettings, setDraftSettings] = useState({
     format: 'T20',
-    pitchCondition: 'Batting Highway',
-    gameMode: 'Classic H2H',
+    gameMode: 'Classic',
     turnDurationSec: 25,
     singlePasses: 2,
     triplePasses: 1,
@@ -435,14 +416,6 @@ export default function LobbyScreen({
           </div>
 
           <div className="space-y-2.5">
-            <RichDropdown
-              label="Pitch Condition"
-              value={settings.pitchCondition}
-              options={PITCH_CONDITIONS}
-              disabled={!isHost}
-              icon={<PitchIcon className="w-5 h-5" />}
-              onChange={(val) => handleSettingChange({ pitchCondition: val })}
-            />
             <RichDropdown
               label="Game Mode"
               value={settings.gameMode}
@@ -723,15 +696,6 @@ export default function LobbyScreen({
                   })}
                 </div>
               </div>
-
-              {/* Pitch Condition Dropdown */}
-              <RichDropdown
-                label="Pitch Condition"
-                value={draftSettings.pitchCondition}
-                options={PITCH_CONDITIONS}
-                icon={<PitchIcon className="w-5 h-5" />}
-                onChange={(val) => handleSettingChange({ pitchCondition: val })}
-              />
 
               {/* Game Mode Dropdown */}
               <RichDropdown

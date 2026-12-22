@@ -5,6 +5,7 @@ import cors from 'cors';
 import { Server } from 'socket.io';
 import {
   rooms,
+  GAME_MODES,
   createRoom,
   joinRoom,
   updateSettings,
@@ -25,6 +26,7 @@ import {
   getSanitizedRevealPayload
 } from './rooms.js';
 import { PLAYERS } from './players.js';
+import { SLOT_DEFS, MAX_RARE_PER_DEAL, MAX_RARE_PER_SQUAD } from './ratingEngine.js';
 
 const PORT = process.env.PORT || 3001;
 const CLIENT_URL = process.env.CLIENT_URL || '*';
@@ -39,11 +41,83 @@ app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
+  const realCount = PLAYERS.filter((p) => !p.isDummy).length;
+  const rareCount = PLAYERS.filter((p) => p.cardType === 'rare').length;
+  const dummyCount = PLAYERS.filter((p) => p.isDummy).length;
   res.json({
     ok: true,
     service: 'xi-draft-server',
     activeRooms: rooms.size,
-    playersInPool: PLAYERS.length
+    playersInPool: PLAYERS.length,
+    realPlayers: realCount,
+    rareCards: rareCount,
+    dummyCards: dummyCount,
+    modes: GAME_MODES
+  });
+});
+
+// Clean API exposing mode-filtered players & exact CSV positional ratings
+app.get('/api/players/modes', (_req, res) => {
+  const modes = GAME_MODES.map((mode) => {
+    const rows = PLAYERS.filter((p) => p.mode === mode);
+    return {
+      mode,
+      total: rows.length,
+      standard: rows.filter((p) => p.cardType === 'standard').length,
+      rare: rows.filter((p) => p.cardType === 'rare').length,
+      dummy: rows.filter((p) => p.cardType === 'dummy').length
+    };
+  });
+  res.json({
+    ok: true,
+    slots: SLOT_DEFS,
+    rareCaps: { maxPerDeal: MAX_RARE_PER_DEAL, maxPerSquad: MAX_RARE_PER_SQUAD },
+    modes
+  });
+});
+
+app.get('/api/players', (req, res) => {
+  const { mode, role, cardType, includeDummy } = req.query;
+  let result = PLAYERS;
+
+  if (mode) {
+    if (!GAME_MODES.includes(mode)) {
+      return res.status(400).json({ ok: false, error: `Unknown mode "${mode}".`, validModes: GAME_MODES });
+    }
+    result = result.filter((p) => p.mode === mode);
+  }
+  if (role) {
+    const normalized = String(role).toUpperCase();
+    result = result.filter((p) => p.primaryRoleCode === normalized || p.primaryRole === role);
+  }
+  if (cardType && ['standard', 'rare', 'dummy'].includes(cardType)) {
+    result = result.filter((p) => p.cardType === cardType);
+  } else if (includeDummy !== '1' && includeDummy !== 'true') {
+    result = result.filter((p) => !p.isDummy);
+  }
+
+  res.json({
+    ok: true,
+    count: result.length,
+    slots: SLOT_DEFS,
+    players: result.map((p) => ({
+      id: p.id,
+      mode: p.mode,
+      name: p.name,
+      country: p.country,
+      handedness: p.handedness,
+      primaryRoleCode: p.primaryRoleCode,
+      primaryRole: p.primaryRole,
+      positionRatings: p.positionRatings,
+      baseRating: p.baseRating,
+      cardType: p.cardType,
+      isRare: p.isRare,
+      rareTitle: p.rareTitle,
+      rarityBadge: p.rarityBadge,
+      rarityMultiplier: p.rarityMultiplier,
+      isDummy: p.isDummy,
+      imageUrl: p.imageUrl
+    }))
   });
 });
 
